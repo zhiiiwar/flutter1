@@ -1,0 +1,1307 @@
+<section class="ebi-services-v3" id="easybooks-services">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   EASYBOOKS SERVICES
+   EDITORIAL / IMAGE-LED / PROFESSIONAL
+========================================================= */
+
+.ebi-services-v3{
+    --navy:#10233f;
+    --blue:#1769aa;
+    --blue-dark:#0b365d;
+    --red:#d61f2c;
+
+    --text:#10233f;
+    --muted:#667581;
+    --quiet:#8a969f;
+
+    --border:#dce3e8;
+    --border-strong:#cbd5dc;
+
+    --white:#ffffff;
+
+    font-family:"Inter",sans-serif;
+
+    color:var(--text);
+    background:#fff;
+
+    overflow:hidden;
+}
+
+.ebi-services-v3 *,
+.ebi-services-v3 *::before,
+.ebi-services-v3 *::after{
+    box-sizing:border-box;
+}
+
+.ebi-services-v3 img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.ebi-services-wrap{
+    width:min(1360px,calc(100% - 64px));
+    margin-inline:auto;
+}
+
+
+/* =========================================================
+   SHARED
+========================================================= */
+
+.ebi-services-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin:0 0 22px;
+
+    font-size:10px;
+    line-height:1;
+
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+
+    color:var(--blue);
+}
+
+.ebi-services-label::before{
+    content:"";
+
+    width:27px;
+    height:2px;
+
+    flex:none;
+
+    background:var(--red);
+}
+
+.ebi-services-title{
+    margin:0;
+
+    font-size:clamp(40px,4.3vw,62px);
+    line-height:1.01;
+
+    letter-spacing:-.057em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+.ebi-services-text-link{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    padding-bottom:5px;
+
+    border-bottom:1px solid #adb8c0;
+
+    color:var(--navy)!important;
+    text-decoration:none!important;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.ebi-services-text-link span{
+    color:var(--blue);
+    transition:transform .18s ease;
+}
+
+.ebi-services-text-link:hover span{
+    transform:translateX(4px);
+}
+
+
+/* =========================================================
+   01 / HERO
+========================================================= */
+
+.ebi-services-hero{
+    padding:104px 0 84px;
+
+    background:#fff;
+}
+
+.ebi-services-hero-grid{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1.12fr)
+        minmax(320px,.88fr);
+
+    gap:105px;
+
+    align-items:end;
+}
+
+.ebi-services-hero h1{
+    max-width:930px;
+
+    margin:0;
+
+    font-size:clamp(58px,6.7vw,96px);
+    line-height:.94;
+
+    letter-spacing:-.069em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+.ebi-services-hero h1 span{
+    color:var(--blue);
+}
+
+.ebi-services-hero-copy{
+    max-width:560px;
+    padding-bottom:4px;
+}
+
+.ebi-services-hero-copy p{
+    margin:0;
+
+    font-size:18px;
+    line-height:1.72;
+
+    color:var(--muted);
+}
+
+.ebi-services-hero-copy .ebi-services-text-link{
+    margin-top:28px;
+}
+
+
+/* =========================================================
+   02 / OUR SERVICES
+========================================================= */
+
+.ebi-services-listing{
+    padding:106px 0 118px;
+
+    border-top:1px solid var(--border);
+
+    background:#fff;
+}
+
+.ebi-services-listing-head{
+    display:grid;
+
+    grid-template-columns:.72fr 1.28fr;
+
+    gap:95px;
+
+    align-items:end;
+
+    margin-bottom:62px;
+}
+
+.ebi-services-listing-copy{
+    max-width:650px;
+
+    margin:0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+.ebi-services-list{
+    border-top:1px solid var(--border-strong);
+}
+
+.ebi-service-row{
+    --service-accent:var(--blue);
+
+    display:grid;
+
+    grid-template-columns:
+        58px
+        minmax(320px,.92fr)
+        minmax(0,1.08fr);
+
+    grid-template-areas:"number media content";
+
+    gap:44px;
+
+    align-items:stretch;
+
+    min-height:520px;
+
+    padding:42px 0;
+
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+}
+
+.ebi-service-row:nth-child(even){
+    grid-template-columns:
+        58px
+        minmax(0,1.08fr)
+        minmax(320px,.92fr);
+
+    grid-template-areas:"number content media";
+}
+
+.ebi-service-number{
+    grid-area:number;
+
+    padding-top:7px;
+
+    font-size:10px;
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.13em;
+
+    color:var(--service-accent);
+}
+
+.ebi-service-media{
+    grid-area:media;
+
+    position:relative;
+
+    min-height:435px;
+
+    overflow:hidden;
+
+    background:#fff;
+}
+
+.ebi-service-media img{
+    transition:transform .55s ease;
+}
+
+.ebi-service-row:hover .ebi-service-media img{
+    transform:scale(1.012);
+}
+
+.ebi-service-media::after{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.16),
+            rgba(0,0,0,0) 36%
+        );
+}
+
+.ebi-service-media-label{
+    position:absolute;
+
+    z-index:2;
+
+    left:18px;
+    bottom:16px;
+
+    padding:8px 10px;
+
+    background:#fff;
+
+    font-size:8px;
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.12em;
+    text-transform:uppercase;
+
+    color:var(--navy);
+}
+
+.ebi-service-content{
+    grid-area:content;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    max-width:650px;
+
+    padding:26px 0;
+}
+
+.ebi-service-category{
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+
+    margin-bottom:20px;
+
+    font-size:9px;
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    color:var(--service-accent);
+}
+
+.ebi-service-category::before{
+    content:"";
+
+    width:24px;
+    height:1px;
+
+    background:var(--service-accent);
+}
+
+.ebi-service-content h2{
+    max-width:610px;
+
+    margin:0;
+
+    font-size:clamp(36px,3.6vw,54px);
+    line-height:1.02;
+
+    letter-spacing:-.052em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+.ebi-service-content > p{
+    max-width:600px;
+
+    margin:24px 0 0;
+
+    font-size:15px;
+    line-height:1.82;
+
+    color:var(--muted);
+}
+
+.ebi-service-focus{
+    display:grid;
+
+    grid-template-columns:92px 1fr;
+
+    gap:22px;
+
+    align-items:start;
+
+    margin-top:31px;
+
+    padding:21px 0;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.ebi-service-focus small{
+    padding-top:2px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:.12em;
+    text-transform:uppercase;
+
+    color:#929ca4;
+}
+
+.ebi-service-focus p{
+    margin:0;
+
+    font-size:13px;
+    line-height:1.68;
+
+    font-weight:500;
+
+    color:#53636f;
+}
+
+.ebi-service-capabilities{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:0;
+
+    margin-top:25px;
+}
+
+.ebi-service-capabilities span{
+    display:flex;
+
+    align-items:center;
+
+    font-size:11px;
+    line-height:1.5;
+
+    font-weight:600;
+
+    color:#5c6d78;
+}
+
+.ebi-service-capabilities span + span::before{
+    content:"/";
+
+    margin:0 12px;
+
+    color:#b0b9c0;
+
+    font-weight:400;
+}
+
+
+/* =========================================================
+   03 / HOW WE WORK
+========================================================= */
+
+.ebi-services-process{
+    padding:104px 0;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+}
+
+.ebi-services-process-head{
+    display:grid;
+
+    grid-template-columns:.72fr 1.28fr;
+
+    gap:95px;
+
+    align-items:end;
+
+    margin-bottom:58px;
+}
+
+.ebi-services-process-copy{
+    max-width:620px;
+
+    margin:0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+.ebi-services-process-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    border-top:1px solid var(--border-strong);
+    border-bottom:1px solid var(--border);
+}
+
+.ebi-process-step{
+    min-height:205px;
+
+    display:flex;
+
+    flex-direction:column;
+    justify-content:space-between;
+
+    padding:28px 31px 30px 0;
+
+    border-right:1px solid var(--border);
+}
+
+.ebi-process-step + .ebi-process-step{
+    padding-left:31px;
+}
+
+.ebi-process-step:last-child{
+    border-right:0;
+}
+
+.ebi-process-step small{
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:.13em;
+
+    color:var(--blue);
+}
+
+.ebi-process-step h3{
+    max-width:260px;
+
+    margin:0;
+
+    font-size:24px;
+    line-height:1.25;
+
+    letter-spacing:-.035em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+/* =========================================================
+   04 / CTA
+========================================================= */
+
+.ebi-services-final{
+    padding:105px 0;
+
+    background:#fff;
+}
+
+.ebi-services-final-grid{
+    display:grid;
+
+    grid-template-columns:minmax(0,1fr) auto;
+
+    gap:70px;
+
+    align-items:end;
+}
+
+.ebi-services-final h2{
+    max-width:900px;
+
+    margin:0;
+
+    font-size:clamp(42px,5vw,69px);
+    line-height:1;
+
+    letter-spacing:-.056em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+.ebi-services-final h2 span{
+    color:var(--blue);
+}
+
+.ebi-services-button{
+    min-height:54px;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    padding:0 23px;
+
+    border:1px solid var(--blue);
+    border-radius:3px;
+
+    background:var(--blue);
+
+    color:#fff!important;
+    text-decoration:none!important;
+
+    font-size:14px;
+    font-weight:600;
+
+    white-space:nowrap;
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease;
+}
+
+.ebi-services-button:hover{
+    background:var(--blue-dark);
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1050px){
+
+    .ebi-services-hero-grid,
+    .ebi-services-listing-head,
+    .ebi-services-process-head{
+        grid-template-columns:1fr;
+
+        gap:40px;
+    }
+
+    .ebi-service-row,
+    .ebi-service-row:nth-child(even){
+        grid-template-columns:48px 1fr;
+
+        grid-template-areas:
+            "number content"
+            ". media";
+
+        gap:28px;
+    }
+
+    .ebi-service-content{
+        max-width:none;
+    }
+
+    .ebi-service-media{
+        min-height:440px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .ebi-services-wrap{
+        width:calc(100% - 32px);
+    }
+
+    .ebi-services-hero{
+        padding:72px 0 62px;
+    }
+
+    .ebi-services-hero h1{
+        font-size:48px;
+    }
+
+    .ebi-services-hero-copy p{
+        font-size:17px;
+    }
+
+    .ebi-services-listing{
+        padding:80px 0 88px;
+    }
+
+    .ebi-service-row,
+    .ebi-service-row:nth-child(even){
+        grid-template-columns:1fr;
+
+        grid-template-areas:
+            "number"
+            "content"
+            "media";
+
+        gap:19px;
+
+        min-height:0;
+
+        padding:34px 0 40px;
+    }
+
+    .ebi-service-number{
+        padding-top:0;
+    }
+
+    .ebi-service-content{
+        padding:0 0 10px;
+    }
+
+    .ebi-service-content h2{
+        font-size:39px;
+    }
+
+    .ebi-service-media{
+        min-height:330px;
+    }
+
+    .ebi-service-focus{
+        grid-template-columns:1fr;
+
+        gap:8px;
+    }
+
+    .ebi-services-process{
+        padding:82px 0;
+    }
+
+    .ebi-services-process-grid{
+        grid-template-columns:1fr;
+    }
+
+    .ebi-process-step,
+    .ebi-process-step + .ebi-process-step{
+        min-height:132px;
+
+        padding:25px 0;
+
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .ebi-process-step:last-child{
+        border-bottom:0;
+    }
+
+    .ebi-services-final{
+        padding:82px 0;
+    }
+
+    .ebi-services-final-grid{
+        grid-template-columns:1fr;
+
+        gap:36px;
+    }
+
+    .ebi-services-button{
+        width:100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media(max-width:430px){
+
+    .ebi-services-hero h1{
+        font-size:43px;
+    }
+
+    .ebi-services-title{
+        font-size:38px;
+    }
+
+    .ebi-service-content h2{
+        font-size:36px;
+    }
+
+    .ebi-service-media{
+        min-height:290px;
+    }
+
+    .ebi-services-final h2{
+        font-size:40px;
+    }
+
+}
+
+</style>
+
+
+
+
+<section class="ebi-services-hero">
+
+    <div class="ebi-services-wrap">
+
+        <div class="ebi-services-hero-grid">
+
+            <div>
+
+                <div class="ebi-services-label">
+                    Our Services
+                </div>
+
+                <h1>
+                    Business improvement
+                    from <span>organization to technology.</span>
+                </h1>
+
+            </div>
+
+
+            <div class="ebi-services-hero-copy">
+
+                <p>
+                    EasyBooks combines organization development, people development,
+                    technology consulting, ERP implementation and financial advisory
+                    to address practical business requirements.
+                </p>
+
+                <a href="#our-services" class="ebi-services-text-link">
+                    Explore services
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="ebi-services-listing" id="our-services">
+
+    <div class="ebi-services-wrap">
+
+        <div class="ebi-services-listing-head">
+
+            <div>
+
+                <div class="ebi-services-label">
+                    Our Services
+                </div>
+
+                <h2 class="ebi-services-title">
+                    Five areas.
+                    One business view.
+                </h2>
+
+            </div>
+
+
+            <p class="ebi-services-listing-copy">
+                The work starts with how the organization is structured and how people
+                operate, then extends into technology, ERP and financial performance.
+                Each service can stand alone or support a broader improvement program.
+            </p>
+
+        </div>
+
+
+        <div class="ebi-services-list">
+
+
+            
+
+            <article class="ebi-service-row" style="--service-accent:#1769aa;">
+
+                <span class="ebi-service-number">
+                    01
+                </span>
+
+
+                <div class="ebi-service-media">
+
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Organization development workshop" loading="eager">
+
+                    <span class="ebi-service-media-label">
+                        Organization Development
+                    </span>
+
+                </div>
+
+
+                <div class="ebi-service-content">
+
+                    <div class="ebi-service-category">
+                        Organization
+                    </div>
+
+                    <h2>
+                        Organization Development
+                    </h2>
+
+                    <p>
+                        Clarify responsibilities, improve structures and help teams
+                        work in ways that better support business objectives.
+                    </p>
+
+                    <div class="ebi-service-focus">
+
+                        <small>
+                            Focus
+                        </small>
+
+                        <p>
+                            Build clearer structures, roles and working relationships
+                            so the organization can operate with better alignment.
+                        </p>
+
+                    </div>
+
+                    <div class="ebi-service-capabilities">
+                        <span>Structure</span>
+                        <span>Roles</span>
+                        <span>Alignment</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            
+
+            <article class="ebi-service-row" style="--service-accent:#1769aa;">
+
+                <span class="ebi-service-number">
+                    02
+                </span>
+
+
+                <div class="ebi-service-media">
+
+                    <img src="https://www.easybooks-iq.com/web/image/7071-b4267db0/It%20was%20our%20pleasure%20to%20welcome%20a%20group%20of%20students%20along%20with%20their%20lecturer%20from%20National%20Insti%20%282%29.webp" alt="EasyBooks people development and training" loading="lazy">
+
+                    <span class="ebi-service-media-label">
+                        People Development
+                    </span>
+
+                </div>
+
+
+                <div class="ebi-service-content">
+
+                    <div class="ebi-service-category">
+                        People
+                    </div>
+
+                    <h2>
+                        People Development
+                    </h2>
+
+                    <p>
+                        Practical learning, coaching and development programs that
+                        strengthen employee capability and prepare people for changing roles.
+                    </p>
+
+                    <div class="ebi-service-focus">
+
+                        <small>
+                            Focus
+                        </small>
+
+                        <p>
+                            Develop the knowledge, confidence and capability people need
+                            to perform effectively as responsibilities and systems change.
+                        </p>
+
+                    </div>
+
+                    <div class="ebi-service-capabilities">
+                        <span>Training</span>
+                        <span>Coaching</span>
+                        <span>Talent Development</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            
+
+            <article class="ebi-service-row" style="--service-accent:#1769aa;">
+
+                <span class="ebi-service-number">
+                    03
+                </span>
+
+
+                <div class="ebi-service-media">
+
+                    <img src="https://www.easybooks-iq.com/web/image/7092-c52d27cc/%DA%A9%D9%88%D8%B1%D8%AF%DB%8C%20-%20%D8%B9%D8%B1%D8%A8%D9%8A%D8%A8%DB%95%D8%B4%D8%AF%D8%A7%D8%B1%DB%8C%20%DA%A9%D8%B1%D8%AF%D9%86%DB%8C%20%DA%A9%DB%86%D9%85%D9%BE%D8%A7%D9%86%DB%8C%D8%A7%DB%8C%20EasyBooks%20%D8%A8%DB%86%20%D8%AF%D9%88%D9%88%DB%95%D9%85%DB%8C%D9%86%20%D8%AC%D8%A7%D8%B1%20%D9%84%DB%95%20%DA%AF%DB%95%D9%88%D8%B1%DB%95%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A6%DB%8C%DA%A4%DB%8E%D9%86%D8%AA%DB%8C%20%D9%BE%DA%95%DB%86%DA%AF%D8%B1%D8%A7%D9%85%DB%8C%20odoo%20.webp" alt="EasyBooks technology consulting" loading="lazy">
+
+                    <span class="ebi-service-media-label">
+                        Technology Consulting
+                    </span>
+
+                </div>
+
+
+                <div class="ebi-service-content">
+
+                    <div class="ebi-service-category">
+                        Technology
+                    </div>
+
+                    <h2>
+                        Technology Consulting
+                    </h2>
+
+                    <p>
+                        Help organizations choose and apply technology based on
+                        operational requirements, processes and long-term business needs.
+                    </p>
+
+                    <div class="ebi-service-focus">
+
+                        <small>
+                            Focus
+                        </small>
+
+                        <p>
+                            Start with the business requirement, then define the technology,
+                            integration and process changes needed to support it.
+                        </p>
+
+                    </div>
+
+                    <div class="ebi-service-capabilities">
+                        <span>Selection</span>
+                        <span>Integration</span>
+                        <span>Process Improvement</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            
+
+            <article class="ebi-service-row" style="--service-accent:#1769aa;">
+
+                <span class="ebi-service-number">
+                    04
+                </span>
+
+
+                <div class="ebi-service-media">
+
+                    <img src="https://www.easybooks-iq.com/web/image/7081-40ea4e7d/%DA%A9%DB%86%D8%AA%D8%A7%DB%8C%DB%8C%20%D9%87%D8%A7%D8%AA%D9%86%DB%8C%20%D8%AE%D9%88%D9%84%DB%8C%20%DA%95%D8%A7%D9%87%DB%8E%D9%86%D8%A7%D9%86%DB%8C%20%D8%B3%DB%8C%D8%B3%D8%AA%D9%87_%D9%85%DB%8C%20Odoo%20ERP%20%D8%A8%DB%95%D8%B3%DB%95%D8%B1%DA%A9%DB%95%D9%88%D8%A7%DB%8C%DB%8C%20%D9%84%DB%95%20%D9%84%D8%A7%DB%8C%DB%95%D9%86%20%DA%A9%DB%86%D9%85%D9%BE%D8%A7%D9%86%DB%8C%D8%A7%DB%8C%20Easybook%20.%D9%84%DB%95%D9%85%20%D8%AE%D9%88%D9%84%DB%95%20%282%29.webp" alt="EasyBooks ERP implementation and training" loading="lazy">
+
+                    <span class="ebi-service-media-label">
+                        ERP Solutions
+                    </span>
+
+                </div>
+
+
+                <div class="ebi-service-content">
+
+                    <div class="ebi-service-category">
+                        Enterprise Systems
+                    </div>
+
+                    <h2>
+                        ERP Solutions
+                    </h2>
+
+                    <p>
+                        Implement and improve integrated systems that connect finance,
+                        sales, purchasing, inventory, operations and other parts of the business.
+                    </p>
+
+                    <div class="ebi-service-focus">
+
+                        <small>
+                            Focus
+                        </small>
+
+                        <p>
+                            Configure and integrate ERP around actual business processes
+                            so departments can work through connected information and workflows.
+                        </p>
+
+                    </div>
+
+                    <div class="ebi-service-capabilities">
+                        <span>Implementation</span>
+                        <span>Customization</span>
+                        <span>Integration</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            
+
+            <article class="ebi-service-row" style="--service-accent:#1769aa;">
+
+                <span class="ebi-service-number">
+                    05
+                </span>
+
+
+                <div class="ebi-service-media">
+
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Financial advisory and reporting" loading="lazy">
+
+                    <span class="ebi-service-media-label">
+                        Financial Advisory
+                    </span>
+
+                </div>
+
+
+                <div class="ebi-service-content">
+
+                    <div class="ebi-service-category">
+                        Finance
+                    </div>
+
+                    <h2>
+                        Financial Advisory
+                    </h2>
+
+                    <p>
+                        Improve financial visibility, performance, governance and
+                        decision-making through professional analysis and advisory support.
+                    </p>
+
+                    <div class="ebi-service-focus">
+
+                        <small>
+                            Focus
+                        </small>
+
+                        <p>
+                            Strengthen reporting, planning and financial control so
+                            management can make decisions using clearer and more reliable information.
+                        </p>
+
+                    </div>
+
+                    <div class="ebi-service-capabilities">
+                        <span>Performance</span>
+                        <span>Governance</span>
+                        <span>Planning</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="ebi-services-process">
+
+    <div class="ebi-services-wrap">
+
+        <div class="ebi-services-process-head">
+
+            <div>
+
+                <div class="ebi-services-label">
+                    How we work
+                </div>
+
+                <h2 class="ebi-services-title">
+                    Start with what
+                    needs to change.
+                </h2>
+
+            </div>
+
+
+            <p class="ebi-services-process-copy">
+                We first understand the business requirement, then define the right
+                combination of organization, people, process and technology work.
+            </p>
+
+        </div>
+
+
+        <div class="ebi-services-process-grid">
+
+            <div class="ebi-process-step">
+
+                <small>
+                    01 / UNDERSTAND
+                </small>
+
+                <h3>
+                    Understand the business
+                </h3>
+
+            </div>
+
+
+            <div class="ebi-process-step">
+
+                <small>
+                    02 / DEFINE
+                </small>
+
+                <h3>
+                    Define the right approach
+                </h3>
+
+            </div>
+
+
+            <div class="ebi-process-step">
+
+                <small>
+                    03 / DELIVER
+                </small>
+
+                <h3>
+                    Implement and improve
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="ebi-services-final">
+
+    <div class="ebi-services-wrap">
+
+        <div class="ebi-services-label">
+            Work with EasyBooks
+        </div>
+
+
+        <div class="ebi-services-final-grid">
+
+            <h2>
+                Tell us what needs to work
+                <span>better.</span>
+            </h2>
+
+
+            <a href="/contactus" class="ebi-services-button">
+                Talk to our team
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</section>

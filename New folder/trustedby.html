@@ -1,0 +1,398 @@
+<section class="eb-trusted-auto" id="trusted-businesses">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.eb-trusted-auto{
+    --navy:#10233f;
+    --blue:#1769aa;
+    --red:#d61f2c;
+    --border:#dce3e8;
+
+    padding:92px 0 92px;
+    overflow:hidden;
+    background:#fff;
+    border-top:1px solid var(--border);
+    font-family:"Inter",sans-serif;
+}
+
+.eb-trusted-auto *,
+.eb-trusted-auto *::before,
+.eb-trusted-auto *::after{
+    box-sizing:border-box;
+}
+
+.eb-trusted-wrap{
+    width:min(1380px,calc(100% - 64px));
+    margin:0 auto;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.eb-trusted-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin:0 0 20px;
+
+    font-size:10px;
+    line-height:1;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--blue);
+}
+
+.eb-trusted-label::before{
+    content:"";
+    width:27px;
+    height:2px;
+    flex:none;
+    background:var(--red);
+}
+
+.eb-trusted-title{
+    max-width:820px;
+    margin:0 0 52px;
+
+    font-size:clamp(46px,5.25vw,72px);
+    line-height:.98;
+    letter-spacing:-.058em;
+    font-weight:600;
+    color:var(--navy);
+}
+
+.eb-trusted-title span{
+    color:var(--blue);
+}
+
+/* =========================
+   ONE ROW AUTO SLIDER
+========================= */
+
+.eb-trusted-frame{
+    overflow:hidden;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:#fff;
+}
+
+.eb-trusted-meta{
+    min-height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 3px;
+
+    border-bottom:1px solid var(--border);
+
+    font-size:9px;
+    line-height:1;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#8a969f;
+}
+
+.eb-trusted-meta span:first-child{
+    color:var(--blue);
+}
+
+.eb-trusted-window{
+    width:100%;
+    overflow:hidden;
+}
+
+.eb-trusted-track{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    width:max-content !important;
+
+    -webkit-animation:ebTrustedMove 38s linear infinite !important;
+    animation:ebTrustedMove 38s linear infinite !important;
+
+    will-change:transform;
+}
+
+.eb-trusted-group{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    flex:none !important;
+}
+
+.eb-trusted-logo{
+    position:relative;
+
+    width:204px;
+    height:128px;
+    flex:0 0 204px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px 24px;
+
+    border-right:1px solid var(--border);
+    background:#fff;
+}
+
+.eb-trusted-logo img{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:150px;
+    max-height:76px;
+    object-fit:contain;
+
+    filter:grayscale(100%);
+    opacity:.68;
+
+    transition:
+        filter .2s ease,
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.eb-trusted-logo:hover img{
+    filter:grayscale(0%);
+    opacity:1;
+    transform:scale(1.04);
+}
+
+@-webkit-keyframes ebTrustedMove{
+    0%{
+        -webkit-transform:translate3d(0,0,0);
+        transform:translate3d(0,0,0);
+    }
+    100%{
+        -webkit-transform:translate3d(-50%,0,0);
+        transform:translate3d(-50%,0,0);
+    }
+}
+
+@keyframes ebTrustedMove{
+    0%{
+        -webkit-transform:translate3d(0,0,0);
+        transform:translate3d(0,0,0);
+    }
+    100%{
+        -webkit-transform:translate3d(-50%,0,0);
+        transform:translate3d(-50%,0,0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+    .eb-trusted-logo{
+        width:174px;
+        flex-basis:174px;
+        height:112px;
+    }
+
+    .eb-trusted-logo img{
+        max-width:132px;
+        max-height:66px;
+    }
+
+    .eb-trusted-track{
+        -webkit-animation-duration:34s !important;
+        animation-duration:34s !important;
+    }
+}
+
+@media(max-width:700px){
+    .eb-trusted-auto{
+        padding:72px 0 76px;
+    }
+
+    .eb-trusted-wrap{
+        width:calc(100% - 32px);
+    }
+
+    .eb-trusted-title{
+        margin-bottom:38px;
+        font-size:42px;
+    }
+
+    .eb-trusted-meta span:last-child{
+        display:none;
+    }
+
+    .eb-trusted-logo{
+        width:148px;
+        flex-basis:148px;
+        height:98px;
+        padding:15px 17px;
+    }
+
+    .eb-trusted-logo img{
+        max-width:112px;
+        max-height:56px;
+    }
+
+    .eb-trusted-track{
+        -webkit-animation-duration:30s !important;
+        animation-duration:30s !important;
+    }
+}
+
+</style>
+
+<div class="eb-trusted-wrap">
+
+    <div class="eb-trusted-label">
+        Trusted by businesses
+    </div>
+
+    <h2 class="eb-trusted-title">
+        Built around
+        <span>real businesses.</span>
+    </h2>
+
+    <div class="eb-trusted-frame">
+
+        <div class="eb-trusted-meta">
+            <span>Client network</span>
+            <span>EasyBooks Iraq</span>
+        </div>
+
+        <div class="eb-trusted-window">
+
+            <div class="eb-trusted-track">
+
+                <div class="eb-trusted-group">
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/4249-8de18d8d/client1.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6932-39655870/Yatay%20Group.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6898-7cc9ddbc/Nation%20Trade.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6896-1ada399f/Shouq%20Al-Fajr.jpg" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6897-b2fa82e5/Channel8.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7989-ac48c39a/MIC_final_30122017.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7988-1aa4ebf3/K1-new-logo-1024x742%20%281%29.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7987-38a79f12/logologo-150x150.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7986-4d8ec1ea/Mansur-Logo.0d03a3c1.png" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7983-05b48a07/logo-new.png" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7984-442236f2/logo.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7985-e21b268d/347080628_772392997818993_6445893805692919975_n.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7981-fd793160/331961313_578496117505602_7401532422003511054_n.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6933-4d1e72b7/Varsa%20Company.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7182-f1f43803/Picture2.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7181-63727bc3/Picture1.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/1991-bedc94c9/My%20Website.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/4208-77679feb/4.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/1992-18773e0f/Hoshyar%20Baban.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+                </div>
+
+                <div class="eb-trusted-group" aria-hidden="true">
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/4249-8de18d8d/client1.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6932-39655870/Yatay%20Group.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6898-7cc9ddbc/Nation%20Trade.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6896-1ada399f/Shouq%20Al-Fajr.jpg" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6897-b2fa82e5/Channel8.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7989-ac48c39a/MIC_final_30122017.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7988-1aa4ebf3/K1-new-logo-1024x742%20%281%29.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7987-38a79f12/logologo-150x150.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7986-4d8ec1ea/Mansur-Logo.0d03a3c1.png" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7983-05b48a07/logo-new.png" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7984-442236f2/logo.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7985-e21b268d/347080628_772392997818993_6445893805692919975_n.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7981-fd793160/331961313_578496117505602_7401532422003511054_n.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/6933-4d1e72b7/Varsa%20Company.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7182-f1f43803/Picture2.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://www.easybooks-iq.com/web/image/7181-63727bc3/Picture1.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/1991-bedc94c9/My%20Website.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/4208-77679feb/4.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+            <div class="eb-trusted-logo">
+                <img src="https://easybooksiraq.odoo.com/web/image/1992-18773e0f/Hoshyar%20Baban.webp" alt="EasyBooks client" loading="lazy">
+            </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>

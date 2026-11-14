@@ -1,0 +1,4164 @@
+<section class="eb-hero-carousel" id="ebHeroCarousel">
+<input class="eb-slide-radio" id="ebHeroS1" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS2" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS3" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS4" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS5" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS6" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS7" name="ebHeroSlide" type="radio">
+<input class="eb-slide-radio" id="ebHeroS8" name="ebHeroSlide" type="radio">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+.eb-hero-carousel{
+  --eb-blue:#0878c9;
+  --eb-green:#59b83f;
+  --eb-text:#071526;
+  --eb-muted:#66778a;
+  --eb-border:#dce8f1;
+
+  position:relative;
+  overflow:hidden;
+
+  font-family:"Inter",sans-serif;
+  color:var(--eb-text);
+
+  background:
+    radial-gradient(circle at 82% 20%,rgba(8,120,201,.08),transparent 27%),
+    radial-gradient(circle at 73% 80%,rgba(89,184,63,.045),transparent 24%),
+    #fff;
+}
+
+.eb-hero-carousel *,
+.eb-hero-carousel *::before,
+.eb-hero-carousel *::after{
+  box-sizing:border-box;
+}
+
+/* ======================================================
+   BACKGROUND
+====================================================== */
+
+.eb-hero-bg-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(8,120,201,.07);
+  pointer-events:none;
+}
+
+.eb-hero-bg-ring.one{
+  width:500px;
+  height:500px;
+  right:-150px;
+  top:-230px;
+}
+
+.eb-hero-bg-ring.two{
+  width:230px;
+  height:230px;
+  left:-120px;
+  bottom:-130px;
+}
+
+/* ======================================================
+   SLIDE
+====================================================== */
+
+.eb-slide{
+  display:none;
+  min-height:700px;
+  padding:72px 30px 30px;
+}
+
+.eb-slide.active{
+  display:block;
+  animation:ebSlideIn .55s ease;
+}
+
+@keyframes ebSlideIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.eb-slide-inner{
+  width:min(1540px,100%);
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:.84fr 1.16fr;
+
+  gap:66px;
+  align-items:center;
+}
+
+/* ======================================================
+   LEFT
+====================================================== */
+
+.eb-copy{
+  position:relative;
+  z-index:10;
+}
+
+.eb-meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  margin-bottom:27px;
+
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.eb-slide-number{
+  color:#98a5b2;
+}
+
+.eb-meta-line{
+  width:30px;
+  height:2px;
+  border-radius:20px;
+  background:var(--slide-accent,var(--eb-blue));
+}
+
+.eb-meta-product{
+  color:var(--slide-accent,var(--eb-blue));
+}
+
+.eb-title{
+  max-width:660px;
+  margin:0;
+
+  font-size:clamp(54px,5vw,84px);
+  line-height:.98;
+
+  letter-spacing:-.065em;
+  font-weight:900;
+  color:var(--eb-text);
+}
+
+.eb-title .accent{
+  color:var(--slide-accent,var(--eb-blue));
+}
+
+.eb-copy-text{
+  max-width:625px;
+
+  margin:29px 0 0;
+
+  font-size:19px;
+  line-height:1.62;
+
+  color:var(--eb-muted);
+}
+
+.eb-actions{
+  display:flex;
+  flex-wrap:wrap;
+
+  gap:20px;
+
+  margin-top:32px;
+}
+
+.eb-btn{
+  min-height:57px;
+
+  padding:0 27px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:12px;
+
+  border-radius:11px;
+
+  font-size:15px;
+  font-weight:700;
+
+  text-decoration:none!important;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.eb-btn-primary{
+  color:#fff!important;
+  background:var(--slide-accent,var(--eb-blue));
+
+  box-shadow:
+    0 14px 30px
+    color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 20%,transparent);
+}
+
+.eb-btn-primary:hover{
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 18px 38px
+    color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 27%,transparent);
+}
+
+.eb-btn-link{
+  padding:0 3px;
+
+  color:var(--slide-accent,var(--eb-blue))!important;
+
+  background:transparent;
+}
+
+.eb-btn-link:hover{
+  transform:translateY(-2px);
+}
+
+/* ======================================================
+   PROOF
+====================================================== */
+
+.eb-proof{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+
+  gap:0;
+
+  margin-top:36px;
+}
+
+.eb-proof-item{
+  display:flex;
+  align-items:center;
+
+  gap:9px;
+
+  padding:0 21px;
+
+  min-height:24px;
+
+  font-size:12px;
+  font-weight:700;
+
+  color:var(--eb-text);
+
+  border-right:1px solid var(--eb-border);
+}
+
+.eb-proof-item:first-child{
+  padding-left:0;
+}
+
+.eb-proof-item:last-child{
+  border-right:0;
+}
+
+.eb-proof-icon{
+  width:8px;
+  height:8px;
+
+  border-radius:50%;
+
+  background:var(--eb-green);
+
+  box-shadow:
+    0 0 0 5px rgba(89,184,63,.08);
+}
+
+/* ======================================================
+   RIGHT AREA
+====================================================== */
+
+.eb-visual{
+  position:relative;
+  min-height:560px;
+}
+
+.eb-visual-glow{
+  position:absolute;
+
+  width:500px;
+  height:500px;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 14%,transparent),
+      transparent 68%
+    );
+
+  pointer-events:none;
+}
+
+/* ======================================================
+   CONNECTIONS
+====================================================== */
+
+.eb-visual-lines{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  z-index:2;
+
+  pointer-events:none;
+}
+
+.eb-visual-lines path{
+  fill:none;
+
+  stroke:
+    color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 55%,transparent);
+
+  stroke-width:1.7;
+
+  stroke-linecap:round;
+
+  stroke-dasharray:6 9;
+
+  animation:ebFlow 12s linear infinite;
+}
+
+@keyframes ebFlow{
+  to{
+    stroke-dashoffset:-150;
+  }
+}
+
+/* ======================================================
+   EASYBOOKS LOGO
+====================================================== */
+
+.eb-logo{
+  display:block;
+  width:112px;
+  max-height:100px;
+  object-fit:contain;
+}
+
+/* Official platform marks used inside the hero visuals. */
+.eb-official-platform-logo{
+  display:block;
+  width:auto!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+
+.eb-odoo-core .eb-official-platform-logo{
+  max-width:150px;
+  max-height:58px;
+  margin:0 auto 10px;
+}
+
+.eb-netsuite-core .eb-official-platform-logo{
+  max-width:190px;
+  max-height:48px;
+  margin:7px 0 6px;
+  filter:brightness(0) invert(1);
+}
+
+.eb-zoho-main .eb-official-platform-logo{
+  max-width:145px;
+  max-height:45px;
+  margin:0 0 18px;
+}
+
+.eb-qb-big .eb-official-platform-logo{
+  max-width:175px;
+  max-height:44px;
+  margin:0 0 18px;
+}
+
+
+/* ======================================================
+   EASYBOOKS COMPANY SLIDE
+====================================================== */
+
+.eb-company-stage{
+  position:absolute;
+  inset:30px 20px 30px 20px;
+  display:grid;
+  place-items:center;
+}
+
+.eb-company-orbit{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:430px;
+  height:430px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(8,120,201,.13);
+}
+
+.eb-company-orbit::before,
+.eb-company-orbit::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  inset:46px;
+  border:1px dashed rgba(89,184,63,.18);
+}
+
+.eb-company-orbit::after{
+  inset:102px;
+  border-style:solid;
+  border-color:rgba(8,120,201,.08);
+}
+
+.eb-company-core{
+  position:relative;
+  z-index:5;
+  width:340px;
+  min-height:340px;
+  padding:34px 30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid rgba(8,120,201,.16);
+  box-shadow:
+    0 30px 70px rgba(11,77,119,.13),
+    0 0 0 24px rgba(255,255,255,.72),
+    0 0 0 25px rgba(8,120,201,.07);
+}
+
+.eb-company-logo{
+  width:200px;
+  max-height:190px;
+  object-fit:contain;
+}
+
+.eb-company-core small{
+  display:none;
+
+  display:block;
+  margin-top:13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#7b8a98;
+}
+
+.eb-company-badge{
+  display:none;
+
+  position:absolute;
+  z-index:7;
+  left:50%;
+  bottom:3px;
+  transform:translateX(-50%);
+  min-width:235px;
+  padding:13px 18px;
+  border-radius:999px;
+  text-align:center;
+  background:#071c30;
+  color:#fff;
+  box-shadow:0 16px 35px rgba(7,28,48,.16);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.05em;
+}
+
+.eb-company-badge span{
+  color:#7fd15f;
+}
+
+@media(max-width:760px){
+  .eb-company-orbit{
+    width:390px;
+    height:390px;
+  }
+
+  .eb-company-core{
+    width:260px;
+    min-height:260px;
+    padding:28px 24px;
+  }
+
+  .eb-company-logo{
+    width:150px;
+    max-height:145px;
+  }
+}
+
+@media(max-width:520px){
+  .eb-company-stage{
+    inset:20px 0;
+  }
+
+  .eb-company-orbit{
+    width:310px;
+    height:310px;
+  }
+
+  .eb-company-core{
+    width:210px;
+    min-height:210px;
+    padding:24px 18px;
+  }
+
+  .eb-company-logo{
+    width:125px;
+    max-height:120px;
+  }
+
+  .eb-company-badge{
+    min-width:205px;
+    font-size:10px;
+  }
+}
+
+
+/* ======================================================
+   ODOO SLIDE
+====================================================== */
+
+.eb-odoo-core{
+  position:absolute;
+
+  left:48%;
+  top:47%;
+
+  transform:translate(-50%,-50%);
+
+  width:245px;
+  height:245px;
+
+  border-radius:50%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  background:
+    linear-gradient(145deg,#fff,#faf7fa);
+
+  border:1px solid rgba(135,90,123,.18);
+
+  box-shadow:
+    0 30px 65px rgba(87,53,79,.13),
+    0 0 0 24px rgba(255,255,255,.55),
+    0 0 0 25px rgba(135,90,123,.07);
+
+  z-index:4;
+}
+
+.eb-odoo-word{
+  font-size:48px;
+  line-height:.95;
+
+  font-weight:800;
+  letter-spacing:-.055em;
+
+  color:#875a7b;
+}
+
+.eb-odoo-label{
+  margin-top:8px;
+
+  font-size:11px;
+  letter-spacing:.13em;
+
+  text-transform:uppercase;
+
+  color:#786876;
+
+  font-weight:800;
+}
+
+.eb-implemented{
+  margin-top:20px;
+
+  font-size:10px;
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  color:#8a97a5;
+}
+
+.eb-odoo-core .eb-logo{
+  margin-top:7px;
+  width:86px;
+}
+
+/* ======================================================
+   NETSUITE
+====================================================== */
+
+.eb-netsuite-core{
+  position:absolute;
+  left:46%;
+  top:45%;
+
+  transform:translate(-50%,-50%);
+
+  width:300px;
+
+  padding:35px;
+
+  border-radius:27px;
+
+  background:
+    linear-gradient(145deg,#081827,#102c45);
+
+  color:#fff;
+
+  box-shadow:
+    0 30px 70px rgba(4,25,42,.22);
+
+  z-index:4;
+}
+
+.eb-netsuite-core small{
+  display:block;
+
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+
+  color:#7db8dc;
+}
+
+.eb-netsuite-core h3{
+  margin:10px 0 0;
+
+  font-size:38px;
+  line-height:1;
+
+  font-weight:900;
+
+  letter-spacing:-.05em;
+}
+
+.eb-netsuite-core p{
+  margin:15px 0 0;
+
+  font-size:13px;
+  line-height:1.55;
+
+  color:#bdcad5;
+}
+
+/* ======================================================
+   ZOHO
+====================================================== */
+
+.eb-zoho-main{
+  position:absolute;
+
+  left:70px;
+  top:60px;
+
+  width:70%;
+  height:390px;
+
+  padding:30px;
+
+  border-radius:26px;
+
+  background:#fff;
+
+  border:1px solid var(--eb-border);
+
+  box-shadow:
+    0 28px 62px rgba(17,61,91,.11);
+}
+
+.eb-finance-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.1em;
+  color:var(--eb-muted);
+}
+
+.eb-finance-value{
+  margin-top:6px;
+
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+
+.eb-finance-chart{
+  position:absolute;
+
+  left:30px;
+  right:30px;
+  bottom:35px;
+
+  height:210px;
+}
+
+.eb-finance-chart svg{
+  width:100%;
+  height:100%;
+}
+
+.eb-finance-chart .line{
+  fill:none;
+
+  stroke:var(--slide-accent);
+
+  stroke-width:4;
+
+  stroke-linecap:round;
+}
+
+.eb-finance-chart .area{
+  fill:
+    color-mix(in srgb,var(--slide-accent) 10%,transparent);
+
+  stroke:none;
+}
+
+/* ======================================================
+   QUICKBOOKS
+====================================================== */
+
+.eb-qb-board{
+  position:absolute;
+
+  inset:55px 55px 65px;
+
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+
+  gap:16px;
+}
+
+.eb-qb-big{
+  padding:28px;
+}
+
+.eb-qb-big h3{
+  margin:0;
+
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+
+.eb-qb-big p{
+  margin:10px 0 0;
+
+  font-size:13px;
+  line-height:1.55;
+
+  color:var(--eb-muted);
+}
+
+.eb-qb-list{
+  display:grid;
+
+  gap:11px;
+
+  margin-top:26px;
+}
+
+.eb-qb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:15px;
+
+  padding:14px;
+
+  border-radius:13px;
+
+  background:#f8fbfd;
+}
+
+.eb-qb-row strong{
+  font-size:12px;
+}
+
+.eb-qb-row span{
+  font-size:11px;
+  color:#3ca55c;
+  font-weight:800;
+}
+
+/* ======================================================
+   TRAVEL
+====================================================== */
+
+.eb-travel-map{
+  position:absolute;
+  inset:45px 40px;
+
+  overflow:hidden;
+
+  border-radius:28px;
+
+  background:
+    radial-gradient(circle at 20% 42%,rgba(27,125,197,.10),transparent 16%),
+    radial-gradient(circle at 73% 47%,rgba(89,184,63,.08),transparent 18%),
+    linear-gradient(145deg,#f8fcff,#fff);
+
+  border:1px solid var(--eb-border);
+}
+
+.eb-route{
+  position:absolute;
+
+  left:12%;
+  right:12%;
+
+  top:50%;
+
+  height:2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--slide-accent),
+      #9acbe8,
+      var(--eb-green)
+    );
+}
+
+.eb-route-point{
+  position:absolute;
+
+  width:17px;
+  height:17px;
+
+  top:calc(50% - 8px);
+
+  border-radius:50%;
+
+  background:#fff;
+
+  border:5px solid var(--slide-accent);
+
+  box-shadow:
+    0 0 0 6px
+    color-mix(in srgb,var(--slide-accent) 10%,transparent);
+}
+
+.eb-route-point.one{left:11%}
+.eb-route-point.two{left:47%}
+.eb-route-point.three{
+  right:11%;
+  border-color:var(--eb-green);
+}
+
+.eb-plane{
+  position:absolute;
+
+  left:58%;
+  top:38%;
+
+  font-size:42px;
+
+  transform:rotate(10deg);
+}
+
+/* ======================================================
+   HR
+====================================================== */
+
+.eb-hr-center{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:230px;
+  height:230px;
+
+  border-radius:50%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff,
+      color-mix(in srgb,var(--slide-accent) 6%,white)
+    );
+
+  border:
+    1px solid
+    color-mix(in srgb,var(--slide-accent) 18%,#dce8f1);
+
+  box-shadow:
+    0 28px 60px rgba(20,64,94,.11);
+
+  z-index:4;
+}
+
+.eb-hr-center strong{
+  font-size:31px;
+  line-height:1;
+
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+
+.eb-hr-center span{
+  max-width:160px;
+
+  margin-top:10px;
+
+  font-size:12px;
+  line-height:1.5;
+
+  color:var(--eb-muted);
+}
+
+/* ======================================================
+   ADVISORY
+====================================================== */
+
+.eb-advisory-core{
+  position:absolute;
+
+  left:40px;
+  top:60px;
+
+  width:330px;
+
+  padding:32px;
+
+  border-radius:26px;
+
+  background:#071c30;
+
+  color:#fff;
+
+  box-shadow:
+    0 28px 65px rgba(4,29,49,.22);
+}
+
+.eb-advisory-core small{
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#8ab6d2;
+}
+
+.eb-advisory-core h3{
+  margin:10px 0 0;
+
+  font-size:34px;
+  line-height:1.05;
+
+  letter-spacing:-.045em;
+  font-weight:900;
+}
+
+.eb-advisory-core p{
+  margin:15px 0 0;
+
+  font-size:13px;
+  line-height:1.6;
+
+  color:#bdc9d3;
+}
+
+/* ======================================================
+   BOTTOM NAV
+====================================================== */
+
+.eb-nav{
+  width:min(1540px,100%);
+
+  margin:0 auto;
+
+  padding:12px 30px 30px;
+}
+
+.eb-nav-grid{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+
+  gap:13px;
+}
+
+.eb-nav-item{
+  position:relative;
+
+  border:0;
+  background:transparent;
+
+  padding:0;
+
+  text-align:left;
+
+  cursor:pointer;
+}
+
+.eb-nav-top{
+  display:flex;
+  align-items:center;
+
+  gap:7px;
+
+  margin-bottom:9px;
+}
+
+.eb-nav-num{
+  font-size:10px;
+
+  font-weight:800;
+
+  color:#9aa7b3;
+}
+
+.eb-nav-name{
+  font-size:11px;
+
+  font-weight:800;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  color:#81909d;
+}
+
+.eb-nav-bar{
+  height:3px;
+
+  border-radius:20px;
+
+  background:#dbe5ed;
+
+  overflow:hidden;
+}
+
+.eb-nav-fill{
+  width:100%;
+  height:100%;
+
+  transform:scaleX(0);
+
+  transform-origin:left;
+
+  background:var(--item-color,var(--eb-blue));
+}
+
+.eb-nav-item.active .eb-nav-name{
+  color:var(--item-color,var(--eb-blue));
+}
+
+.eb-nav-item.active .eb-nav-fill{
+  animation:ebProgress 3s linear forwards;
+}
+
+@keyframes ebProgress{
+  to{
+    transform:scaleX(1);
+  }
+}
+
+.eb-nav-footer{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+
+  gap:9px;
+
+  margin-top:20px;
+}
+
+.eb-arrow{
+  width:45px;
+  height:45px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  border:1px solid var(--eb-border);
+
+  background:#fff;
+
+  color:var(--eb-text);
+
+  cursor:pointer;
+
+  font-size:19px;
+
+  transition:.22s ease;
+}
+
+.eb-arrow:hover{
+  transform:translateY(-2px);
+
+  color:var(--eb-blue);
+
+  border-color:rgba(8,120,201,.35);
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media(max-width:1200px){
+
+  .eb-slide-inner{
+    grid-template-columns:.92fr 1.08fr;
+    gap:35px;
+  }
+
+  .eb-title{
+    font-size:clamp(50px,5vw,74px);
+  }
+
+}
+
+@media(max-width:1050px){
+
+  .eb-slide{
+    min-height:auto;
+    padding-top:58px;
+  }
+
+  .eb-slide-inner{
+    grid-template-columns:1fr;
+    gap:55px;
+  }
+
+  .eb-copy{
+    text-align:center;
+  }
+
+  .eb-meta{
+    justify-content:center;
+  }
+
+  .eb-title,
+  .eb-copy-text{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .eb-actions,
+  .eb-proof{
+    justify-content:center;
+  }
+
+  .eb-visual{
+    width:min(880px,100%);
+    margin:0 auto;
+  }
+
+  .eb-nav{
+    margin-top:10px;
+  }
+
+}
+
+@media(max-width:760px){
+
+  .eb-slide{
+    padding:
+      48px
+      18px
+      20px;
+  }
+
+  .eb-title{
+    font-size:
+      clamp(
+        44px,
+        14vw,
+        62px
+      );
+  }
+
+  .eb-copy-text{
+    font-size:17px;
+  }
+
+  .eb-actions{
+    flex-direction:column;
+  }
+
+  .eb-btn{
+    width:100%;
+  }
+
+  .eb-btn-link{
+    border:
+      1px solid
+      color-mix(in srgb,var(--slide-accent) 32%,#dce8f1);
+
+    background:#fff;
+  }
+
+  .eb-proof{
+    gap:13px;
+  }
+
+  .eb-proof-item{
+    padding:0;
+    border:0;
+  }
+
+  .eb-proof-item:not(:last-child)::after{
+    content:"";
+    width:1px;
+    height:16px;
+
+    margin-left:13px;
+
+    background:var(--eb-border);
+  }
+
+  .eb-visual{
+    min-height:590px;
+  }
+
+  .eb-netsuite-core{
+    width:270px;
+    left:50%;
+  }
+
+  .eb-zoho-main{
+    left:20px;
+    width:85%;
+  }
+
+  .eb-qb-board{
+    inset:45px 15px 50px;
+
+    grid-template-columns:1fr;
+  }
+
+  .eb-travel-map{
+    inset:40px 10px;
+  }
+
+  .eb-advisory-core{
+    left:15px;
+  }
+
+  .eb-nav{
+    padding:
+      10px
+      18px
+      25px;
+  }
+
+  .eb-nav-grid{
+    grid-template-columns:repeat(8,120px);
+
+    overflow-x:auto;
+
+    padding-bottom:6px;
+
+    scrollbar-width:none;
+  }
+
+  .eb-nav-grid::-webkit-scrollbar{
+    display:none;
+  }
+
+}
+
+@media(max-width:520px){
+
+  .eb-title{
+    font-size:44px;
+  }
+
+  .eb-meta{
+    flex-wrap:wrap;
+  }
+
+  .eb-proof{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .eb-proof-item{
+    justify-content:center;
+  }
+
+  .eb-proof-item:not(:last-child)::after{
+    display:none;
+  }
+
+  .eb-visual{
+    min-height:540px;
+  }
+
+  .eb-odoo-core{
+    width:185px;
+    height:185px;
+  }
+
+  .eb-odoo-word{
+    font-size:35px;
+  }
+
+  .eb-odoo-core .eb-logo{
+    width:65px;
+  }
+
+  .eb-netsuite-core{
+    width:230px;
+    padding:25px;
+  }
+
+  .eb-netsuite-core h3{
+    font-size:30px;
+  }
+
+  .eb-zoho-main{
+    left:0;
+    width:100%;
+  }
+
+  .eb-plane{
+    font-size:30px;
+  }
+
+  .eb-hr-center{
+    width:170px;
+    height:170px;
+  }
+
+  .eb-hr-center strong{
+    font-size:25px;
+  }
+
+  .eb-advisory-core{
+    width:260px;
+  }
+
+}
+
+
+/* Interaction hardening for Odoo embedded blocks */
+.eb-nav{
+  position:relative;
+  z-index:50;
+}
+
+.eb-nav-item,
+.eb-arrow{
+  position:relative;
+  z-index:51;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+}
+
+.eb-slide{
+  position:relative;
+  z-index:1;
+}
+
+.eb-slide:not(.active){
+  pointer-events:none;
+}
+
+
+
+/* ======================================================
+   PURE-CSS ODOO CAROUSEL — FIXED TIMER VERSION
+   8 slides × 3 seconds = 24-second loop
+   No JavaScript required.
+====================================================== */
+
+.eb-hero-carousel{
+  position:relative;
+}
+
+.eb-slide-radio{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+/* ------------------------------------------------------
+   SLIDE STAGE
+------------------------------------------------------ */
+
+.eb-css-slides{
+  position:relative;
+  width:100%;
+  min-height:700px;
+}
+
+/*
+  IMPORTANT:
+  display:none cannot be used for CSS autoplay because "display"
+  is not a reliable animated property.
+
+  Every slide stays in the same absolute position and CSS animates
+  opacity + visibility instead.
+*/
+.eb-css-slide{
+  display:block!important;
+  position:absolute!important;
+  inset:0;
+  width:100%;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:1;
+
+  animation-name:ebCssSlideCycle;
+  animation-duration:24s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+/*
+  Negative offsets place each slide at a different point of the SAME
+  24-second timeline. This avoids the overlap/gap problem caused by
+  positive animation delays.
+*/
+.eb-css-slide:nth-child(1){animation-delay:0s}
+.eb-css-slide:nth-child(2){animation-delay:-9s}
+.eb-css-slide:nth-child(3){animation-delay:-18s}
+.eb-css-slide:nth-child(4){animation-delay:-15s}
+.eb-css-slide:nth-child(5){animation-delay:-12s}
+.eb-css-slide:nth-child(6){animation-delay:-9s}
+.eb-css-slide:nth-child(7){animation-delay:-6s}
+.eb-css-slide:nth-child(8){animation-delay:-3s}
+
+@keyframes ebCssSlideCycle{
+  0%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+
+  11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+
+  12.5%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+/* ------------------------------------------------------
+   AUTOMATIC NAVIGATION PROGRESS
+------------------------------------------------------ */
+
+.eb-nav-item{
+  cursor:pointer;
+  user-select:none;
+}
+
+.eb-nav-item .eb-nav-fill{
+  transform:scaleX(0);
+  transform-origin:left;
+  animation-name:ebCssNavProgress;
+  animation-duration:24s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+.eb-nav-item-1 .eb-nav-fill{animation-delay:0s}
+.eb-nav-item-2 .eb-nav-fill{animation-delay:-9s}
+.eb-nav-item-3 .eb-nav-fill{animation-delay:-18s}
+.eb-nav-item-4 .eb-nav-fill{animation-delay:-15s}
+.eb-nav-item-5 .eb-nav-fill{animation-delay:-12s}
+.eb-nav-item-6 .eb-nav-fill{animation-delay:-9s}
+.eb-nav-item-7 .eb-nav-fill{animation-delay:-6s}
+.eb-nav-item-8 .eb-nav-fill{animation-delay:-3s}
+
+@keyframes ebCssNavProgress{
+  0%{
+    transform:scaleX(0);
+    opacity:1;
+  }
+
+  12.49%{
+    transform:scaleX(1);
+    opacity:1;
+  }
+
+  12.5%{
+    transform:scaleX(0);
+    opacity:0;
+  }
+
+  99.99%{
+    transform:scaleX(0);
+    opacity:0;
+  }
+}
+
+/* Animate the current tab title too. */
+.eb-nav-item .eb-nav-name{
+  animation-name:ebCssNavName;
+  animation-duration:24s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+.eb-nav-item-1 .eb-nav-name{animation-delay:0s}
+.eb-nav-item-2 .eb-nav-name{animation-delay:-9s}
+.eb-nav-item-3 .eb-nav-name{animation-delay:-18s}
+.eb-nav-item-4 .eb-nav-name{animation-delay:-15s}
+.eb-nav-item-5 .eb-nav-name{animation-delay:-12s}
+.eb-nav-item-6 .eb-nav-name{animation-delay:-9s}
+.eb-nav-item-7 .eb-nav-name{animation-delay:-6s}
+.eb-nav-item-8 .eb-nav-name{animation-delay:-3s}
+
+@keyframes ebCssNavName{
+  0%,12.49%{
+    color:var(--item-color,var(--eb-blue));
+  }
+
+  12.5%,99.99%{
+    color:#81909d;
+  }
+}
+
+/* Number gets stronger on the current automatic slide. */
+.eb-nav-item .eb-nav-num{
+  animation-name:ebCssNavNum;
+  animation-duration:24s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+.eb-nav-item-1 .eb-nav-num{animation-delay:0s}
+.eb-nav-item-2 .eb-nav-num{animation-delay:-9s}
+.eb-nav-item-3 .eb-nav-num{animation-delay:-18s}
+.eb-nav-item-4 .eb-nav-num{animation-delay:-15s}
+.eb-nav-item-5 .eb-nav-num{animation-delay:-12s}
+.eb-nav-item-6 .eb-nav-num{animation-delay:-9s}
+.eb-nav-item-7 .eb-nav-num{animation-delay:-6s}
+.eb-nav-item-8 .eb-nav-num{animation-delay:-3s}
+
+@keyframes ebCssNavNum{
+  0%,12.49%{
+    color:var(--item-color,var(--eb-blue));
+  }
+
+  12.5%,99.99%{
+    color:#9aa7b3;
+  }
+}
+
+/* ------------------------------------------------------
+   CLICKABLE NAVIGATION + RESTARTING AUTOPLAY
+
+   Odoo-safe pure CSS behavior:
+   - normal autoplay: 3 seconds per slide
+   - click any navigator / arrow: open immediately
+   - clicked slide progress restarts from 0%
+   - a fresh 3-second cycle starts
+   - after 3 seconds autoplay continues to the next slide
+
+   This intentionally does NOT stop autoplay after a radio is checked.
+------------------------------------------------------ */
+
+/* When a navigator/arrow checks a radio, switch every animated part to
+   a new animation-name. The name change restarts the entire 24-second
+   timeline at t=0, with the clicked slide assigned delay 0s. */
+
+.eb-hero-carousel:has(#ebHeroS1:checked){
+  --eb-manual-visible-name:ebManualVisibleS1;
+  --eb-manual-progress-name:ebManualProgressS1;
+  --eb-manual-color-name:ebManualColorS1;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS1:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked){
+  --eb-manual-visible-name:ebManualVisibleS2;
+  --eb-manual-progress-name:ebManualProgressS2;
+  --eb-manual-color-name:ebManualColorS2;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS2:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked){
+  --eb-manual-visible-name:ebManualVisibleS3;
+  --eb-manual-progress-name:ebManualProgressS3;
+  --eb-manual-color-name:ebManualColorS3;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS3:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked){
+  --eb-manual-visible-name:ebManualVisibleS4;
+  --eb-manual-progress-name:ebManualProgressS4;
+  --eb-manual-color-name:ebManualColorS4;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS4:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked){
+  --eb-manual-visible-name:ebManualVisibleS5;
+  --eb-manual-progress-name:ebManualProgressS5;
+  --eb-manual-color-name:ebManualColorS5;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS5:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked){
+  --eb-manual-visible-name:ebManualVisibleS6;
+  --eb-manual-progress-name:ebManualProgressS6;
+  --eb-manual-color-name:ebManualColorS6;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS6:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked){
+  --eb-manual-visible-name:ebManualVisibleS7;
+  --eb-manual-progress-name:ebManualProgressS7;
+  --eb-manual-color-name:ebManualColorS7;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:0s;
+}
+
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS7:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked){
+  --eb-manual-visible-name:ebManualVisibleS8;
+  --eb-manual-progress-name:ebManualProgressS8;
+  --eb-manual-color-name:ebManualColorS8;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(1),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-1,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-1{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(2),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-2,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-2{
+  --eb-cycle-delay:-18s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(3),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-3,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-3{
+  --eb-cycle-delay:-15s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(4),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-4,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-4{
+  --eb-cycle-delay:-12s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(5),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-5,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-5{
+  --eb-cycle-delay:-9s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(6),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-6,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-6{
+  --eb-cycle-delay:-6s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(7),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-7,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-7{
+  --eb-cycle-delay:-3s;
+}
+
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-css-slide:nth-child(8),
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-nav-item-8,
+.eb-hero-carousel:has(#ebHeroS8:checked) .eb-arrow-for-8{
+  --eb-cycle-delay:0s;
+}
+
+/* Keep the same 8 x 7-second slide cycle after a manual click. */
+.eb-hero-carousel:has(.eb-slide-radio:checked) .eb-css-slide{
+  display:block!important;
+  position:absolute!important;
+  inset:0;
+  width:100%;
+  animation-name:var(--eb-manual-visible-name)!important;
+  animation-duration:24s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:var(--eb-cycle-delay)!important;
+}
+
+/* Restart the selected navigator progress at 0%, then fill to 100%
+   during the fresh 7-second window. */
+.eb-hero-carousel:has(.eb-slide-radio:checked) .eb-nav-item .eb-nav-fill{
+  transform:scaleX(0);
+  transform-origin:left;
+  opacity:1;
+  animation-name:var(--eb-manual-progress-name)!important;
+  animation-duration:24s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:var(--eb-cycle-delay)!important;
+}
+
+/* Restart active navigator text/number highlighting on the same timeline. */
+.eb-hero-carousel:has(.eb-slide-radio:checked) .eb-nav-item .eb-nav-name{
+  --eb-inactive-color:#81909d;
+  animation-name:var(--eb-manual-color-name)!important;
+  animation-duration:24s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:var(--eb-cycle-delay)!important;
+}
+
+.eb-hero-carousel:has(.eb-slide-radio:checked) .eb-nav-item .eb-nav-num{
+  --eb-inactive-color:#9aa7b3;
+  animation-name:var(--eb-manual-color-name)!important;
+  animation-duration:24s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:var(--eb-cycle-delay)!important;
+}
+
+/* ------------------------------------------------------
+   ARROWS THAT FOLLOW THE REAL AUTO-PLAYING SLIDE
+------------------------------------------------------ */
+
+.eb-css-arrow-stack{
+  position:relative;
+  width:45px;
+  height:45px;
+}
+
+.eb-css-arrow-stack .eb-arrow{
+  position:absolute;
+  inset:0;
+  display:grid!important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none!important;
+  animation-name:ebCssArrowCycle;
+  animation-duration:24s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+
+/* Same initial timing as the 8 slides. */
+.eb-css-arrow-stack .eb-arrow-for-1{animation-delay:0s}
+.eb-css-arrow-stack .eb-arrow-for-2{animation-delay:-9s}
+.eb-css-arrow-stack .eb-arrow-for-3{animation-delay:-18s}
+.eb-css-arrow-stack .eb-arrow-for-4{animation-delay:-15s}
+.eb-css-arrow-stack .eb-arrow-for-5{animation-delay:-12s}
+.eb-css-arrow-stack .eb-arrow-for-6{animation-delay:-9s}
+.eb-css-arrow-stack .eb-arrow-for-7{animation-delay:-6s}
+.eb-css-arrow-stack .eb-arrow-for-8{animation-delay:-3s}
+
+@keyframes ebCssArrowCycle{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+/* After a navigator/arrow click, arrows restart with the clicked slide
+   and then continue moving with autoplay. */
+.eb-hero-carousel:has(.eb-slide-radio:checked) .eb-css-arrow-stack .eb-arrow{
+  animation-name:var(--eb-manual-visible-name)!important;
+  animation-duration:24s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:var(--eb-cycle-delay)!important;
+}
+
+/* Keep controls above decorative visuals. */
+.eb-nav,
+.eb-nav-grid,
+.eb-nav-item,
+.eb-nav-footer,
+.eb-css-arrow-stack,
+.eb-arrow{
+  position:relative;
+  z-index:50;
+  pointer-events:auto!important;
+}
+
+/* Hidden arrow labels must remain non-clickable even though the generic
+   control hardening above gives .eb-arrow pointer-events:auto. */
+.eb-css-arrow-stack .eb-arrow{
+  position:absolute;
+}
+
+.eb-css-arrow-stack .eb-arrow:not(:focus){
+  /* pointer-events is controlled by the arrow animation keyframes */
+}
+
+@keyframes ebManualVisibleS1{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS1{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS1{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS2{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS2{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS2{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS3{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS3{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS3{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS4{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS4{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS4{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS5{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS5{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS5{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS6{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS6{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS6{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS7{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS7{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS7{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+@keyframes ebManualVisibleS8{
+  0%,11.7%{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    z-index:2;
+  }
+  12.5%,99.99%{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+}
+
+@keyframes ebManualProgressS8{
+  0%{transform:scaleX(0);opacity:1}
+  12.49%{transform:scaleX(1);opacity:1}
+  12.5%,99.99%{transform:scaleX(0);opacity:0}
+}
+
+@keyframes ebManualColorS8{
+  0%,12.49%{color:var(--item-color,var(--eb-blue))}
+  12.5%,99.99%{color:var(--eb-inactive-color)}
+}
+
+/* Responsive stage heights */
+@media(max-width:1050px){
+  .eb-css-slides{
+    min-height:1200px;
+  }
+}
+
+@media(max-width:760px){
+  .eb-css-slides{
+    min-height:1180px;
+  }
+}
+
+@media(max-width:520px){
+  .eb-css-slides{
+    min-height:1100px;
+  }
+}
+
+
+
+
+
+
+
+/* ======================================================
+   FEATURE CARDS REMOVED
+   Secondary floating feature cards have been deleted.
+   Only the original primary product visual remains on each slide.
+====================================================== */
+
+/* EasyBooks — keep the existing logo/orbit as the only visual focus. */
+.eb-company-orbit{
+  width:520px;
+  height:520px;
+}
+
+.eb-company-core{
+  width:350px;
+  min-height:350px;
+}
+
+/* Odoo — center the existing official platform core. */
+.eb-odoo-core{
+  left:50%;
+  top:50%;
+}
+
+/* NetSuite — center and slightly enlarge the existing primary panel. */
+.eb-netsuite-core{
+  left:50%;
+  top:50%;
+  width:390px;
+  padding:42px;
+}
+
+/* Zoho — use the existing accounting panel as the sole visual. */
+.eb-zoho-main{
+  left:50%;
+  top:50%;
+  width:82%;
+  height:420px;
+  transform:translate(-50%,-50%);
+}
+
+/* QuickBooks — keep only the main accounting panel. */
+.eb-qb-board{
+  inset:45px 40px 55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.eb-qb-big{
+  width:min(570px,88%);
+  padding:32px;
+}
+
+/* Travel — route visualization remains; no labels/cards around it. */
+.eb-travel-map{
+  inset:55px 55px;
+}
+
+/* HR — keep only the central HR Suite visual. */
+.eb-hr-center{
+  width:300px;
+  height:300px;
+}
+
+/* Advisory — keep only the main advisory panel. */
+.eb-advisory-core{
+  left:50%;
+  top:50%;
+  width:430px;
+  transform:translate(-50%,-50%);
+}
+
+@media(max-width:760px){
+  .eb-company-orbit{
+    width:400px;
+    height:400px;
+  }
+
+  .eb-company-core{
+    width:270px;
+    min-height:270px;
+  }
+
+  .eb-netsuite-core{
+    width:min(380px,82%);
+  }
+
+  .eb-zoho-main{
+    width:92%;
+    height:390px;
+  }
+
+  .eb-qb-board{
+    inset:35px 15px 45px;
+  }
+
+  .eb-qb-big{
+    width:min(540px,94%);
+  }
+
+  .eb-travel-map{
+    inset:45px 18px;
+  }
+
+  .eb-hr-center{
+    width:240px;
+    height:240px;
+  }
+
+  .eb-advisory-core{
+    width:min(390px,88%);
+  }
+}
+
+@media(max-width:520px){
+  .eb-company-orbit{
+    width:320px;
+    height:320px;
+  }
+
+  .eb-company-core{
+    width:220px;
+    min-height:220px;
+  }
+
+  .eb-netsuite-core{
+    width:min(330px,90%);
+    padding:28px;
+  }
+
+  .eb-zoho-main{
+    width:96%;
+    height:360px;
+  }
+
+  .eb-qb-big{
+    width:96%;
+    padding:22px;
+  }
+
+  .eb-travel-map{
+    inset:40px 8px;
+  }
+
+  .eb-hr-center{
+    width:200px;
+    height:200px;
+  }
+
+  .eb-advisory-core{
+    width:92%;
+    padding:28px;
+  }
+}
+
+
+/* ======================================================
+   CENTERED BRAND TREATMENT — SLIDES 03 TO 08
+====================================================== */
+
+.eb-brand-stage{
+  position:absolute;
+  inset:30px 20px 30px 20px;
+  display:grid;
+  place-items:center;
+}
+
+.eb-brand-orbit{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:520px;
+  height:520px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--slide-accent) 14%, transparent);
+}
+
+.eb-brand-orbit::before,
+.eb-brand-orbit::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+}
+
+.eb-brand-orbit::before{
+  inset:46px;
+  border:1px dashed color-mix(in srgb,var(--slide-accent) 18%, transparent);
+}
+
+.eb-brand-orbit::after{
+  inset:102px;
+  border:1px solid color-mix(in srgb,var(--slide-accent) 10%, transparent);
+}
+
+.eb-brand-core{
+  position:relative;
+  z-index:4;
+  width:350px;
+  min-height:350px;
+  padding:34px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid color-mix(in srgb,var(--slide-accent) 18%, #dce8f1);
+  box-shadow:
+    0 34px 90px color-mix(in srgb,var(--slide-accent) 18%, rgba(17,61,91,.04)),
+    0 0 0 24px rgba(255,255,255,.72),
+    0 0 0 25px color-mix(in srgb,var(--slide-accent) 8%, transparent);
+}
+
+.eb-brand-core .eb-official-platform-logo{
+  margin:0 auto;
+  filter:none!important;
+}
+
+.eb-brand-core-netsuite .eb-official-platform-logo{
+  max-width:230px;
+  max-height:62px;
+}
+
+.eb-brand-core-zoho .eb-official-platform-logo{
+  max-width:210px;
+  max-height:72px;
+}
+
+.eb-brand-core-quickbooks .eb-official-platform-logo{
+  max-width:225px;
+  max-height:62px;
+}
+
+.eb-brand-wordmark{
+  display:block;
+  max-width:240px;
+  font-size:46px;
+  line-height:.95;
+  font-weight:800;
+  letter-spacing:-.055em;
+  color:var(--slide-accent);
+}
+
+.eb-brand-wordmark-small{
+  font-size:42px;
+}
+
+.eb-brand-wordmark-wide{
+  max-width:270px;
+  font-size:40px;
+  line-height:1;
+}
+
+.eb-brand-wordmark span{
+  display:block;
+}
+
+@media(max-width:760px){
+  .eb-brand-stage{
+    inset:20px 0;
+  }
+
+  .eb-brand-orbit{
+    width:400px;
+    height:400px;
+  }
+
+  .eb-brand-core{
+    width:270px;
+    min-height:270px;
+    padding:28px 24px;
+  }
+
+  .eb-brand-core-netsuite .eb-official-platform-logo{
+    max-width:180px;
+    max-height:50px;
+  }
+
+  .eb-brand-core-zoho .eb-official-platform-logo{
+    max-width:170px;
+    max-height:58px;
+  }
+
+  .eb-brand-core-quickbooks .eb-official-platform-logo{
+    max-width:185px;
+    max-height:48px;
+  }
+
+  .eb-brand-wordmark{
+    max-width:210px;
+    font-size:36px;
+  }
+
+  .eb-brand-wordmark-wide{
+    max-width:225px;
+    font-size:32px;
+  }
+}
+
+@media(max-width:520px){
+  .eb-brand-stage{
+    inset:15px 0;
+  }
+
+  .eb-brand-orbit{
+    width:320px;
+    height:320px;
+  }
+
+  .eb-brand-core{
+    width:220px;
+    min-height:220px;
+    padding:24px 18px;
+  }
+
+  .eb-brand-core-netsuite .eb-official-platform-logo{
+    max-width:150px;
+    max-height:42px;
+  }
+
+  .eb-brand-core-zoho .eb-official-platform-logo{
+    max-width:145px;
+    max-height:52px;
+  }
+
+  .eb-brand-core-quickbooks .eb-official-platform-logo{
+    max-width:165px;
+    max-height:42px;
+  }
+
+  .eb-brand-wordmark{
+    max-width:185px;
+    font-size:31px;
+  }
+
+  .eb-brand-wordmark-wide{
+    max-width:190px;
+    font-size:27px;
+  }
+}
+
+
+
+/* ======================================================
+   VISIBLE SPINNING CONCENTRIC RINGS — SVG VERSION
+   Robust in Odoo/Chrome: the rings use stroke-dashoffset,
+   so the logo stays fixed and only the broken ring pattern moves.
+====================================================== */
+
+/* The existing orbit element remains only as a positioning wrapper. */
+.eb-company-orbit,
+.eb-odoo-orbit,
+.eb-brand-orbit{
+  border:0 !important;
+  background:transparent !important;
+  animation:none !important;
+  overflow:visible;
+}
+
+/* Remove the previous CSS pseudo rings. */
+.eb-company-orbit::before,
+.eb-company-orbit::after,
+.eb-odoo-orbit::before,
+.eb-odoo-orbit::after,
+.eb-brand-orbit::before,
+.eb-brand-orbit::after{
+  content:none !important;
+  display:none !important;
+  animation:none !important;
+}
+
+.eb-orbit-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+  pointer-events:none;
+  color:var(--slide-accent,var(--eb-blue));
+}
+
+.eb-orbit-svg circle{
+  fill:none;
+  stroke:currentColor;
+  vector-effect:non-scaling-stroke;
+  stroke-linecap:round;
+}
+
+/* Outer: large uneven broken arcs, clockwise. */
+.eb-orbit-ring-outer{
+  stroke-width:1.8;
+  stroke-opacity:.34;
+  stroke-dasharray:260 78 370 125 235 92 310 151;
+  animation:ebOrbitDashOuter 8s linear infinite;
+}
+
+/* Middle: more segmented, counter-clockwise. */
+.eb-orbit-ring-middle{
+  stroke-width:1.35;
+  stroke-opacity:.22;
+  stroke-dasharray:125 48 205 72 105 42 260 80 170 225;
+  animation:ebOrbitDashMiddle 6s linear infinite;
+}
+
+/* Inner: two dominant arcs, slower clockwise. */
+.eb-orbit-ring-inner{
+  stroke-width:1.25;
+  stroke-opacity:.16;
+  stroke-dasharray:285 88 355 252;
+  animation:ebOrbitDashInner 10s linear infinite;
+}
+
+@keyframes ebOrbitDashOuter{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-1621}
+}
+
+@keyframes ebOrbitDashMiddle{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:1332}
+}
+
+@keyframes ebOrbitDashInner{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-980}
+}
+
+/* Keep every logo / wordmark absolutely stationary. */
+.eb-company-core,
+.eb-odoo-logo-core,
+.eb-brand-core{
+  animation:none !important;
+  transform:none !important;
+}
+
+</style>
+<div class="eb-hero-bg-ring one"></div>
+<div class="eb-hero-bg-ring two"></div>
+<div class="eb-css-slides">
+<div class="eb-slide eb-css-slide" data-name="EasyBooks" style="--slide-accent:#0878c9;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          01 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          EasyBooks Iraq
+        </span>
+</div>
+<h1 class="eb-title">
+
+        Business systems
+
+        <span class="accent">
+          built around
+        </span>
+
+        the way you work.
+
+      </h1>
+<p class="eb-copy-text">
+
+        EasyBooks provides ERP implementation, financial services,
+        technology consulting and business advisory for organizations
+        operating across Iraq.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/about-us">
+          About EasyBooks
+          <span>→</span>
+</a>
+<a class="eb-btn eb-btn-link" href="/contactus">
+          Talk to our team
+          <span>→</span>
+</a>
+</div>
+
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+
+<div class="eb-company-stage">
+<div class="eb-company-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-company-core">
+<img alt="EasyBooks Iraq" class="eb-company-logo" loading="eager" src="https://www.easybooks-iq.com/web/image/website/1/logo/EasyBooks%20Iraq%20Ltd?unique=cbec3b6">
+
+</div>
+
+
+
+
+
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="Odoo" style="--slide-accent:#875a7b;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          02 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          Odoo ERP
+        </span>
+</div>
+<h1 class="eb-title">
+
+        Integrated ERP
+
+        <span class="accent">
+          for connected
+        </span>
+
+        operations.
+
+      </h1>
+<p class="eb-copy-text">
+
+        Implement finance, sales, purchasing, inventory, projects and HR
+        in one configurable platform, with local implementation and support
+        from EasyBooks.
+
+      </p>
+<div class="eb-actions eb-odoo-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+
+          Odoo at EasyBooks
+
+          <span>→</span>
+</a>
+<a class="eb-btn eb-btn-link" href="/contactus">
+
+          Discuss your requirements
+
+          <span>→</span>
+</a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+
+<div class="eb-company-stage eb-odoo-stage">
+<div class="eb-company-orbit eb-odoo-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-company-core eb-odoo-logo-core">
+<img alt="Odoo" class="eb-company-logo eb-odoo-logo-only" loading="lazy" src="https://www.easybooks-iq.com/web/image/6674-d591b4c3/odoo_logo.png">
+</div>
+</div>
+
+
+
+
+
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="NetSuite" style="--slide-accent:#1475a8;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          03 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          NetSuite
+        </span>
+</div>
+<h2 class="eb-title">
+
+        Cloud ERP
+
+        <span class="accent">
+          for complex
+        </span>
+
+        operations.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Support financial management, order processing, inventory,
+        supply chain and multi-entity operations through Oracle NetSuite.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          NetSuite at EasyBooks →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core eb-brand-core-netsuite">
+<img alt="Oracle NetSuite" class="eb-official-platform-logo" loading="lazy" src="https://www.easybooks-iq.com/web/image/6792-9035a029/NetSuite-logo-dark-V3.webp">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="Zoho Books" style="--slide-accent:#e24a3b;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          04 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          Zoho Books
+        </span>
+</div>
+<h2 class="eb-title">
+
+        Cloud accounting
+
+        <span class="accent">
+          for everyday
+        </span>
+
+        finance.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Manage invoicing, receivables, expenses, payments and financial
+        reporting through Zoho Books and its cloud accounting workflows.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          Zoho at EasyBooks →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core eb-brand-core-zoho">
+<img alt="Zoho" class="eb-official-platform-logo" loading="lazy" src="https://www.easybooks-iq.com/web/image/6872-5e341a50/ZOHO_New.webp">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="QuickBooks" style="--slide-accent:#2ca01c;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          05 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          QuickBooks
+        </span>
+</div>
+<h2 class="eb-title">
+
+        Practical accounting
+
+        <span class="accent">
+          for growing
+        </span>
+
+        businesses.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Manage everyday accounting, invoicing, expenses, bank reconciliation
+        and financial reporting through QuickBooks.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          QuickBooks at EasyBooks →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core eb-brand-core-quickbooks">
+<img alt="QuickBooks" class="eb-official-platform-logo" loading="lazy" src="https://www.easybooks-iq.com/web/image/6873-ed1e5474/Intuit_QuickBooks_logo.webp">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="Travel Suite" style="--slide-accent:#1489c9;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          06 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          Travel Suite
+        </span>
+</div>
+<h2 class="eb-title">
+
+        A business system
+
+        <span class="accent">
+          for travel
+        </span>
+
+        operations.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Bring reservations, customer and supplier activity, operations,
+        accounting and reporting into one structured workflow for travel companies.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          Explore Travel Suite →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core">
+<div class="eb-brand-wordmark eb-brand-wordmark-small">
+<span>Travel</span>
+<span>Suite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="HR Suite" style="--slide-accent:#1377c8;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          07 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          HR Suite
+        </span>
+</div>
+<h2 class="eb-title">
+
+        HR processes
+
+        <span class="accent">
+          in one mobile
+        </span>
+
+        experience.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Give employees and managers mobile access to records, attendance,
+        leave, payroll information and essential HR workflows.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          Explore HR Suite →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core">
+<div class="eb-brand-wordmark">
+<span>HR</span>
+<span>Suite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-slide eb-css-slide" data-name="Advisory" style="--slide-accent:#0a6cae;">
+<div class="eb-slide-inner">
+<div class="eb-copy">
+<div class="eb-meta">
+<span class="eb-slide-number">
+          08 / 08
+        </span>
+<span class="eb-meta-line"></span>
+<span class="eb-meta-product">
+          Financial Advisory
+        </span>
+</div>
+<h2 class="eb-title">
+
+        Financial insight
+
+        <span class="accent">
+          for stronger
+        </span>
+
+        decisions.
+
+      </h2>
+<p class="eb-copy-text">
+
+        Strengthen reporting, financial controls, planning and management
+        visibility with practical accounting and advisory expertise.
+
+      </p>
+<div class="eb-actions">
+<a class="eb-btn eb-btn-primary" href="/contactus">
+          Discuss financial advisory →
+        </a>
+</div>
+</div>
+<div class="eb-visual">
+<div class="eb-visual-glow"></div>
+<div class="eb-brand-stage">
+<div class="eb-brand-orbit"><svg class="eb-orbit-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+<circle class="eb-orbit-ring-outer" cx="260" cy="260" r="258"></circle>
+<circle class="eb-orbit-ring-middle" cx="260" cy="260" r="212"></circle>
+<circle class="eb-orbit-ring-inner" cx="260" cy="260" r="156"></circle>
+</svg></div>
+<div class="eb-brand-core">
+<div class="eb-brand-wordmark eb-brand-wordmark-wide">
+<span>Financial</span>
+<span>Advisory</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="eb-nav">
+<div class="eb-nav-grid carousel-indicators">
+<label class="eb-nav-item eb-nav-item-1" for="ebHeroS1">
+<div class="eb-nav-top">
+<span class="eb-nav-num">01</span>
+<span class="eb-nav-name">EasyBooks</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-2" for="ebHeroS2">
+<div class="eb-nav-top">
+<span class="eb-nav-num">02</span>
+<span class="eb-nav-name">Odoo</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-3" for="ebHeroS3">
+<div class="eb-nav-top">
+<span class="eb-nav-num">03</span>
+<span class="eb-nav-name">NetSuite</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-4" for="ebHeroS4">
+<div class="eb-nav-top">
+<span class="eb-nav-num">04</span>
+<span class="eb-nav-name">Zoho</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-5" for="ebHeroS5">
+<div class="eb-nav-top">
+<span class="eb-nav-num">05</span>
+<span class="eb-nav-name">QuickBooks</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-6" for="ebHeroS6">
+<div class="eb-nav-top">
+<span class="eb-nav-num">06</span>
+<span class="eb-nav-name">Travel</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-7" for="ebHeroS7">
+<div class="eb-nav-top">
+<span class="eb-nav-num">07</span>
+<span class="eb-nav-name">HR Suite</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+<label class="eb-nav-item eb-nav-item-8" for="ebHeroS8">
+<div class="eb-nav-top">
+<span class="eb-nav-num">08</span>
+<span class="eb-nav-name">Advisory</span>
+</div>
+<div class="eb-nav-bar"><div class="eb-nav-fill"></div></div>
+</label>
+</div>
+<div class="eb-nav-footer">
+<button aria-label="Previous slide" class="eb-arrow eb-arrow-prev" data-eb-move="-1" onclick="if(window.EBHeroCarousel){window.EBHeroCarousel.move(-1);return false;}" type="button">←</button>
+<button aria-label="Next slide" class="eb-arrow eb-arrow-next" data-eb-move="1" onclick="if(window.EBHeroCarousel){window.EBHeroCarousel.move(1);return false;}" type="button">→</button>
+</div>
+</div>
+<style>
+/* ------------------------------------------------------
+   JS-CONTROLLED CAROUSEL STATE
+------------------------------------------------------ */
+.eb-hero-carousel.eb-js-carousel .eb-css-slide{
+  animation:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  z-index:1!important;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-css-slide.eb-js-active{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  z-index:3!important;
+  animation:ebSlideIn .45s ease!important;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-nav-item .eb-nav-fill{
+  animation:none!important;
+  transform:scaleX(0);
+  transform-origin:left;
+  opacity:1!important;
+  transition:none;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-nav-item .eb-nav-name,
+.eb-hero-carousel.eb-js-carousel .eb-nav-item .eb-nav-num{
+  animation:none!important;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-nav-item:not(.active) .eb-nav-name{
+  color:#81909d!important;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-nav-item:not(.active) .eb-nav-num{
+  color:#9aa7b3!important;
+}
+
+.eb-hero-carousel.eb-js-carousel .eb-nav-item.active .eb-nav-name,
+.eb-hero-carousel.eb-js-carousel .eb-nav-item.active .eb-nav-num{
+  color:var(--item-color,var(--eb-blue))!important;
+}
+
+/* ------------------------------------------------------
+   NAV POLISH
+------------------------------------------------------ */
+.eb-nav{
+  position:relative;
+  z-index:70;
+}
+
+.eb-nav-grid{
+  align-items:end;
+}
+
+.eb-nav-item{
+  min-width:0;
+}
+
+.eb-nav-top{
+  min-width:0;
+  white-space:nowrap;
+}
+
+.eb-nav-name,
+.eb-nav-num{
+  white-space:nowrap;
+}
+
+.eb-nav-bar{
+  height:3px;
+}
+
+/* The arrows are now two real buttons instead of 16 stacked labels. */
+.eb-nav-footer .eb-arrow{
+  position:relative!important;
+  inset:auto!important;
+  display:grid!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  z-index:80!important;
+  appearance:none;
+  -webkit-appearance:none;
+  padding:0;
+}
+
+/* ------------------------------------------------------
+   DESKTOP LAYOUT POLISH FOR SLIDES 01 + 02
+   These two slides have the densest copy. Keep them compact and ensure
+   the proof row stays clearly above the progress navigation.
+------------------------------------------------------ */
+@media(min-width:1051px){
+  .eb-css-slides{
+    min-height:760px;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-title,
+  .eb-slide[data-name="Odoo"] .eb-title{
+    max-width:610px;
+    font-size:clamp(50px,4.15vw,66px);
+    line-height:.98;
+    letter-spacing:-.058em;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-copy-text,
+  .eb-slide[data-name="Odoo"] .eb-copy-text{
+    max-width:590px;
+    margin-top:22px;
+    font-size:17px;
+    line-height:1.5;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-actions,
+  .eb-slide[data-name="Odoo"] .eb-actions{
+    margin-top:24px;
+    gap:16px;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-btn,
+  .eb-slide[data-name="Odoo"] .eb-btn{
+    min-height:54px;
+    padding-left:24px;
+    padding-right:24px;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-proof,
+  .eb-slide[data-name="Odoo"] .eb-proof{
+    flex-wrap:nowrap;
+    gap:0;
+    margin-top:22px;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-proof-item,
+  .eb-slide[data-name="Odoo"] .eb-proof-item{
+    flex:0 0 auto;
+    min-height:20px;
+    padding:0 14px;
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-proof-item:first-child,
+  .eb-slide[data-name="Odoo"] .eb-proof-item:first-child{
+    padding-left:0;
+  }
+
+  .eb-nav{
+    padding-top:18px;
+  }
+}
+
+/* Medium desktop / laptop: keep proof text on one row but slightly tighter. */
+@media(min-width:1051px) and (max-width:1320px){
+  .eb-slide[data-name="EasyBooks"] .eb-title,
+  .eb-slide[data-name="Odoo"] .eb-title{
+    font-size:clamp(48px,4.35vw,60px);
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-copy-text,
+  .eb-slide[data-name="Odoo"] .eb-copy-text{
+    font-size:16px;
+  }
+
+  .eb-slide[data-name="EasyBooks"] .eb-proof-item,
+  .eb-slide[data-name="Odoo"] .eb-proof-item{
+    padding-left:10px;
+    padding-right:10px;
+    font-size:10.5px;
+  }
+}
+
+/* HARDENED ARROW HIT AREA — keep Odoo/snippet overlays from stealing clicks. */
+.eb-hero-carousel .eb-nav-footer{
+  position:relative!important;
+  z-index:9990!important;
+  pointer-events:auto!important;
+}
+
+.eb-hero-carousel .eb-nav-footer .eb-arrow{
+  position:relative!important;
+  z-index:9999!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+/* On tablet/mobile the existing responsive stacking remains in control. */
+@media(max-width:1050px){
+  .eb-nav-top{
+    white-space:normal;
+  }
+}
+
+
+/* ======================================================
+   ODOO SLIDE — LOGO ONLY
+   Match the visual scale of the EasyBooks slide.
+====================================================== */
+.eb-odoo-stage{
+  inset:30px 20px;
+}
+
+.eb-odoo-orbit{
+  width:520px;
+  height:520px;
+  border-color:rgba(135,90,123,.16);
+}
+
+.eb-odoo-orbit::before{
+  border-color:rgba(135,90,123,.14);
+}
+
+.eb-odoo-orbit::after{
+  border-color:rgba(135,90,123,.08);
+}
+
+.eb-odoo-logo-core{
+  width:350px;
+  min-height:350px;
+  border-color:rgba(135,90,123,.18);
+  box-shadow:
+    0 30px 70px rgba(87,53,79,.11),
+    0 0 0 24px rgba(255,255,255,.72),
+    0 0 0 25px rgba(135,90,123,.07);
+}
+
+.eb-odoo-logo-only{
+  width:200px;
+  max-height:190px;
+  object-fit:contain;
+}
+
+/* Keep both Odoo CTA buttons on one row. */
+.eb-slide[data-name="Odoo"] .eb-odoo-actions{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:18px;
+}
+
+.eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+  width:auto;
+  white-space:nowrap;
+}
+
+@media(max-width:760px){
+  .eb-odoo-orbit{
+    width:400px;
+    height:400px;
+  }
+
+  .eb-odoo-logo-core{
+    width:270px;
+    min-height:270px;
+    padding:28px 24px;
+  }
+
+  .eb-odoo-logo-only{
+    width:150px;
+    max-height:145px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions{
+    width:100%;
+    gap:10px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+    flex:1 1 0;
+    min-width:0;
+    padding-left:14px;
+    padding-right:14px;
+    font-size:13px;
+  }
+}
+
+@media(max-width:520px){
+  .eb-odoo-orbit{
+    width:320px;
+    height:320px;
+  }
+
+  .eb-odoo-logo-core{
+    width:220px;
+    min-height:220px;
+    padding:24px 18px;
+  }
+
+  .eb-odoo-logo-only{
+    width:125px;
+    max-height:120px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions{
+    gap:8px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+    min-height:50px;
+    padding-left:10px;
+    padding-right:10px;
+    font-size:11px;
+    gap:6px;
+  }
+}
+
+
+/* ======================================================
+   FINAL VISUAL REFINEMENT
+   - Slightly larger brand marks
+   - Formal CTA system applied to all 8 slides
+====================================================== */
+
+/* Larger EasyBooks + Odoo marks, kept visually consistent. */
+.eb-company-logo{
+  width:230px;
+  max-height:215px;
+}
+
+.eb-odoo-logo-only{
+  width:230px;
+  max-height:215px;
+}
+
+/* Slightly larger official platform logos on the remaining platform slides. */
+.eb-netsuite-core .eb-official-platform-logo{
+  max-width:230px;
+  max-height:58px;
+}
+
+.eb-zoho-main .eb-official-platform-logo{
+  max-width:175px;
+  max-height:54px;
+}
+
+.eb-qb-big .eb-official-platform-logo{
+  max-width:205px;
+  max-height:52px;
+}
+
+/* ------------------------------------------------------
+   FORMAL BUTTON SYSTEM — ALL 8 SLIDES
+------------------------------------------------------ */
+.eb-actions{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin-top:30px;
+}
+
+.eb-btn{
+  min-height:52px;
+  padding:0 21px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+
+  border:1px solid transparent;
+  border-radius:4px;
+
+  font-size:14px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:-.01em;
+
+  text-decoration:none!important;
+  white-space:nowrap;
+
+  box-shadow:none!important;
+
+  transition:
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    transform .18s ease;
+}
+
+.eb-btn span{
+  display:inline-block;
+  font-size:15px;
+  font-weight:500;
+  transition:transform .18s ease;
+}
+
+.eb-btn-primary{
+  color:#fff!important;
+  background:var(--slide-accent,var(--eb-blue));
+  border-color:var(--slide-accent,var(--eb-blue));
+}
+
+.eb-btn-primary:hover{
+  color:#fff!important;
+  background:color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 88%,#071526);
+  border-color:color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 88%,#071526);
+  transform:translateY(-1px);
+}
+
+.eb-btn-link{
+  padding:0 21px;
+  color:var(--slide-accent,var(--eb-blue))!important;
+  background:#fff;
+  border-color:color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 34%,#dce8f1);
+}
+
+.eb-btn-link:hover{
+  color:var(--slide-accent,var(--eb-blue))!important;
+  background:color-mix(in srgb,var(--slide-accent,var(--eb-blue)) 4%,white);
+  border-color:var(--slide-accent,var(--eb-blue));
+  transform:translateY(-1px);
+}
+
+.eb-btn:hover span{
+  transform:translateX(3px);
+}
+
+/* Odoo uses the exact same global CTA treatment. */
+.eb-slide[data-name="Odoo"] .eb-odoo-actions{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:12px;
+}
+
+.eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+  width:auto;
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+
+@media(max-width:760px){
+  .eb-company-logo,
+  .eb-odoo-logo-only{
+    width:170px;
+    max-height:160px;
+  }
+
+  .eb-netsuite-core .eb-official-platform-logo{
+    max-width:200px;
+    max-height:52px;
+  }
+
+  .eb-zoho-main .eb-official-platform-logo{
+    max-width:155px;
+    max-height:48px;
+  }
+
+  .eb-qb-big .eb-official-platform-logo{
+    max-width:185px;
+    max-height:48px;
+  }
+
+  .eb-actions{
+    width:100%;
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .eb-btn{
+    width:auto;
+    min-height:50px;
+    padding:0 17px;
+    font-size:13px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions{
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    padding:0 17px;
+    font-size:13px;
+  }
+}
+
+@media(max-width:520px){
+  .eb-company-logo,
+  .eb-odoo-logo-only{
+    width:145px;
+    max-height:138px;
+  }
+
+  .eb-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .eb-btn,
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions .eb-btn{
+    width:100%;
+    min-height:48px;
+    padding:0 15px;
+    font-size:12px;
+  }
+
+  .eb-slide[data-name="Odoo"] .eb-odoo-actions{
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+  }
+}
+
+</style>
+<script>
+(function () {
+  /* ======================================================
+     EASYBOOKS HERO CONTROLLER
+     - 3 seconds per slide
+     - autoplay continues while hovered
+     - progress bar continues while hovered
+     - manual nav and arrows restart the 3-second timer
+  ====================================================== */
+
+  var DURATION = 3000;
+  var controller = null;
+
+  function initEasyBooksCarousel() {
+    var root = document.getElementById('ebHeroCarousel');
+    if (!root) return;
+
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.eb-css-slide'));
+    var navItems = Array.prototype.slice.call(root.querySelectorAll('.eb-nav-item'));
+    var radios = Array.prototype.slice.call(root.querySelectorAll('.eb-slide-radio'));
+    var prevArrow = root.querySelector('.eb-arrow-prev');
+    var nextArrow = root.querySelector('.eb-arrow-next');
+
+    if (!slides.length || slides.length !== navItems.length) return;
+
+    var currentIndex = 0;
+    var timer = null;
+    var progressFrame = null;
+    var remaining = DURATION;
+    var startedAt = 0;
+    var paused = false;
+    function activeFill() {
+      var item = navItems[currentIndex];
+      return item ? item.querySelector('.eb-nav-fill') : null;
+    }
+
+    function clearTimerOnly() {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function clearProgressFrame() {
+      if (progressFrame !== null) {
+        window.cancelAnimationFrame(progressFrame);
+        progressFrame = null;
+      }
+    }
+
+    function stopCycle() {
+      clearTimerOnly();
+      clearProgressFrame();
+    }
+
+    function clearLegacyRadioState() {
+      radios.forEach(function (radio) {
+        if (radio.checked) radio.checked = false;
+      });
+    }
+
+    function resetAllProgress() {
+      navItems.forEach(function (item) {
+        var fill = item.querySelector('.eb-nav-fill');
+        if (!fill) return;
+
+        fill.style.animation = 'none';
+        fill.style.transition = 'none';
+        fill.style.transformOrigin = 'left center';
+        fill.style.transform = 'scaleX(0)';
+        fill.style.opacity = '1';
+      });
+    }
+
+    function setCurrentProgress(ratio) {
+      var fill = activeFill();
+      if (!fill) return;
+
+      ratio = Math.max(0, Math.min(1, ratio));
+
+      fill.style.animation = 'none';
+      fill.style.transition = 'none';
+      fill.style.transformOrigin = 'left center';
+      fill.style.transform = 'scaleX(' + ratio + ')';
+      fill.style.opacity = '1';
+    }
+
+    function animateProgressForRemaining() {
+      clearProgressFrame();
+
+      var fill = activeFill();
+      if (!fill) return;
+
+      var elapsed = DURATION - remaining;
+      var ratio = elapsed / DURATION;
+
+      setCurrentProgress(ratio);
+
+      /* Commit the current progress before resuming toward 100%. */
+      void fill.offsetWidth;
+
+      progressFrame = window.requestAnimationFrame(function () {
+        fill.style.transition = 'transform ' + remaining + 'ms linear';
+        fill.style.transform = 'scaleX(1)';
+        progressFrame = null;
+      });
+    }
+
+    function render(index) {
+      currentIndex = (index + slides.length) % slides.length;
+
+      root.setAttribute('data-eb-current', String(currentIndex + 1));
+      clearLegacyRadioState();
+
+      slides.forEach(function (slide, i) {
+        var active = i === currentIndex;
+        slide.classList.toggle('eb-js-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+
+      navItems.forEach(function (item, i) {
+        var active = i === currentIndex;
+        item.classList.toggle('active', active);
+        item.setAttribute('data-eb-index', String(i));
+
+        if (active) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      });
+
+      resetAllProgress();
+      setCurrentProgress(0);
+    }
+
+    function scheduleRemaining() {
+      clearTimerOnly();
+      clearProgressFrame();
+
+      if (paused) return;
+
+      if (remaining <= 0) {
+        goTo(currentIndex + 1);
+        return;
+      }
+
+      startedAt = performance.now();
+      animateProgressForRemaining();
+
+      timer = window.setTimeout(function () {
+        timer = null;
+        goTo(currentIndex + 1);
+      }, remaining);
+    }
+
+    function pauseCycle() {
+      if (paused) return;
+
+      paused = true;
+
+      if (timer !== null) {
+        var elapsed = performance.now() - startedAt;
+        remaining = Math.max(0, remaining - elapsed);
+      }
+
+      clearTimerOnly();
+      clearProgressFrame();
+
+      /* Preserve progress while the browser tab is hidden. */
+      setCurrentProgress((DURATION - remaining) / DURATION);
+
+      root.classList.add('eb-is-paused');
+    }
+
+    function resumeCycle() {
+      if (!paused) return;
+
+      paused = false;
+      root.classList.remove('eb-is-paused');
+
+      if (remaining <= 0) {
+        goTo(currentIndex + 1);
+        return;
+      }
+
+      scheduleRemaining();
+    }
+
+    function goTo(index) {
+      stopCycle();
+
+      remaining = DURATION;
+      paused = false;
+      root.classList.remove('eb-is-paused');
+
+      render(index);
+
+      scheduleRemaining();
+
+      return false;
+    }
+
+    function move(step) {
+      return goTo(currentIndex + step);
+    }
+
+    controller = {
+      goTo: goTo,
+      move: move,
+      pause: pauseCycle,
+      resume: resumeCycle,
+      getCurrentIndex: function () { return currentIndex; }
+    };
+
+    window.EBHeroCarousel = controller;
+
+    root.classList.add('eb-js-carousel');
+    root.setAttribute('data-eb-js-ready', '3s-autoplay');
+    clearLegacyRadioState();
+
+    /* ------------------------------------------------------
+       MANUAL NAVIGATION
+    ------------------------------------------------------ */
+    root.addEventListener('click', function (event) {
+      var arrow = event.target.closest && event.target.closest('.eb-arrow[data-eb-move]');
+
+      if (arrow && root.contains(arrow)) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        var step = parseInt(arrow.getAttribute('data-eb-move'), 10);
+        if (!Number.isNaN(step)) move(step);
+        return;
+      }
+
+      var nav = event.target.closest && event.target.closest('.eb-nav-item');
+
+      if (nav && root.contains(nav)) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        var index = navItems.indexOf(nav);
+        if (index !== -1) goTo(index);
+      }
+    }, true);
+
+    root.addEventListener('keydown', function (event) {
+      var nav = event.target.closest && event.target.closest('.eb-nav-item');
+
+      if (nav && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+
+        var index = navItems.indexOf(nav);
+        if (index !== -1) goTo(index);
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        move(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(1);
+      }
+    });
+
+    navItems.forEach(function (item) {
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+    });
+
+    if (prevArrow) prevArrow.setAttribute('tabindex', '0');
+    if (nextArrow) nextArrow.setAttribute('tabindex', '0');
+
+    /* Optional quality-of-life behavior: do not burn through slides
+       while the browser tab is hidden. */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        pauseCycle();
+      } else {
+        resumeCycle();
+      }
+    });
+
+    goTo(0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEasyBooksCarousel, { once:true });
+  } else {
+    initEasyBooksCarousel();
+  }
+})();
+</script>
+</section>

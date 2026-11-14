@@ -1,0 +1,1642 @@
+<section class="ebi-about" id="about-easybooks">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   EASYBOOKS ABOUT US
+   IMAGE-LED / EDITORIAL / CORPORATE
+========================================================= */
+
+.ebi-about{
+    --navy:#10233f;
+    --blue:#1769aa;
+    --blue-dark:#0b365d;
+    --red:#d61f2c;
+
+    --text:#10233f;
+    --muted:#687887;
+    --quiet:#8d98a1;
+
+    --border:#dce3e8;
+    --border-strong:#ccd6dd;
+
+    --white:#ffffff;
+
+    font-family:"Inter",sans-serif;
+
+    color:var(--text);
+    background:#fff;
+
+    overflow:hidden;
+}
+
+
+.ebi-about *,
+.ebi-about *::before,
+.ebi-about *::after{
+    box-sizing:border-box;
+}
+
+
+.ebi-about img{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+.ebi-about-wrap{
+    width:min(1360px,calc(100% - 64px));
+
+    margin-inline:auto;
+}
+
+
+/* =========================================================
+   SHARED TYPOGRAPHY
+========================================================= */
+
+.ebi-about-label{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin:0 0 22px;
+
+    font-size:10px;
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.16em;
+    text-transform:uppercase;
+
+    color:var(--blue);
+}
+
+
+.ebi-about-label::before{
+    content:"";
+
+    width:27px;
+    height:2px;
+
+    flex:none;
+
+    background:var(--red);
+}
+
+
+.ebi-about-title{
+    margin:0;
+
+    font-size:clamp(40px,4.3vw,62px);
+    line-height:1.01;
+
+    letter-spacing:-.057em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-about-copy{
+    margin:0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+
+.ebi-about-link{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding-bottom:5px;
+
+    border-bottom:1px solid #abb7bf;
+
+    color:var(--navy) !important;
+
+    text-decoration:none !important;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+
+.ebi-about-link span{
+    color:var(--blue);
+
+    transition:transform .2s ease;
+}
+
+
+.ebi-about-link:hover span{
+    transform:translateX(4px);
+}
+
+
+/* =========================================================
+   SECTION SEPARATION
+========================================================= */
+
+.ebi-about-section{
+    padding:105px 0;
+
+    background:#fff;
+
+    border-top:1px solid var(--border);
+}
+
+
+.ebi-about-section-head{
+    display:grid;
+
+    grid-template-columns:.72fr 1.28fr;
+
+    gap:95px;
+
+    align-items:end;
+
+    margin-bottom:60px;
+}
+
+
+.ebi-about-section-head-copy{
+    max-width:620px;
+
+    margin:0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   01 / HERO
+========================================================= */
+
+.ebi-about-hero{
+    padding:100px 0 0;
+
+    background:#fff;
+}
+
+
+.ebi-about-hero-top{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1.15fr)
+        minmax(320px,.85fr);
+
+    gap:105px;
+
+    align-items:end;
+
+    margin-bottom:62px;
+}
+
+
+.ebi-about-hero h1{
+    max-width:930px;
+
+    margin:0;
+
+    font-size:clamp(58px,6.8vw,98px);
+    line-height:.93;
+
+    letter-spacing:-.07em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-about-hero h1 span{
+    color:var(--blue);
+}
+
+
+.ebi-about-hero-intro{
+    max-width:550px;
+
+    padding-bottom:4px;
+}
+
+
+.ebi-about-hero-intro p{
+    margin:0;
+
+    font-size:18px;
+    line-height:1.72;
+
+    color:var(--muted);
+}
+
+
+/* hero photo */
+
+.ebi-about-hero-photo{
+    position:relative;
+
+    height:650px;
+
+    overflow:hidden;
+
+    background:#fff;
+}
+
+
+.ebi-about-hero-photo img{
+    object-position:center 48%;
+}
+
+
+.ebi-about-hero-photo::after{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.42),
+            rgba(0,0,0,0) 48%
+        );
+
+    pointer-events:none;
+}
+
+
+.ebi-about-hero-caption{
+    position:absolute;
+
+    z-index:2;
+
+    left:28px;
+    right:28px;
+    bottom:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:flex-end;
+
+    gap:30px;
+
+    color:#fff;
+}
+
+
+.ebi-about-hero-caption small{
+    display:block;
+
+    margin-bottom:6px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    opacity:.8;
+}
+
+
+.ebi-about-hero-caption strong{
+    display:block;
+
+    font-size:15px;
+
+    font-weight:500;
+}
+
+
+.ebi-about-hero-location{
+    font-size:11px;
+    line-height:1.5;
+
+    text-align:right;
+
+    opacity:.85;
+}
+
+
+/* =========================================================
+   02 / PROOF STRIP
+========================================================= */
+
+.ebi-about-proof{
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+}
+
+
+.ebi-about-proof-grid{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    border-left:1px solid var(--border);
+}
+
+
+.ebi-about-proof-item{
+    min-height:108px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:22px 26px;
+
+    border-right:1px solid var(--border);
+}
+
+
+.ebi-about-proof-item strong{
+    font-size:27px;
+    line-height:1;
+
+    letter-spacing:-.045em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-about-proof-item:first-child strong{
+    color:var(--blue);
+}
+
+
+.ebi-about-proof-item span{
+    font-size:9px;
+    line-height:1.45;
+
+    font-weight:700;
+
+    letter-spacing:.11em;
+
+    text-transform:uppercase;
+
+    color:var(--quiet);
+}
+
+
+/* =========================================================
+   03 / WHO WE ARE
+========================================================= */
+
+.ebi-who-grid{
+    display:grid;
+
+    grid-template-columns:.82fr 1.18fr;
+
+    gap:90px;
+
+    align-items:center;
+}
+
+
+.ebi-who-image{
+    height:570px;
+
+    overflow:hidden;
+
+    background:#fff;
+}
+
+
+.ebi-who-content{
+    max-width:650px;
+}
+
+
+.ebi-who-lead{
+    max-width:650px;
+
+    margin:0;
+
+    font-size:clamp(34px,3.8vw,55px);
+    line-height:1.08;
+
+    letter-spacing:-.052em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+.ebi-who-lead span{
+    color:var(--blue);
+}
+
+
+.ebi-who-text{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:35px;
+
+    margin-top:38px;
+}
+
+
+.ebi-who-text p{
+    margin:0;
+
+    font-size:14px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   04 / WHAT WE CONNECT
+========================================================= */
+
+.ebi-connect-layout{
+    display:grid;
+
+    grid-template-columns:1.08fr .92fr;
+
+    gap:55px;
+
+    align-items:stretch;
+}
+
+
+.ebi-connect-photo{
+    position:relative;
+
+    min-height:585px;
+
+    overflow:hidden;
+}
+
+
+.ebi-connect-photo::after{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.30),
+            transparent 42%
+        );
+}
+
+
+.ebi-connect-photo-label{
+    position:absolute;
+
+    z-index:2;
+
+    left:20px;
+    bottom:19px;
+
+    padding:9px 12px;
+
+    background:#fff;
+
+    font-size:9px;
+    font-weight:700;
+
+    letter-spacing:.11em;
+    text-transform:uppercase;
+
+    color:var(--navy);
+}
+
+
+.ebi-connect-list{
+    display:flex;
+
+    flex-direction:column;
+
+    border-top:1px solid var(--border);
+}
+
+
+.ebi-connect-row{
+    flex:1;
+
+    display:grid;
+
+    grid-template-columns:48px 1fr;
+
+    gap:20px;
+
+    align-items:center;
+
+    min-height:130px;
+
+    border-bottom:1px solid var(--border);
+}
+
+
+.ebi-connect-row > small{
+    font-size:9px;
+
+    font-weight:700;
+
+    color:var(--blue);
+}
+
+
+.ebi-connect-row h3{
+    margin:0 0 6px;
+
+    font-size:21px;
+    line-height:1.3;
+
+    letter-spacing:-.03em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-connect-row p{
+    max-width:420px;
+
+    margin:0;
+
+    font-size:13px;
+    line-height:1.65;
+
+    color:var(--muted);
+}
+
+/* =========================================================
+   06 / MISSION & VISION
+========================================================= */
+
+.ebi-purpose-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:18px;
+}
+
+
+.ebi-purpose-item{
+    border-top:1px solid var(--border);
+}
+
+
+.ebi-purpose-image{
+    height:330px;
+
+    overflow:hidden;
+
+    margin-top:22px;
+}
+
+
+.ebi-purpose-content{
+    padding:30px 0 0;
+}
+
+
+.ebi-purpose-content small{
+    display:block;
+
+    margin-bottom:25px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+    letter-spacing:.13em;
+
+    color:var(--blue);
+}
+
+
+.ebi-purpose-content h3{
+    max-width:530px;
+
+    margin:0 0 17px;
+
+    font-size:clamp(26px,2.8vw,39px);
+    line-height:1.1;
+
+    letter-spacing:-.045em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+.ebi-purpose-content p{
+    max-width:540px;
+
+    margin:0;
+
+    font-size:14px;
+    line-height:1.77;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   07 / TEAM
+========================================================= */
+
+.ebi-team-grid{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:18px;
+}
+
+
+.ebi-team-member{
+    border-top:1px solid var(--border);
+}
+
+
+.ebi-team-photo{
+    height:350px;
+
+    margin-top:18px;
+
+    overflow:hidden;
+}
+
+
+.ebi-team-info{
+    padding-top:19px;
+}
+
+
+.ebi-team-info h3{
+    margin:0 0 5px;
+
+    font-size:17px;
+
+    letter-spacing:-.025em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-team-info p{
+    margin:0;
+
+    font-size:12px;
+
+    color:var(--muted);
+}
+
+
+.ebi-team-bottom{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:30px;
+
+    margin-top:38px;
+
+    padding-top:26px;
+
+    border-top:1px solid var(--border);
+}
+
+
+.ebi-team-bottom p{
+    max-width:650px;
+
+    margin:0;
+
+    font-size:13px;
+    line-height:1.7;
+
+    color:var(--muted);
+}
+
+/* =========================================================
+   10 / CTA
+========================================================= */
+
+.ebi-about-final{
+    padding:105px 0;
+
+    border-top:1px solid var(--border);
+
+    background:#fff;
+}
+
+
+.ebi-about-final-grid{
+    display:grid;
+
+    grid-template-columns:minmax(0,1fr) auto;
+
+    gap:70px;
+
+    align-items:end;
+}
+
+
+.ebi-about-final h2{
+    max-width:900px;
+
+    margin:0;
+
+    font-size:clamp(42px,5vw,69px);
+    line-height:1;
+
+    letter-spacing:-.056em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+.ebi-about-final h2 span{
+    color:var(--blue);
+}
+
+
+.ebi-about-button{
+    min-height:54px;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    padding:0 23px;
+
+    border:1px solid var(--blue);
+    border-radius:2px;
+
+    background:var(--blue);
+
+    color:#fff !important;
+
+    text-decoration:none !important;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease;
+}
+
+
+.ebi-about-button:hover{
+    background:var(--blue-dark);
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1050px){
+
+    .ebi-about-hero-top,
+    .ebi-about-section-head,
+    .ebi-who-grid,
+    .ebi-connect-layout,{
+        grid-template-columns:1fr;
+
+        gap:42px;
+    }
+
+
+    .ebi-about-proof-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+
+    .ebi-who-image{
+        height:500px;
+    }
+
+
+    .ebi-connect-photo{
+        min-height:500px;
+    }
+
+
+    .ebi-team-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .ebi-about-wrap{
+        width:calc(100% - 32px);
+    }
+
+
+    .ebi-about-section{
+        padding:78px 0;
+    }
+
+
+    /* hero */
+
+    .ebi-about-hero{
+        padding-top:70px;
+    }
+
+
+    .ebi-about-hero h1{
+        font-size:48px;
+    }
+
+
+    .ebi-about-hero-photo{
+        height:420px;
+    }
+
+
+    .ebi-about-hero-caption{
+        left:18px;
+        right:18px;
+        bottom:17px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+
+    .ebi-about-hero-location{
+        text-align:left;
+    }
+
+
+    /* proof */
+
+    .ebi-about-proof-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+
+    .ebi-about-proof-item{
+        min-height:95px;
+
+        padding:18px;
+    }
+
+
+    /* who */
+
+    .ebi-who-image{
+        height:380px;
+    }
+
+
+    .ebi-who-lead{
+        font-size:38px;
+    }
+
+
+    .ebi-who-text{
+        grid-template-columns:1fr;
+
+        gap:20px;
+    }
+
+
+    /* connect */
+
+    .ebi-connect-photo{
+        min-height:360px;
+    }
+
+
+    .ebi-connect-row{
+        min-height:108px;
+
+        grid-template-columns:36px 1fr;
+    }
+
+
+
+
+    /* mission */
+
+    .ebi-purpose-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .ebi-purpose-image{
+        height:290px;
+    }
+
+
+    /* team */
+
+    .ebi-team-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+
+    .ebi-team-photo{
+        height:285px;
+    }
+
+
+    .ebi-team-bottom{
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+
+    /* final */
+
+    .ebi-about-final{
+        padding:80px 0;
+    }
+
+
+    .ebi-about-final-grid{
+        grid-template-columns:1fr;
+
+        gap:36px;
+    }
+
+
+    .ebi-about-button{
+        width:100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media(max-width:430px){
+
+    .ebi-about-proof-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .ebi-team-grid{
+        grid-template-columns:1fr;
+    }
+
+
+    .ebi-team-photo{
+        height:360px;
+    }
+
+
+    .ebi-about-title{
+        font-size:38px;
+    }
+
+}
+
+
+
+/* =========================================================
+   REFINED OPENING — SHORT ABOUT + IMAGE-LED DIRECTION
+========================================================= */
+
+.ebi-about-intro-section{
+    padding:112px 0 104px;
+    background:#fff;
+}
+
+.ebi-about-intro-grid{
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    gap:110px;
+    align-items:start;
+}
+
+.ebi-about-intro-title{
+    max-width:700px;
+    margin:0;
+    font-size:clamp(44px,4.8vw,70px);
+    line-height:1.01;
+    letter-spacing:-.06em;
+    font-weight:600;
+    color:var(--navy);
+}
+
+.ebi-about-intro-title span{
+    color:var(--blue);
+}
+
+.ebi-about-intro-content{
+    max-width:720px;
+    padding-top:34px;
+    border-top:1px solid var(--border-strong);
+}
+
+.ebi-about-intro-lead{
+    margin:0;
+    font-size:18px;
+    line-height:1.78;
+    color:var(--navy);
+}
+
+.ebi-about-intro-text{
+    max-width:650px;
+    margin:24px 0 0;
+    font-size:14px;
+    line-height:1.85;
+    color:var(--muted);
+}
+
+.ebi-about-intro-signoff{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:30px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--blue);
+}
+
+.ebi-about-intro-signoff::before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--red);
+}
+
+/* =========================================================
+   DIRECTION — MISSION & VISION
+========================================================= */
+
+.ebi-direction-section{
+    padding:108px 0 112px;
+    background:#fff;
+    border-top:1px solid var(--border);
+}
+
+.ebi-direction-head{
+    display:grid;
+    grid-template-columns:.74fr 1.26fr;
+    gap:96px;
+    align-items:end;
+    margin-bottom:62px;
+}
+
+.ebi-direction-intro{
+    max-width:630px;
+    margin:0;
+    font-size:16px;
+    line-height:1.82;
+    color:var(--muted);
+}
+
+.ebi-direction-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.ebi-direction-item{
+    min-width:0;
+}
+
+.ebi-direction-image{
+    position:relative;
+    height:390px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.ebi-direction-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .55s ease;
+}
+
+.ebi-direction-item:hover .ebi-direction-image img{
+    transform:scale(1.012);
+}
+
+.ebi-direction-image::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:42%;
+    background:linear-gradient(0deg,rgba(0,0,0,.26),rgba(0,0,0,0));
+    pointer-events:none;
+}
+
+.ebi-direction-image-note{
+    position:absolute;
+    z-index:2;
+    left:20px;
+    bottom:18px;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:#fff;
+}
+
+.ebi-direction-content{
+    position:relative;
+    padding:28px 0 0;
+    border-top:1px solid var(--border-strong);
+}
+
+.ebi-direction-content::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:-1px;
+    width:52px;
+    height:2px;
+    background:var(--blue);
+}
+
+.ebi-direction-item:nth-child(2) .ebi-direction-content::before{
+    background:var(--red);
+}
+
+.ebi-direction-meta{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.ebi-direction-meta span{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+    color:var(--quiet);
+}
+
+.ebi-direction-meta strong{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+}
+
+.ebi-direction-item:nth-child(2) .ebi-direction-meta strong{
+    color:var(--red);
+}
+
+.ebi-direction-item h3{
+    max-width:560px;
+    margin:0;
+    font-size:clamp(28px,2.8vw,42px);
+    line-height:1.1;
+    letter-spacing:-.047em;
+    font-weight:500;
+    color:var(--navy);
+}
+
+.ebi-direction-item p{
+    max-width:545px;
+    margin:20px 0 0;
+    font-size:14px;
+    line-height:1.8;
+    color:var(--muted);
+}
+
+@media(max-width:1050px){
+    .ebi-about-intro-grid,
+    .ebi-direction-head{
+        grid-template-columns:1fr;
+        gap:42px;
+    }
+
+    .ebi-about-intro-content{
+        max-width:760px;
+        padding-top:28px;
+    }
+
+    .ebi-direction-image{
+        height:340px;
+    }
+}
+
+@media(max-width:700px){
+    .ebi-about-intro-section,
+    .ebi-direction-section{
+        padding:78px 0;
+    }
+
+    .ebi-about-intro-title{
+        font-size:40px;
+    }
+
+    .ebi-direction-grid{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .ebi-direction-head{
+        margin-bottom:46px;
+    }
+
+    .ebi-direction-image{
+        height:300px;
+    }
+}
+
+</style>
+
+
+
+
+<section class="ebi-about-intro-section" id="about-introduction">
+
+    <div class="ebi-about-wrap">
+
+        <div class="ebi-about-intro-grid">
+
+            <div>
+                <div class="ebi-about-label">
+                    About EasyBooks
+                </div>
+
+                <h1 class="ebi-about-intro-title">
+                    Business knowledge supported by <span>technology.</span>
+                </h1>
+            </div>
+
+            <div class="ebi-about-intro-content">
+
+                <p class="ebi-about-intro-lead">
+                    EasyBooks Iraq provides ERP, accounting, financial and technology solutions to organizations across Iraq. We combine business knowledge with technical capability to improve processes, implement reliable systems and support day-to-day operations.
+                </p>
+
+                <p class="ebi-about-intro-text">
+                    Our work covers ERP implementation, software integration, financial advisory, training and ongoing support, with solutions shaped around practical business requirements rather than software alone.
+                </p>
+
+                <div class="ebi-about-intro-signoff">
+                    ERP · Finance · Technology · Advisory
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="ebi-direction-section" id="direction">
+
+    <div class="ebi-about-wrap">
+
+        <div class="ebi-direction-head">
+
+            <div>
+                <div class="ebi-about-label">
+                    Direction
+                </div>
+
+                <h2 class="ebi-about-title">
+                    Mission &amp; vision.
+                </h2>
+            </div>
+
+            <p class="ebi-direction-intro">
+                Our direction is focused on practical business systems, reliable information and long-term value for organizations operating across Iraq.
+            </p>
+
+        </div>
+
+        <div class="ebi-direction-grid">
+
+            <article class="ebi-direction-item">
+
+                <div class="ebi-direction-image">
+                    <img src="https://www.easybooks-iq.com/web/image/7081-40ea4e7d/%DA%A9%DB%86%D8%AA%D8%A7%DB%8C%DB%8C%20%D9%87%D8%A7%D8%AA%D9%86%DB%8C%20%D8%AE%D9%88%D9%84%DB%8C%20%DA%95%D8%A7%D9%87%DB%8E%D9%86%D8%A7%D9%86%DB%8C%20%D8%B3%DB%8C%D8%B3%D8%AA%D9%87_%D9%85%DB%8C%20Odoo%20ERP%20%D8%A8%DB%95%D8%B3%DB%95%D8%B1%DA%A9%DB%95%D9%88%D8%AA%D9%88%D9%88%DB%8C%DB%8C%20%D9%84%DB%95%20%D9%84%D8%A7%DB%8C%DB%95%D9%86%20%DA%A9%DB%86%D9%85%D9%BE%D8%A7%D9%86%DB%8C%D8%A7%DB%8C%20Easybook%20.%D9%84%DB%95%D9%85%20%D8%AE%D9%88%D9%84%DB%95%20%282%29.webp" alt="EasyBooks ERP training and implementation" loading="lazy">
+                    <span class="ebi-direction-image-note">Practical implementation</span>
+                </div>
+
+                <div class="ebi-direction-content">
+                    <div class="ebi-direction-meta">
+                        <span>01</span>
+                        <strong>Mission</strong>
+                    </div>
+
+                    <h3>
+                        Improve how organizations manage operations, information and financial performance.
+                    </h3>
+
+                    <p>
+                        Provide practical ERP, accounting, financial and technology solutions that improve control, efficiency and access to reliable business information.
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="ebi-direction-item">
+
+                <div class="ebi-direction-image">
+                    <img src="https://images.unsplash.com/photo-1632700081084-0c847a4f4d64?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Erbil skyline in Iraq" loading="lazy">
+                    <span class="ebi-direction-image-note">Long-term business capability</span>
+                </div>
+
+                <div class="ebi-direction-content">
+                    <div class="ebi-direction-meta">
+                        <span>02</span>
+                        <strong>Vision</strong>
+                    </div>
+
+                    <h3>
+                        Better-managed businesses supported by modern systems.
+                    </h3>
+
+                    <p>
+                        Contribute to a business environment in Iraq where organizations use reliable technology, financial knowledge and professional services to operate with greater clarity and confidence.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="ebi-about-section">
+
+    <div class="ebi-about-wrap">
+
+
+        <div class="ebi-about-section-head">
+
+            <div>
+
+                <div class="ebi-about-label">
+                    The people behind the work
+                </div>
+
+
+                <h2 class="ebi-about-title">
+
+                    Functional knowledge meets
+                    technical expertise.
+
+                </h2>
+
+            </div>
+
+
+            <p class="ebi-about-section-head-copy">
+
+                EasyBooks brings together ERP consultants,
+                accountants, trainers, management specialists
+                and technical professionals.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="ebi-team-grid">
+
+
+            <article class="ebi-team-member">
+
+                <div class="ebi-team-photo">
+
+                    <img src="https://www.easybooks-iq.com/web/image/6257-7f739ac4/photo_2025-12-17_12-39-00.webp" alt="Amjed Kahtan Adnan" loading="lazy">
+
+                </div>
+
+
+                <div class="ebi-team-info">
+
+                    <h3>
+                        Amjed Kahtan Adnan
+                    </h3>
+
+                    <p>
+                        ERP Functional Consultant
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="ebi-team-member">
+
+                <div class="ebi-team-photo">
+
+                    <img src="https://www.easybooks-iq.com/web/image/6255-72ecd109/1761378638205.webp" alt="Harem Adil Abdulkareem" loading="lazy">
+
+                </div>
+
+
+                <div class="ebi-team-info">
+
+                    <h3>
+                        Harem Adil Abdulkareem
+                    </h3>
+
+                    <p>
+                        Chief Executive Officer
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="ebi-team-member">
+
+                <div class="ebi-team-photo">
+
+                    <img src="https://www.easybooks-iq.com/web/image/6258-bc4f1102/1646777774760.webp" alt="Hariem Abdullah" loading="lazy">
+
+                </div>
+
+
+                <div class="ebi-team-info">
+
+                    <h3>
+                        Hariem Abdullah
+                    </h3>
+
+                    <p>
+                        Trainer &amp; Consultant
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="ebi-team-member">
+
+                <div class="ebi-team-photo">
+
+                    <img src="https://www.easybooks-iq.com/web/image/7543-ccb6b129/Sahand%20pic.webp" alt="Sahand Salam" loading="lazy">
+
+                </div>
+
+
+                <div class="ebi-team-info">
+
+                    <h3>
+                        Sahand Salam
+                    </h3>
+
+                    <p>
+                        Software Technical Assistant
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+
+        <div class="ebi-team-bottom">
+
+            <p>
+
+                Meet the wider EasyBooks team working across
+                ERP, accounting, management and technology.
+
+            </p>
+
+
+            <a href="/team" class="ebi-about-link">
+
+                Meet the team
+
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="ebi-about-final">
+
+    <div class="ebi-about-wrap">
+
+
+        <div class="ebi-about-label">
+            Work with EasyBooks
+        </div>
+
+
+        <div class="ebi-about-final-grid">
+
+
+            <h2>
+
+                Better systems start with
+                <span>understanding the business.</span>
+
+            </h2>
+
+
+            <a href="/contactus" class="ebi-about-button">
+
+                Start a conversation
+
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+</section>

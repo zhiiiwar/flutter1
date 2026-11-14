@@ -1,0 +1,1525 @@
+<section class="ebi-clients-v5" id="easybooks-clients">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   EASYBOOKS CLIENTS V5
+   Light / Editorial / Corporate
+========================================================= */
+
+.ebi-clients-v5{
+    --navy:#10233f;
+    --blue:#1769aa;
+    --blue-dark:#0b365d;
+    --red:#d61f2c;
+
+    --text:#10233f;
+    --muted:#667581;
+    --quiet:#8b969f;
+
+    --border:#dce3e8;
+
+    --soft:#f5f7f8;
+    --soft-2:#f8f9fa;
+
+    --white:#ffffff;
+
+    font-family:"Inter",sans-serif;
+
+    background:#fff;
+    color:var(--text);
+
+    overflow:hidden;
+}
+
+
+.ebi-clients-v5 *,
+.ebi-clients-v5 *::before,
+.ebi-clients-v5 *::after{
+    box-sizing:border-box;
+}
+
+
+.ebi-clients-v5 img{
+    display:block;
+    max-width:100%;
+}
+
+
+.ebi-clients-wrap{
+    width:min(1360px,calc(100% - 64px));
+
+    margin-inline:auto;
+}
+
+
+/* =========================================================
+   COMMON
+========================================================= */
+
+.ebi-clients-label{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin:0 0 24px;
+
+    font-size:10px;
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.16em;
+
+    text-transform:uppercase;
+
+    color:var(--blue);
+}
+
+
+.ebi-clients-label::before{
+    content:"";
+
+    width:27px;
+    height:2px;
+
+    flex:0 0 auto;
+
+    background:var(--red);
+}
+
+
+.ebi-clients-section-title{
+    margin:0;
+
+    max-width:820px;
+
+    font-size:clamp(38px,4vw,58px);
+    line-height:1.03;
+
+    letter-spacing:-.052em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-clients-text-link{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding-bottom:5px;
+
+    border-bottom:1px solid #adb8c0;
+
+    color:var(--navy) !important;
+
+    text-decoration:none !important;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:border-color .2s ease;
+}
+
+
+.ebi-clients-text-link span{
+    color:var(--blue);
+
+    transition:transform .2s ease;
+}
+
+
+.ebi-clients-text-link:hover{
+    border-color:var(--blue);
+}
+
+
+.ebi-clients-text-link:hover span{
+    transform:translateX(4px);
+}
+
+
+/* =========================================================
+   01 / HERO
+========================================================= */
+
+.ebi-clients-hero{
+    padding:105px 0 100px;
+
+    background:#fff;
+}
+
+
+.ebi-clients-hero-grid{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1.12fr)
+        minmax(320px,.88fr);
+
+    gap:105px;
+
+    align-items:end;
+}
+
+
+.ebi-clients-hero h1{
+    max-width:900px;
+
+    margin:0;
+
+    font-size:clamp(56px,6.6vw,94px);
+    line-height:.94;
+
+    letter-spacing:-.068em;
+
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+
+.ebi-clients-hero h1 span{
+    color:var(--blue);
+}
+
+
+.ebi-clients-hero-side{
+    max-width:550px;
+
+    padding-bottom:4px;
+}
+
+
+.ebi-clients-hero-side p{
+    margin:0;
+
+    font-size:18px;
+    line-height:1.72;
+
+    letter-spacing:-.01em;
+
+    color:var(--muted);
+}
+
+
+.ebi-clients-hero-side .ebi-clients-text-link{
+    margin-top:29px;
+}
+
+
+/* =========================================================
+   02 / INTRO
+========================================================= */
+
+.ebi-clients-intro{
+    padding:110px 0;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:var(--soft);
+}
+
+
+.ebi-clients-intro-grid{
+    display:grid;
+
+    grid-template-columns:.55fr 1.45fr;
+
+    gap:110px;
+}
+
+
+.ebi-clients-intro-content{
+    max-width:860px;
+}
+
+
+.ebi-clients-intro h2{
+    max-width:830px;
+
+    margin:0;
+
+    font-size:clamp(35px,3.9vw,57px);
+    line-height:1.08;
+
+    letter-spacing:-.052em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+.ebi-clients-intro h2 span{
+    color:var(--blue);
+}
+
+
+.ebi-clients-intro-copy{
+    max-width:690px;
+
+    margin:38px 0 0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   03 / CLIENT PORTFOLIO
+========================================================= */
+
+.ebi-client-portfolio{
+    padding:115px 0 125px;
+
+    background:#fff;
+}
+
+
+.ebi-client-portfolio-head{
+    display:grid;
+
+    grid-template-columns:.72fr 1.28fr;
+
+    gap:100px;
+
+    align-items:end;
+
+    margin-bottom:62px;
+}
+
+
+.ebi-client-portfolio-copy{
+    max-width:610px;
+}
+
+
+.ebi-client-portfolio-copy p{
+    margin:0;
+
+    font-size:15px;
+    line-height:1.78;
+
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   CLIENT LOGO GRID
+========================================================= */
+
+.ebi-client-grid{
+    display:grid;
+
+    grid-template-columns:repeat(5,minmax(0,1fr));
+
+    border-top:1px solid var(--border);
+    border-left:1px solid var(--border);
+
+    background:#fff;
+}
+
+
+.ebi-client-logo{
+    min-width:0;
+
+    height:170px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:27px;
+
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+
+    transition:background-color .18s ease;
+}
+
+
+.ebi-client-logo:hover{
+    background:var(--soft-2);
+}
+
+
+.ebi-client-logo img{
+    width:auto;
+    height:auto;
+
+    max-width:80%;
+    max-height:86px;
+
+    object-fit:contain;
+}
+
+
+/* extra control for naturally tall logos */
+
+.ebi-client-logo.is-tall img{
+    max-height:98px;
+    max-width:68%;
+}
+
+
+/* extra control for naturally wide logos */
+
+.ebi-client-logo.is-wide img{
+    max-width:88%;
+    max-height:70px;
+}
+
+
+/* =========================================================
+   04 / WHAT WE SUPPORT
+========================================================= */
+
+.ebi-client-work{
+    padding:110px 0;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:var(--soft);
+}
+
+
+.ebi-client-work-head{
+    display:grid;
+
+    grid-template-columns:.68fr 1.32fr;
+
+    gap:100px;
+
+    align-items:start;
+
+    margin-bottom:68px;
+}
+
+
+.ebi-client-work-copy{
+    max-width:620px;
+
+    margin:4px 0 0;
+
+    font-size:16px;
+    line-height:1.8;
+
+    color:var(--muted);
+}
+
+
+/* work areas */
+
+.ebi-client-work-list{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    background:#fff;
+}
+
+
+.ebi-client-work-item{
+    min-height:205px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    padding:30px 32px 32px 0;
+
+    border-right:1px solid var(--border);
+}
+
+
+.ebi-client-work-item + .ebi-client-work-item{
+    padding-left:32px;
+}
+
+
+.ebi-client-work-item:last-child{
+    border-right:0;
+}
+
+
+.ebi-client-work-item small{
+    font-size:9px;
+    font-weight:700;
+
+    letter-spacing:.13em;
+
+    color:var(--blue);
+}
+
+
+.ebi-client-work-item h3{
+    max-width:235px;
+
+    margin:0;
+
+    font-size:21px;
+    line-height:1.3;
+
+    letter-spacing:-.03em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+/* =========================================================
+   05 / FINAL CTA
+========================================================= */
+
+.ebi-clients-final{
+    padding:110px 0;
+
+    background:#fff;
+}
+
+
+.ebi-clients-final-grid{
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        auto;
+
+    gap:75px;
+
+    align-items:end;
+}
+
+
+.ebi-clients-final h2{
+    max-width:900px;
+
+    margin:0;
+
+    font-size:clamp(42px,5vw,69px);
+    line-height:1;
+
+    letter-spacing:-.055em;
+
+    font-weight:500;
+
+    color:var(--navy);
+}
+
+
+.ebi-clients-final h2 span{
+    color:var(--blue);
+}
+
+
+.ebi-clients-button{
+    min-height:54px;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:11px;
+
+    padding:0 23px;
+
+    border:1px solid var(--blue);
+    border-radius:3px;
+
+    background:var(--blue);
+
+    color:#fff !important;
+
+    text-decoration:none !important;
+
+    white-space:nowrap;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+
+.ebi-clients-button:hover{
+    background:var(--blue-dark);
+
+    border-color:var(--blue-dark);
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media(max-width:1180px){
+
+    .ebi-client-grid{
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1000px){
+
+    .ebi-clients-hero-grid,
+    .ebi-clients-intro-grid,
+    .ebi-client-portfolio-head,
+    .ebi-client-work-head{
+        grid-template-columns:1fr;
+
+        gap:42px;
+    }
+
+
+    .ebi-client-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+
+    .ebi-client-work-list{
+        grid-template-columns:1fr 1fr;
+    }
+
+
+    .ebi-client-work-item:nth-child(2){
+        border-right:0;
+    }
+
+
+    .ebi-client-work-item:nth-child(-n+2){
+        border-bottom:1px solid var(--border);
+    }
+
+
+    .ebi-client-work-item:nth-child(3){
+        padding-left:0;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .ebi-clients-wrap{
+        width:calc(100% - 32px);
+    }
+
+
+    /* hero */
+
+    .ebi-clients-hero{
+        padding:70px 0 68px;
+    }
+
+
+    .ebi-clients-hero h1{
+        font-size:50px;
+    }
+
+
+    .ebi-clients-hero-side p{
+        font-size:17px;
+    }
+
+
+    /* intro */
+
+    .ebi-clients-intro{
+        padding:78px 0;
+    }
+
+
+    .ebi-clients-intro h2{
+        font-size:38px;
+    }
+
+
+    /* portfolio */
+
+    .ebi-client-portfolio{
+        padding:80px 0;
+    }
+
+
+    .ebi-clients-section-title{
+        font-size:39px;
+    }
+
+
+    .ebi-client-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+
+    .ebi-client-logo{
+        height:135px;
+
+        padding:20px;
+    }
+
+
+    .ebi-client-logo img{
+        max-width:82%;
+        max-height:67px;
+    }
+
+
+    .ebi-client-logo.is-tall img{
+        max-height:78px;
+    }
+
+
+    /* work */
+
+    .ebi-client-work{
+        padding:78px 0;
+    }
+
+
+    .ebi-client-work-list{
+        grid-template-columns:1fr;
+    }
+
+
+    .ebi-client-work-item,
+    .ebi-client-work-item + .ebi-client-work-item{
+        min-height:130px;
+
+        padding:25px 0;
+
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+
+    .ebi-client-work-item:last-child{
+        border-bottom:0;
+    }
+
+
+    /* final */
+
+    .ebi-clients-final{
+        padding:80px 0;
+    }
+
+
+    .ebi-clients-final-grid{
+        grid-template-columns:1fr;
+
+        gap:38px;
+    }
+
+
+    .ebi-clients-button{
+        width:100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media(max-width:430px){
+
+    .ebi-clients-hero h1{
+        font-size:44px;
+    }
+
+
+    .ebi-client-logo{
+        height:120px;
+
+        padding:18px 14px;
+    }
+
+
+    .ebi-clients-final h2{
+        font-size:40px;
+    }
+
+}
+
+</style>
+
+
+
+
+<section class="ebi-clients-hero">
+
+    <div class="ebi-clients-wrap">
+
+        <div class="ebi-clients-hero-grid">
+
+
+            <div>
+
+                <div class="ebi-clients-label">
+                    Clients / EasyBooks Iraq
+                </div>
+
+
+                <h1>
+
+                    Organizations we
+                    <span>work with.</span>
+
+                </h1>
+
+            </div>
+
+
+
+            <div class="ebi-clients-hero-side">
+
+                <p>
+
+                    EasyBooks supports organizations across Iraq
+                    with accounting, ERP implementation, business
+                    systems, development, training and long-term
+                    technical support.
+
+                </p>
+
+
+                <a href="#client-portfolio" class="ebi-clients-text-link">
+
+                    View our clients
+
+                    <span>↓</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="ebi-clients-intro">
+
+    <div class="ebi-clients-wrap">
+
+        <div class="ebi-clients-intro-grid">
+
+
+            <div>
+
+                <div class="ebi-clients-label">
+                    The relationship
+                </div>
+
+            </div>
+
+
+
+            <div class="ebi-clients-intro-content">
+
+                <h2>
+
+                    Different organizations.
+                    Different operating realities.
+                    <span>Different requirements.</span>
+
+                </h2>
+
+
+                <p class="ebi-clients-intro-copy">
+
+                    Good business systems begin with understanding
+                    the organization behind them. We work with clients
+                    to understand finance, operations, reporting,
+                    people and day-to-day processes before deciding
+                    how technology should support the business.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="ebi-client-portfolio" id="client-portfolio">
+
+    <div class="ebi-clients-wrap">
+
+
+        <div class="ebi-client-portfolio-head">
+
+
+            <div>
+
+                <div class="ebi-clients-label">
+                    Client portfolio
+                </div>
+
+
+                <h2 class="ebi-clients-section-title">
+                    Organizations we support.
+                </h2>
+
+            </div>
+
+
+
+            <div class="ebi-client-portfolio-copy">
+
+                <p>
+
+                    A selection of organizations that have worked
+                    with EasyBooks across ERP, accounting, technology
+                    and professional business services.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        
+
+        <div class="ebi-client-grid">
+
+
+            
+
+            <div class="ebi-client-logo is-tall">
+
+                <img src="https://www.easybooks-iq.com/web/image/4250-05a60d57/client29.webp" alt="Barzani Charity Foundation" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo is-wide">
+
+                <img src="https://www.easybooks-iq.com/web/image/4251-00f96707/client3.webp" alt="American University of Iraq, Sulaimani" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4253-6939a29c/1.webp" alt="AM Holding" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4206-fe1ffdd5/2.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo is-wide">
+
+                <img src="https://www.easybooks-iq.com/web/image/4254-38e3e92f/client6.webp" alt="Breezair" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4252-36d0ff0c/client7.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo is-tall">
+
+                <img src="https://www.easybooks-iq.com/web/image/6897-b2fa82e5/Channel8.webp" alt="Channel 8" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo is-wide">
+
+                <img src="https://www.easybooks-iq.com/web/image/4249-8de18d8d/client1.webp" alt="51 Labs" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4060-44fbc1c3/client12.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4062-731486f5/client23.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4064-94dea9c8/client18.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4208-77679feb/4.webp" alt="Travus" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4209-36035113/5.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4211-4aac99d5/6.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4210-683ee05d/8.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4212-fea7936a/7.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4065-074534da/client13.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4078-9f449485/client11.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4213-6b9694f2/9.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1276-68af4add/client21.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4068-49f306d4/client19.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1453-425b8253/client5.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4069-868c39d6/client16.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4073-0fab4247/client26.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4070-3cb1a245/client22.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4074-510ea836/449433212_453616997424769_2858806424209384470_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1975-4a442262/347431459_130751463358023_1412785260004183212_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4080-93ba6c3c/327319487_1300554273844553_9039332887751800344_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4075-ed09b057/476615960_2846007768943289_9080966734984773315_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1992-18773e0f/Hoshyar%20Baban.webp" alt="Hoshyar Baban" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1986-d985720b/278139991_375429511260117_8973135135903757627_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/1991-bedc94c9/My%20Website.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/4207-9a74dba2/3.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/6896-1ada399f/Shouq%20Al-Fajr.jpg" alt="Shouq Al-Fajr" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/6898-7cc9ddbc/Nation%20Trade.webp" alt="Nation Trade" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/6932-39655870/Yatay%20Group.webp" alt="Yatay Group" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/6933-4d1e72b7/Varsa%20Company.webp" alt="Varsa Company" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7181-63727bc3/Picture1.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7182-f1f43803/Picture2.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7981-fd793160/331961313_578496117505602_7401532422003511054_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7982-5a127078/Final_Logo_-_Size_Easy-Resize_com-870x1024.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7983-05b48a07/logo-new.png" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7984-442236f2/logo.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7985-e21b268d/347080628_772392997818993_6445893805692919975_n.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7986-4d8ec1ea/Mansur-Logo.0d03a3c1.png" alt="Mansur" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7987-38a79f12/logologo-150x150.webp" alt="" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7989-ac48c39a/MIC_final_30122017.webp" alt="MIC" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7988-1aa4ebf3/K1-new-logo-1024x742%20%281%29.webp" alt="K1" loading="lazy">
+
+            </div>
+
+
+            
+
+            <div class="ebi-client-logo">
+
+                <img src="https://www.easybooks-iq.com/web/image/7990-46446e0c/1c8b2501-b5f4-4285-b03c-2ebc1f01fb65_medium.webp" alt="" loading="lazy">
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="ebi-client-work">
+
+    <div class="ebi-clients-wrap">
+
+
+        <div class="ebi-client-work-head">
+
+
+            <div>
+
+                <div class="ebi-clients-label">
+                    What we support
+                </div>
+
+
+                <h2 class="ebi-clients-section-title">
+
+                    Work that connects
+                    business and technology.
+
+                </h2>
+
+            </div>
+
+
+
+            <p class="ebi-client-work-copy">
+
+                Our work spans business systems, finance,
+                implementation, development and the practical
+                support organizations need after a system goes live.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="ebi-client-work-list">
+
+
+            <div class="ebi-client-work-item">
+
+                <small>
+                    01
+                </small>
+
+                <h3>
+                    ERP &amp; Business Systems
+                </h3>
+
+            </div>
+
+
+            <div class="ebi-client-work-item">
+
+                <small>
+                    02
+                </small>
+
+                <h3>
+                    Accounting &amp; Finance
+                </h3>
+
+            </div>
+
+
+            <div class="ebi-client-work-item">
+
+                <small>
+                    03
+                </small>
+
+                <h3>
+                    Development &amp; Integration
+                </h3>
+
+            </div>
+
+
+            <div class="ebi-client-work-item">
+
+                <small>
+                    04
+                </small>
+
+                <h3>
+                    Training &amp; Support
+                </h3>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="ebi-clients-final">
+
+    <div class="ebi-clients-wrap">
+
+
+        <div class="ebi-clients-label">
+            Work with EasyBooks
+        </div>
+
+
+        <div class="ebi-clients-final-grid">
+
+
+            <h2>
+
+                Need systems that fit
+                the way <span>your business works?</span>
+
+            </h2>
+
+
+            <a href="/contactus" class="ebi-clients-button">
+
+                Talk to EasyBooks
+
+                <span>→</span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</section>

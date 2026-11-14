@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyBooks Homepage</title>
+</head>
+<body>
+<div id="easybooks-site">
+  <style>it
+    #easybooks-se {
+      --eb-primary: #0083D8;
+      --eb-primary-dark: #0A69AB;
+      --eb-green: #6FC13F;
+      --eb-green-dark: #4F9E27;
+      --eb-white: #fff;
+      --eb-soft: #F5F8FA;
+      --eb-heading: #101820;
+      --eb-text: #152336;
+      --eb-muted: #667785;
+      --eb-border: #DDE7ED;
+      --eb-radius: 18px;
+      --eb-radius-sm: 12px;
+      --eb-shadow: 0 18px 50px rgba(21, 35, 54, .09);
+      --eb-container: 1200px;
+      --eb-ease: 260ms cubic-bezier(.2, .7, .2, 1);
+      color: var(--eb-text);
+      background: var(--eb-white);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    #easybooks-site *,
+    #easybooks-site *::before,
+    #easybooks-site *::after {
+      box-sizing: border-box
+    }
+
+    #easybooks-site a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    #easybooks-site button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    #easybooks-site img {
+      max-width: 100%;
+      display: block
+    }
+
+    #easybooks-site .eb-container {
+      width: min(calc(100% - 40px), var(--eb-container));
+      margin: auto
+    }
+
+    #easybooks-site .eb-section {
+      padding: 112px 0;
+      position: relative
+    }
+
+    #easybooks-site .eb-soft {
+      background: var(--eb-soft)
+    }
+
+    #easybooks-site .eb-eyebrow {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      color: var(--eb-primary-dark);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin: 0 0 15px
+    }
+
+    #easybooks-site .eb-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--eb-green)
+    }
+
+    #easybooks-site .eb-heading {
+      margin: 0;
+      color: var(--eb-heading);
+      font-size: clamp(2.15rem, 4vw, 4.15rem);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      font-weight: 780;
+      max-width: 790px
+    }
+
+    #easybooks-site .eb-lead {
+      margin: 20px 0 0;
+      max-width: 650px;
+      color: var(--eb-muted);
+      font-size: 1.06rem
+    }
+
+    #easybooks-site .eb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      min-height: 48px;
+      padding: 0 21px;
+      font-weight: 750;
+      transition: transform var(--eb-ease), box-shadow var(--eb-ease), background var(--eb-ease), color var(--eb-ease);
+      white-space: nowrap
+    }
+
+    #easybooks-site .eb-btn:focus-visible,
+    #easybooks-site button:focus-visible,
+    #easybooks-site a:focus-visible {
+      outline: 3px solid rgba(0, 131, 216, .28);
+      outline-offset: 3px
+    }
+
+    #easybooks-site .eb-btn:hover {
+      transform: translateY(-2px)
+    }
+
+    #easybooks-site .eb-btn-primary {
+      background: var(--eb-primary);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 131, 216, .24)
+    }
+
+    #easybooks-site .eb-btn-primary:hover {
+      background: var(--eb-primary-dark)
+    }
+
+    #easybooks-site .eb-btn-quiet {
+      border-color: var(--eb-border);
+      background: #fff;
+      color: var(--eb-heading)
+    }
+
+    #easybooks-site .eb-btn-quiet:hover {
+      border-color: var(--eb-primary);
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-arrow {
+      font-size: 1.2em;
+      line-height: 0;
+      transition: transform var(--eb-ease)
+    }
+
+    #easybooks-site a:hover .eb-arrow {
+      transform: translateX(4px)
+    }
+
+    #easybooks-site .eb-nav-wrap {
+      height: 90px;
+      position: relative;
+      z-index: 20
+    }
+
+    #easybooks-site .eb-nav {
+      height: 90px;
+      position: fixed;
+      inset: 0 0 auto;
+      background: rgba(255, 255, 255, .76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(231, 237, 242, .66);
+      transition: background 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+      z-index: 30
+    }
+
+    #easybooks-site .eb-nav.is-scrolled {
+      background: #fff;
+      border-color: #E7EDF2;
+      box-shadow: 0 8px 24px rgba(21, 35, 54, .07)
+    }
+
+    #easybooks-site .eb-nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      max-width: 1320px
+    }
+
+    #easybooks-site .eb-nav .eb-container {
+      width: min(calc(100% - 64px), 1320px)
+    }
+
+    #easybooks-site .eb-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+      min-width: 170px
+    }
+
+    #easybooks-site .eb-logo img {
+      width: 42px;
+      height: 55px;
+      object-fit: contain;
+      object-position: top
+    }
+
+    #easybooks-site .eb-logo-text {
+      font-family: Inter, Arial, sans-serif;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--eb-primary-dark);
+      letter-spacing: -.045em;
+      line-height: 1
+    }
+
+    #easybooks-site .eb-logo-text small {
+      display: block;
+      color: var(--eb-green-dark);
+      font-size: .57rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: 5px
+    }
+
+    #easybooks-site .eb-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 29px;
+      margin-left: auto
+    }
+
+    #easybooks-site .eb-nav-link {
+      font-family: Inter, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--eb-heading);
+      position: relative;
+      padding: 9px 0;
+      border: 0;
+      background: transparent;
+      white-space: nowrap;
+      transition: color 250ms ease
+    }
+
+    #easybooks-site .eb-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 2px;
+      background: var(--eb-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 250ms ease
+    }
+
+    #easybooks-site .eb-nav-link:hover,
+    #easybooks-site .eb-nav-link[aria-expanded="true"],
+    #easybooks-site .eb-nav-link:focus-visible {
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-nav-link:hover::after,
+    #easybooks-site .eb-nav-link[aria-expanded="true"]::after {
+      transform: scaleX(1)
+    }
+
+    #easybooks-site .eb-solutions-holder {
+      position: relative
+    }
+
+    #easybooks-site .eb-solutions-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    #easybooks-site .eb-solutions-toggle svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 250ms ease
+    }
+
+    #easybooks-site .eb-solutions-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg)
+    }
+
+    #easybooks-site .eb-solutions-menu {
+      position: absolute;
+      top: calc(100% - 8px);
+      left: 50%;
+      width: 510px;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 21px;
+      background: #fff;
+      border: 1px solid #E7EDF2;
+      border-radius: 16px;
+      box-shadow: 0 20px 48px rgba(21, 35, 54, .13);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+      z-index: 2
+    }
+
+    #easybooks-site .eb-solutions-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    #easybooks-site .eb-solutions-menu p {
+      margin: 0 0 13px;
+      color: var(--eb-muted);
+      font: 600 11px/1.4 Inter, Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    #easybooks-site .eb-solutions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px
+    }
+
+    #easybooks-site .eb-solutions-grid a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 9px;
+      color: var(--eb-heading);
+      font: 600 13px/1.25 Inter, Arial, sans-serif;
+      transition: background 200ms ease, color 200ms ease
+    }
+
+    #easybooks-site .eb-solutions-grid a span {
+      color: var(--eb-primary);
+      font-size: 10px;
+      font-weight: 800
+    }
+
+    #easybooks-site .eb-solutions-grid a:hover {
+      background: #F5F9FC;
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none
+    }
+
+    #easybooks-site .eb-language {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #E7EDF2;
+      border-radius: 999px;
+      color: var(--eb-heading);
+      font: 700 11px/1 Inter, Arial, sans-serif;
+      letter-spacing: .05em
+    }
+
+    #easybooks-site .eb-language strong {
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-language i {
+      width: 1px;
+      height: 12px;
+      background: #D8E2E9
+    }
+
+    #easybooks-site .eb-profile-button {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #E7EDF2;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--eb-heading);
+      transition: border-color 250ms ease, color 250ms ease, background 250ms ease
+    }
+
+    #easybooks-site .eb-profile-button:hover {
+      border-color: var(--eb-primary);
+      color: var(--eb-primary);
+      background: #F5F9FC
+    }
+
+    #easybooks-site .eb-profile-button svg {
+      width: 16px;
+      height: 16px
+    }
+
+    #easybooks-site .eb-nav-cta {
+      min-height: 42px;
+      padding: 0 19px;
+      font: 700 14px/1 Inter, Arial, sans-serif
+    }
+
+    #easybooks-site .eb-menu-button {
+      display: none;
+      border: 1px solid #E7EDF2;
+      background: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: var(--eb-heading)
+    }
+
+    #easybooks-site .eb-menu-icon {
+      display: grid;
+      gap: 4px;
+      width: 18px;
+      margin: auto
+    }
+
+    #easybooks-site .eb-menu-icon i {
+      height: 1.5px;
+      width: 100%;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 250ms ease, opacity 250ms ease
+    }
+
+    #easybooks-site .eb-menu-button[aria-expanded="true"] .eb-menu-icon i:nth-child(1) {
+      transform: translateY(5.5px) rotate(45deg)
+    }
+
+    #easybooks-site .eb-menu-button[aria-expanded="true"] .eb-menu-icon i:nth-child(2) {
+      opacity: 0
+    }
+
+    #easybooks-site .eb-menu-button[aria-expanded="true"] .eb-menu-icon i:nth-child(3) {
+      transform: translateY(-5.5px) rotate(-45deg)
+    }
+
+    #easybooks-site .eb-mobile-menu {
+      display: block;
+      position: fixed;
+      inset: 90px 0 0;
+      background: rgba(255, 255, 255, .98);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 25;
+      padding: 32px max(24px, calc((100vw - 1320px)/2 + 24px)) 42px;
+      overflow: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 250ms ease, transform 250ms ease, visibility 250ms ease
+    }
+
+    #easybooks-site .eb-mobile-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0)
+    }
+
+    #easybooks-site .eb-mobile-menu a {
+      display: block;
+      padding: 18px 0;
+      border-bottom: 1px solid #E7EDF2;
+      color: var(--eb-heading);
+      font: 700 clamp(1.35rem, 5vw, 2rem)/1.1 Inter, Arial, sans-serif;
+      letter-spacing: -.04em
+    }
+
+    #easybooks-site .eb-mobile-menu a:hover {
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-mobile-contact {
+      display: grid;
+      gap: 8px;
+      margin-top: 32px;
+      padding: 20px;
+      background: #F5F9FC;
+      border-radius: 14px;
+      color: var(--eb-muted);
+      font: 500 14px/1.45 Inter, Arial, sans-serif
+    }
+
+    #easybooks-site .eb-mobile-contact a {
+      display: inline;
+      padding: 0;
+      border: 0;
+      color: var(--eb-primary);
+      font: 700 14px/1.45 Inter, Arial, sans-serif;
+      letter-spacing: 0
+    }
+
+    #easybooks-site .eb-hero {
+      padding: 76px 0 82px;
+      background: linear-gradient(180deg, #fff 0%, #f9fcfe 100%)
+    }
+
+    #easybooks-site .eb-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(450px, .95fr);
+      gap: 70px;
+      align-items: center
+    }
+
+    #easybooks-site .eb-hero-grid> :last-child {
+      position: relative;
+      top: 42px
+    }
+
+    #easybooks-site .eb-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 17px;
+      color: var(--eb-primary);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    #easybooks-site .eb-hero-eyebrow i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--eb-green);
+      box-shadow: 0 0 0 5px rgba(111, 193, 63, .13)
+    }
+
+    #easybooks-site .eb-hero h1 {
+      color: var(--eb-heading);
+      font-size: clamp(3.1rem, 5.3vw, 5.5rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+      margin: 0;
+      max-width: 680px
+    }
+
+    #easybooks-site .eb-hero h1 em {
+      font-style: normal;
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-hero-copy {
+      max-width: 555px;
+      margin: 24px 0 30px;
+      color: var(--eb-muted);
+      font-size: 1.1rem
+    }
+
+    #easybooks-site .eb-hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    #easybooks-site .eb-dashboard {
+      position: relative;
+      background: #fff;
+      border: 1px solid #dce8ef;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 28px 65px rgba(8, 73, 119, .14)
+    }
+
+    #easybooks-site .eb-dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 4px 18px;
+      border-bottom: 1px solid var(--eb-border)
+    }
+
+    #easybooks-site .eb-dots {
+      display: flex;
+      gap: 5px
+    }
+
+    #easybooks-site .eb-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d4dfe5
+    }
+
+    #easybooks-site .eb-dots i:nth-child(1) {
+      background: #ffb3a8
+    }
+
+    #easybooks-site .eb-dots i:nth-child(2) {
+      background: #ffd486
+    }
+
+    #easybooks-site .eb-dots i:nth-child(3) {
+      background: #9ddc7e
+    }
+
+    #easybooks-site .eb-dashboard-title {
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #536675
+    }
+
+    #easybooks-site .eb-live {
+      font-size: .72rem;
+      color: var(--eb-green-dark);
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    #easybooks-site .eb-live i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--eb-green);
+      animation: eb-pulse 2s infinite
+    }
+
+    #easybooks-site .eb-dash-main {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 13px;
+      padding-top: 14px
+    }
+
+    #easybooks-site .eb-chart-card,
+    #easybooks-site .eb-summary-card,
+    #easybooks-site .eb-kpi {
+      border: 1px solid #e4edf2;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(21, 35, 54, .04)
+    }
+
+    #easybooks-site .eb-chart-card {
+      padding: 18px
+    }
+
+    #easybooks-site .eb-chart-card header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start
+    }
+
+    #easybooks-site .eb-chart-card h3,
+    #easybooks-site .eb-summary-card h3 {
+      font-size: .88rem;
+      margin: 0;
+      color: var(--eb-heading)
+    }
+
+    #easybooks-site .eb-chart-card small,
+    #easybooks-site .eb-summary-card small {
+      color: var(--eb-muted);
+      font-size: .7rem
+    }
+
+    #easybooks-site .eb-chart-value {
+      display: block;
+      margin-top: 5px;
+      color: var(--eb-heading);
+      font-size: 1.34rem;
+      letter-spacing: -.05em
+    }
+
+    #easybooks-site .eb-chart-status {
+      color: var(--eb-green-dark);
+      font-size: .72rem;
+      font-weight: 800
+    }
+
+    #easybooks-site .eb-chart {
+      height: 166px;
+      margin-top: 11px;
+      width: 100%;
+      overflow: visible
+    }
+
+    #easybooks-site .eb-chart .grid {
+      stroke: #e4edf2;
+      stroke-width: 1
+    }
+
+    #easybooks-site .eb-chart .area {
+      fill: url(#eb-chart-fill)
+    }
+
+    #easybooks-site .eb-chart .line {
+      fill: none;
+      stroke: var(--eb-primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 580;
+      stroke-dashoffset: 580;
+      animation: eb-chart 2s .2s forwards
+    }
+
+    #easybooks-site .eb-chart .point {
+      fill: var(--eb-green);
+      stroke: #fff;
+      stroke-width: 3
+    }
+
+    #easybooks-site .eb-summary-card {
+      padding: 16px;
+      background: linear-gradient(145deg, #f7fbfe, #fff)
+    }
+
+    #easybooks-site .eb-summary-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 15px
+    }
+
+    #easybooks-site .eb-summary-item {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      font-size: .76rem;
+      color: #607181
+    }
+
+    #easybooks-site .eb-summary-icon {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      color: var(--eb-primary);
+      background: #eaf6fd;
+      font-weight: 800
+    }
+
+    #easybooks-site .eb-summary-icon.green {
+      color: var(--eb-green-dark);
+      background: #eff9e9
+    }
+
+    #easybooks-site .eb-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 13px
+    }
+
+    #easybooks-site .eb-kpi {
+      padding: 13px
+    }
+
+    #easybooks-site .eb-kpi span {
+      display: block;
+      color: var(--eb-muted);
+      font-size: .69rem
+    }
+
+    #easybooks-site .eb-kpi strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.18rem;
+      letter-spacing: -.04em;
+      color: var(--eb-heading)
+    }
+
+    #easybooks-site .eb-kpi em {
+      color: var(--eb-green-dark);
+      font-size: .67rem;
+      font-style: normal;
+      font-weight: 700
+    }
+
+    #easybooks-site .eb-clients {
+      padding: 110px 0;
+      background: #fff
+    }
+
+    #easybooks-site .eb-client-head {
+      text-align: center;
+      margin: 0 auto 51px
+    }
+
+    #easybooks-site .eb-client-head .eb-eyebrow {
+      margin: 0 0 10px;
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-client-head h2 {
+      margin: 0;
+      color: var(--eb-heading);
+      font-size: clamp(2.45rem, 4vw, 4.25rem);
+      font-weight: 780;
+      line-height: .97;
+      letter-spacing: -.07em
+    }
+
+    #easybooks-site .eb-logo-divider {
+      height: 1px;
+      background: #E7EDF2;
+      margin-bottom: 42px
+    }
+
+    #easybooks-site .eb-marquee {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent)
+    }
+
+    #easybooks-site .eb-marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      animation: eb-marquee 34s linear infinite;
+      will-change: transform
+    }
+
+    #easybooks-site .eb-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex: none
+    }
+
+    #easybooks-site .eb-marquee:hover .eb-marquee-track {
+      animation-play-state: paused
+    }
+
+    #easybooks-site .eb-client-logo {
+      width: 150px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      filter: grayscale(1) opacity(.5);
+      transition: filter 250ms ease, opacity 250ms ease
+    }
+
+    #easybooks-site .eb-client-logo:hover {
+      filter: grayscale(0) opacity(1)
+    }
+
+    #easybooks-site .eb-client-logo img {
+      display: block;
+      max-width: 100%;
+      height: 42px;
+      object-fit: contain
+    }
+
+    @media(max-width:1100px) {
+      #easybooks-site .eb-client-logo {
+        width: 170px
+      }
+
+      #easybooks-site .eb-marquee-group {
+        gap: 50px
+      }
+    }
+
+    @media(max-width:900px) {
+      #easybooks-site .eb-client-logo {
+        width: 144px
+      }
+    }
+
+    @media(max-width:700px) {
+      #easybooks-site .eb-clients {
+        padding: 110px 0
+      }
+
+      #easybooks-site .eb-client-head {
+        margin-bottom: 40px
+      }
+
+      #easybooks-site .eb-logo-divider {
+        margin-bottom: 34px
+      }
+
+      #easybooks-site .eb-client-logo {
+        width: 140px;
+        height: 42px
+      }
+
+      #easybooks-site .eb-marquee-group {
+        gap: 50px
+      }
+    }
+
+    #easybooks-site .eb-story-header .eb-eyebrow {
+      margin: 0 0 16px;
+      color: var(--eb-primary);
+      letter-spacing: .05em
+    }
+
+    #easybooks-site .eb-platform-sub {
+      margin: 22px auto 0;
+      font-size: 1.18rem;
+      color: var(--eb-muted);
+      max-width: 520px;
+      line-height: 1.5
+    }
+
+    #easybooks-site .eb-header-problem {
+      z-index: 2;
+      opacity: 1
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-header-problem {
+      animation: eb-fade-out .6s ease 1.4s forwards
+    }
+
+    #easybooks-site .eb-header-platform {
+      z-index: 1;
+      opacity: 0
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-header-platform {
+      animation: eb-fade-in .8s ease 1.8s forwards
+    }
+
+    #easybooks-site .eb-ecosystem-diagram {
+      position: relative;
+      width: 700px;
+      height: 700px;
+      margin: 0 auto
+    }
+
+    #easybooks-site .eb-chaos-lines,
+    #easybooks-site .eb-ecosystem-orbits {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    #easybooks-site .eb-chaos-broken line {
+      stroke: #d1dde8;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 10;
+      stroke-linecap: round
+    }
+
+    #easybooks-site .eb-chaos-solid line {
+      stroke: var(--eb-primary);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-chaos-solid line {
+      animation: eb-solid-draw 1.2s cubic-bezier(.22, 1, .36, 1) .4s forwards
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-chaos-lines {
+      animation: eb-chaos-fade .5s ease 1.6s forwards
+    }
+
+    #easybooks-site .eb-orbit {
+      fill: none;
+      stroke: rgba(0, 131, 216, .12);
+      stroke-width: 1;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-orbit {
+      animation: eb-orbit-draw 1.6s cubic-bezier(.22, 1, .36, 1) 2.4s forwards
+    }
+
+    #easybooks-site .eb-eco-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(.85);
+      opacity: 0;
+      background: linear-gradient(135deg, var(--eb-primary), var(--eb-primary-dark));
+      padding: 16px 48px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      box-shadow: 0 20px 40px rgba(0, 131, 216, .25), 0 0 0 1px rgba(0, 131, 216, .1);
+      z-index: 3
+    }
+
+    #easybooks-site .eb-story-chapter.is-visible .eb-eco-center {
+      animation: eb-center-in .8s cubic-bezier(.16, 1, .3, 1) 2.6s forwards
+    }
+    #easybooks-site .eb-story-chapter {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    #easybooks-site .eb-story-nodes {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #easybooks-site .eb-story-node {
+      position: absolute;
+      left: var(--sx);
+      top: var(--sy);
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+      filter: grayscale(1) opacity(0.65);
+    }
+
+    #easybooks-site .eb-story-node span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--eb-heading);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(21, 35, 54, 0.08);
+      letter-spacing: -0.01em;
+    }
+    #easybooks-site .eb-story-chapter.is-visible .eb-story-node {
+      animation: eb-node-morph 1.4s cubic-bezier(.22, 1, .36, 1) 1.4s forwards, eb-eco-float 5s ease-in-out infinite;
+      animation-delay: 1.4s, calc(3s + var(--f))
+    }
+
+    #easybooks-site .eb-eco-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(21, 35, 54, .06), 0 1px 3px rgba(0, 0, 0, .02);
+      transition: transform 400ms cubic-bezier(.16, 1, .3, 1), box-shadow 400ms cubic-bezier(.16, 1, .3, 1)
+    }
+
+    #easybooks-site .eb-eco-icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      transition: transform 400ms cubic-bezier(.16, 1, .3, 1)
+    }
+
+    #easybooks-site .eb-story-node:hover .eb-eco-icon {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 131, 216, .14), 0 2px 6px rgba(0, 0, 0, .04)
+    }
+
+    #easybooks-site .eb-story-node:hover .eb-eco-icon img {
+      transform: scale(1.06)
+    }
+
+    @keyframes eb-solid-draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes eb-chaos-fade {
+      to {
+        opacity: 0;
+        visibility: hidden
+      }
+    }
+
+    @keyframes eb-fade-out {
+      to {
+        opacity: 0;
+        visibility: hidden
+      }
+    }
+
+    @keyframes eb-fade-in {
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes eb-orbit-draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes eb-center-in {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1)
+      }
+    }
+
+    @keyframes eb-node-morph {
+      0% {
+        left: var(--sx);
+        top: var(--sy);
+        filter: grayscale(1) opacity(.65)
+      }
+
+      100% {
+        left: var(--ex);
+        top: var(--ey);
+        filter: grayscale(0) opacity(1)
+      }
+    }
+
+    @keyframes eb-eco-float {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%)
+      }
+
+      50% {
+        transform: translate(-50%, calc(-50% - 5px))
+      }
+    }
+
+    @media(max-width:1000px) {
+      #easybooks-site .eb-ecosystem-diagram {
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -50px
+      }
+    }
+
+    @media(max-width:700px) {
+
+      #easybooks-site .eb-ecosystem-diagram {
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+        height: auto;
+        margin-bottom: 0
+      }
+
+      #easybooks-site .eb-chaos-lines,
+      #easybooks-site .eb-ecosystem-orbits {
+        display: none
+      }
+
+      #easybooks-site .eb-eco-center {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        animation: eb-fade-up 600ms forwards;
+        padding: 16px;
+        animation-delay: 2.5s !important
+      }
+
+      @keyframes eb-mobile-morph {
+        0% {
+          filter: grayscale(1) opacity(.65)
+        }
+
+        100% {
+          filter: grayscale(0) opacity(1)
+        }
+      }
+
+      #easybooks-site .eb-eco-icon {
+        width: 32px;
+        height: 32px;
+        box-shadow: none;
+        border-radius: 6px;
+        background: transparent
+      }
+
+      #easybooks-site .eb-eco-icon img {
+        width: 22px;
+        height: 22px
+      }
+
+      #easybooks-site .eb-story-node:hover .eb-eco-icon {
+        transform: none;
+        box-shadow: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #easybooks-site .eb-story-chapter.is-visible * {
+        animation-delay: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important
+      }
+    }
+
+    #easybooks-site .eb-dashboard-section {
+      background: #102535;
+      color: white;
+      overflow: hidden
+    }
+
+    #easybooks-site .eb-dashboard-section .eb-heading {
+      color: #fff
+    }
+
+    #easybooks-site .eb-dashboard-section .eb-lead {
+      color: #c5d8e2
+    }
+
+    #easybooks-site .eb-dashboard-section .eb-eyebrow {
+      color: #8dd3ff
+    }
+
+    #easybooks-site .eb-department {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      margin-top: 45px;
+      align-items: stretch
+    }
+
+    #easybooks-site .eb-dept-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    #easybooks-site .eb-dept-tab {
+      border: 1px solid rgba(255, 255, 255, .13);
+      background: rgba(255, 255, 255, .05);
+      color: #c3d7e1;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: .93rem;
+      font-weight: 700;
+      transition: all var(--eb-ease)
+    }
+
+    #easybooks-site .eb-dept-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--eb-heading);
+      border-color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .16)
+    }
+
+    #easybooks-site .eb-dept-panel {
+      background: #fff;
+      color: var(--eb-text);
+      border-radius: var(--eb-radius);
+      padding: 30px;
+      min-height: 370px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .18)
+    }
+
+    #easybooks-site .eb-dept-panel-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start
+    }
+
+    #easybooks-site .eb-dept-panel h3 {
+      font-size: 1.75rem;
+      letter-spacing: -.05em;
+      margin: 0;
+      color: var(--eb-heading)
+    }
+
+    #easybooks-site .eb-dept-panel p {
+      margin: 6px 0 0;
+      color: var(--eb-muted)
+    }
+
+    #easybooks-site .eb-demo {
+      font-size: .68rem;
+      font-weight: 800;
+      color: var(--eb-primary-dark);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: #eaf6fd;
+      padding: 7px 9px;
+      border-radius: 999px;
+      white-space: nowrap
+    }
+
+    #easybooks-site .eb-dept-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 22px;
+      margin-top: 23px
+    }
+
+    #easybooks-site .eb-dept-chart {
+      height: 165px;
+      padding: 17px;
+      border-radius: 13px;
+      background: var(--eb-soft)
+    }
+
+    #easybooks-site .eb-dept-chart svg {
+      height: 100%;
+      width: 100%
+    }
+
+    #easybooks-site .eb-dept-chart path {
+      fill: none;
+      stroke: var(--eb-primary);
+      stroke-width: 3;
+      stroke-linecap: round
+    }
+
+    #easybooks-site .eb-dept-bars {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+      height: 100%
+    }
+
+    #easybooks-site .eb-dept-bars i {
+      width: 19%;
+      background: linear-gradient(180deg, #8bd1f8, var(--eb-primary));
+      border-radius: 5px 5px 2px 2px
+    }
+
+    #easybooks-site .eb-dept-side {
+      display: grid;
+      gap: 10px
+    }
+
+    #easybooks-site .eb-dept-kpi {
+      border: 1px solid var(--eb-border);
+      border-radius: 11px;
+      padding: 12px
+    }
+
+    #easybooks-site .eb-dept-kpi span {
+      font-size: .7rem;
+      color: var(--eb-muted)
+    }
+
+    #easybooks-site .eb-dept-kpi strong {
+      display: block;
+      color: var(--eb-heading);
+      font-size: 1.2rem
+    }
+
+    #easybooks-site .eb-dept-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    #easybooks-site .eb-dept-detail {
+      padding: 12px;
+      border-top: 2px solid var(--eb-primary);
+      background: #fbfdfe;
+      font-size: .76rem;
+      color: var(--eb-muted)
+    }
+
+    #easybooks-site .eb-dept-detail strong {
+      display: block;
+      color: var(--eb-heading);
+      margin-bottom: 3px
+    }
+
+    /* 
+      TECHNOLOGY PLATFORMS CSS
+    */
+    #easybooks-site .eb-platforms-section {
+      padding: 120px 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    #easybooks-site .eb-platforms-intro {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    /* Horizontal Tab Selector */
+    #easybooks-site .eb-platform-tabs-wrapper {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 64px auto;
+      position: relative;
+    }
+    
+    #easybooks-site .eb-platform-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px;
+      background: rgba(21, 35, 54, 0.03);
+      border-radius: 12px;
+      border: 1px solid rgba(21, 35, 54, 0.04);
+    }
+    
+    #easybooks-site .eb-platform-tab {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--eb-muted);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    #easybooks-site .eb-platform-tab:hover {
+      color: var(--eb-heading);
+    }
+    
+    #easybooks-site .eb-platform-tab.is-active {
+      background: #ffffff;
+      color: var(--eb-heading);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(21, 35, 54, 0.04), 0 1px 2px rgba(21, 35, 54, 0.02);
+    }
+    
+    #easybooks-site .eb-platform-tab::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 16px;
+      height: 3px;
+      background: var(--eb-primary);
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+      transform-origin: center;
+    }
+    #easybooks-site .eb-platform-tab.is-active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+    
+    /* Showcase Shell */
+    #easybooks-site .eb-platform-showcase {
+      width: 100%;
+      max-width: 1180px; 
+      margin: 0 auto;
+      height: 720px; 
+      background: var(--eb-soft);
+      border-radius: 24px;
+      border: 1px solid rgba(21, 35, 54, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #easybooks-site .eb-platform-showcase-inner {
+      position: absolute;
+      inset: 32px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(21, 35, 54, 0.06);
+      border: 1px solid rgba(21, 35, 54, 0.04);
+      overflow: hidden;
+      display: flex;
+    }
+    
+    /* Base OS Shell */
+    #easybooks-site .eb-mock-dash {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    #easybooks-site .eb-dash-sidebar {
+      width: 72px;
+      flex-shrink: 0;
+      background: #fafbfc;
+      border-right: 1px solid rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      gap: 16px;
+      z-index: 10;
+    }
+    
+    #easybooks-site .eb-dash-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f0f2f5;
+    }
+    #easybooks-site .eb-dash-icon.is-brand {
+      background: var(--eb-primary);
+      margin-bottom: 16px;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+    }
+    
+    #easybooks-site .eb-dash-content-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    
+    #easybooks-site .eb-dash-topbar {
+      height: 64px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 32px;
+      z-index: 9;
+    }
+    
+    #easybooks-site .eb-dash-brand-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eb-heading);
+    }
+    
+    #easybooks-site .eb-dash-search {
+      width: 280px;
+      height: 32px;
+      background: #f0f2f5;
+      border-radius: 8px;
+    }
+    
+    #easybooks-site .eb-dash-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--eb-primary-light);
+      margin-left: auto;
+    }
+    
+    #easybooks-site .eb-dash-main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* States */
+    #easybooks-site .eb-dash-state {
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 400ms cubic-bezier(.22,1,.36,1), transform 400ms cubic-bezier(.22,1,.36,1), visibility 400ms;
+      pointer-events: none;
+    }
+    #easybooks-site .eb-dash-state.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #easybooks-site .eb-dash-state {
+        transition: none !important;
+        transform: none !important;
+      }
+      #easybooks-site .eb-platform-tab::after {
+        transition: none !important;
+      }
+    }
+    
+    /* Common UI Elements */
+    #easybooks-site .eb-dash-row { display: flex; gap: 24px; }
+    #easybooks-site .eb-dash-col { display: flex; flex-direction: column; gap: 24px; }
+    #easybooks-site .eb-dash-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(21, 35, 54, 0.03);
+      border: 1px solid rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+    #easybooks-site .eb-dash-label {
+      font-size: 0.7rem;
+      color: var(--eb-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    #easybooks-site .eb-dash-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--eb-heading);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    #easybooks-site .eb-dash-skeleton {
+      background: #f0f2f5;
+      border-radius: 4px;
+    }
+    #easybooks-site .eb-dash-bar {
+      background: var(--eb-primary-light);
+      border-radius: 4px 4px 0 0;
+    }
+    #easybooks-site .eb-dash-bar.is-primary { background: var(--eb-primary); }
+    #easybooks-site .eb-dash-bar.is-green { background: var(--eb-green); }
+    
+    /* Responsive */
+    @media (max-width: 800px) {
+      #easybooks-site .eb-platform-tabs-wrapper {
+        margin-bottom: 32px;
+      }
+      #easybooks-site .eb-platform-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px; /* For scrollbar */
+        -webkit-overflow-scrolling: touch;
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      #easybooks-site .eb-platform-tab {
+        flex: 0 0 auto;
+      }
+      #easybooks-site .eb-platform-showcase {
+        height: 850px;
+      }
+      #easybooks-site .eb-platform-showcase-inner { inset: 16px; }
+      #easybooks-site .eb-dash-state { 
+        padding: 16px; 
+        overflow-y: auto; 
+        overflow-x: hidden; 
+      }
+      
+      /* Internal Dashboard Responsive Grids */
+      #easybooks-site #state-netsuite .eb-netsuite-kpi-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      #easybooks-site #state-zoho .eb-zoho-split { grid-template-columns: 1fr; }
+      #easybooks-site #state-qb .eb-qb-split { grid-template-columns: 1fr; }
+      #easybooks-site #state-hr .eb-hr-kpi-row { grid-template-columns: 1fr; gap: 16px; }
+    }
+    
+    /* =====================================
+       SPECIFIC PLATFORM TEMPLATES CSS
+       ===================================== */
+    
+    /* 1. Odoo (Sales, Inventory, Finance) */
+    #easybooks-site #state-odoo .eb-dash-card { flex: 1; justify-content: flex-start; }
+    #easybooks-site #state-odoo .eb-odoo-chart-area { height: 200px; display: flex; align-items: flex-end; gap: 12px; margin-top: 16px;}
+    #easybooks-site #state-odoo .eb-odoo-timeline { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+    
+    /* 2. Oracle NetSuite (Consolidation) */
+    #easybooks-site #state-netsuite .eb-netsuite-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    #easybooks-site #state-netsuite .eb-netsuite-chart { height: 260px; display: flex; align-items: flex-end; gap: 8px; margin-top: 16px; }
+    #easybooks-site #state-netsuite .eb-netsuite-entity-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    
+    /* 3. Zoho Books (Invoices, Cash Flow) */
+    #easybooks-site #state-zoho .eb-zoho-hero-chart { height: 180px; background: linear-gradient(180deg, rgba(9, 99, 219, 0.1) 0%, rgba(9, 99, 219, 0) 100%); border-top: 2px solid var(--eb-primary); margin-top: 16px; }
+    #easybooks-site #state-zoho .eb-zoho-split { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; flex: 1; }
+    
+    /* 4. QuickBooks (Expenses, P&L) */
+    #easybooks-site #state-qb .eb-qb-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 100%; }
+    #easybooks-site #state-qb .eb-qb-donut { width: 120px; height: 120px; border-radius: 50%; border: 16px solid var(--eb-primary-light); border-top-color: var(--eb-primary); margin: 24px auto; }
+    
+    /* 5. Travel Suite (Bookings, Itinerary) */
+    #easybooks-site #state-travel .eb-travel-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 16px; }
+    #easybooks-site #state-travel .eb-travel-cal-day { height: 48px; background: #f0f2f5; border-radius: 4px; }
+    #easybooks-site #state-travel .eb-travel-cal-day.is-booked { background: var(--eb-primary); }
+    
+    /* 6. HR Suite (Employees, Attendance) */
+    #easybooks-site #state-hr .eb-hr-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    #easybooks-site #state-hr .eb-hr-heatmap { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 16px; }
+    #easybooks-site #state-hr .eb-hr-heat-cell { aspect-ratio: 1; background: var(--eb-green); border-radius: 2px; opacity: 0.8;}
+    #easybooks-site #state-hr .eb-hr-heat-cell:nth-child(3n) { opacity: 0.3; }
+
+    #easybooks-site .eb-services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 54px
+    }
+
+    #easybooks-site .eb-service-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(21, 35, 54, 0.06);
+      box-shadow: 0 12px 36px rgba(21, 35, 54, 0.03), 0 2px 8px rgba(21, 35, 54, 0.02);
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    #easybooks-site .eb-service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 40px 80px rgba(0, 131, 216, 0.07), 0 16px 32px rgba(21, 35, 54, 0.04), 0 0 0 1px rgba(0, 131, 216, 0.1);
+      border-color: transparent
+    }
+
+    #easybooks-site .eb-svc-top {
+      height: 145px;
+      border-bottom: 1px solid #e2edf4;
+      display: grid;
+      place-items: center;
+      background: #fafcfd;
+      transition: border-color 400ms cubic-bezier(0.16, 1, 0.3, 1), background 400ms cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    #easybooks-site .eb-service-card:hover .eb-svc-top {
+      border-bottom-color: rgba(0, 131, 216, .15);
+      background: #fff
+    }
+
+    #easybooks-site .eb-svc-svg {
+      width: 200px;
+      height: 120px;
+      overflow: visible;
+      transform: scale(var(--svg-opt-scale, 1.42)) translateY(var(--svg-opt-y, 0px));
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    #easybooks-site .eb-service-card:hover .eb-svc-svg {
+      transform: scale(calc(var(--svg-opt-scale, 1.42) + 0.04)) translateY(calc(var(--svg-opt-y, 0px) - 2px));
+      filter: drop-shadow(0 8px 24px rgba(0, 131, 216, 0.18))
+    }
+
+    #easybooks-site .eb-svc-bot {
+      padding: 20px 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    #easybooks-site .eb-svc-num {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--eb-green-dark);
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    #easybooks-site .eb-service-card:hover .eb-svc-num {
+      transform: translateX(2px)
+    }
+
+    #easybooks-site .eb-service-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+      color: var(--eb-heading);
+      transition: color 400ms cubic-bezier(0.16, 1, 0.3, 1)
+    }
+
+    #easybooks-site .eb-service-card:hover h3 {
+      color: var(--eb-primary-dark)
+    }
+
+    #easybooks-site .eb-service-card p {
+      margin: auto 0 0;
+      font-size: 0.87rem;
+      color: #637683;
+      line-height: 1.55
+    }
+
+    #easybooks-site .eb-svc-svg * {
+      --sviz-dur: 3.2s;
+      --sviz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sviz-delay: 0s;
+      transition: stroke 350ms ease, fill 350ms ease
+    }
+
+    #easybooks-site .eb-service-card:hover .eb-svc-svg * {
+      --sviz-dur: 2.8s
+    }
+
+    #easybooks-site .sviz-stroke-light {
+      stroke: #d8e5ee
+    }
+
+    #easybooks-site .sviz-stroke-dark {
+      stroke: #61a8d8
+    }
+
+    #easybooks-site .sviz-stroke-primary {
+      stroke: var(--eb-primary)
+    }
+
+    #easybooks-site .sviz-fill-light {
+      fill: #d8e5ee
+    }
+
+    #easybooks-site .sviz-fill-dark {
+      fill: #61a8d8
+    }
+
+    #easybooks-site .sviz-fill-primary {
+      fill: var(--eb-primary)
+    }
+
+    #easybooks-site .sviz-stroke-accent {
+      stroke: var(--eb-green)
+    }
+
+    #easybooks-site .sviz-fill-accent {
+      fill: var(--eb-green)
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-stroke-light {
+      stroke: #b6d2e6
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-stroke-dark {
+      stroke: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-fill-light {
+      fill: #b6d2e6
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-fill-dark {
+      fill: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-stroke-accent {
+      stroke: var(--eb-green-dark)
+    }
+
+    #easybooks-site .eb-service-card:hover .sviz-fill-accent {
+      fill: var(--eb-green-dark)
+    }
+
+    #easybooks-site .sviz-draw {
+      stroke-dasharray: 150;
+      stroke-dashoffset: 150;
+      animation: sviz-draw var(--sviz-dur) ease-in-out infinite
+    }
+
+    #easybooks-site .sviz-travel {
+      animation: sviz-travel var(--sviz-dur) ease-in-out infinite;
+      offset-path: var(--travel-path)
+    }
+
+    #easybooks-site .sviz-travel-linear {
+      animation: sviz-travel-linear var(--sviz-dur) ease-in-out infinite
+    }
+
+    #easybooks-site .sviz-pulse {
+      animation: sviz-pulse var(--sviz-dur) var(--sviz-ease) var(--sviz-delay) infinite
+    }
+
+    #easybooks-site .sviz-fade {
+      opacity: 0;
+      animation: sviz-fade var(--sviz-dur) var(--sviz-ease) var(--sviz-delay) infinite
+    }
+
+    #easybooks-site .sviz-rotate {
+      animation: sviz-rotate var(--sviz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite
+    }
+
+    #easybooks-site .sviz-rotate-rev {
+      animation: sviz-rotate-rev var(--sviz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite
+    }
+
+    #easybooks-site .sviz-scale-up {
+      transform: scaleY(0.25);
+      animation: sviz-scale-up var(--sviz-dur) var(--sviz-ease) var(--sviz-delay) infinite
+    }
+
+    #easybooks-site .sviz-float {
+      animation: sviz-float var(--sviz-dur) ease-in-out infinite
+    }
+
+    @keyframes sviz-draw {
+
+      0%,
+      10% {
+        stroke-dashoffset: 150
+      }
+
+      50%,
+      100% {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes sviz-travel {
+
+      0%,
+      10% {
+        offset-distance: 0%;
+        opacity: 0
+      }
+
+      15% {
+        opacity: 1
+      }
+
+      45% {
+        opacity: 1
+      }
+
+      50%,
+      100% {
+        offset-distance: 100%;
+        opacity: 0
+      }
+    }
+
+    @keyframes sviz-travel-linear {
+
+      0%,
+      10% {
+        transform: translateX(0);
+        opacity: 0
+      }
+
+      15% {
+        opacity: 1
+      }
+
+      45% {
+        opacity: 1
+      }
+
+      50%,
+      100% {
+        transform: translateX(46px);
+        opacity: 0
+      }
+    }
+
+    @keyframes sviz-pulse {
+
+      0%,
+      20%,
+      100% {
+        transform: scale(1);
+        opacity: 0.4
+      }
+
+      10% {
+        transform: scale(1.6);
+        opacity: 1
+      }
+    }
+
+    @keyframes sviz-fade {
+
+      0%,
+      20%,
+      100% {
+        opacity: 0
+      }
+
+      10% {
+        opacity: 1
+      }
+    }
+
+    @keyframes sviz-rotate {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes sviz-rotate-rev {
+      to {
+        transform: rotate(-360deg)
+      }
+    }
+
+    @keyframes sviz-scale-up {
+
+      0%,
+      100% {
+        transform: scaleY(0.25)
+      }
+
+      50% {
+        transform: scaleY(1)
+      }
+    }
+
+    @keyframes sviz-float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    #easybooks-site .eb-stage:hover,
+    #easybooks-site .eb-stage.is-active {
+      transform: translateY(-5px);
+      border-color: #9bd6f3;
+      box-shadow: var(--eb-shadow)
+    }
+
+    #easybooks-site .eb-stage.is-active::after {
+      content: "";
+      position: absolute;
+      left: 21px;
+      right: 21px;
+      bottom: 0;
+      height: 3px;
+      background: var(--eb-green);
+      border-radius: 3px 3px 0 0
+    }
+
+    #easybooks-site .eb-final {
+      background: linear-gradient(135deg, #e8f6fd, #f9fcfe 55%, #eef9e8);
+      padding: 104px 0
+    }
+
+    #easybooks-site .eb-final-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 50px;
+      align-items: center
+    }
+
+    #easybooks-site .eb-final-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 27px
+    }
+
+    #easybooks-site .eb-contact-panel {
+      background: #fff;
+      border: 1px solid #d9e9ef;
+      border-radius: var(--eb-radius);
+      padding: 28px;
+      box-shadow: var(--eb-shadow)
+    }
+
+    #easybooks-site .eb-contact-panel h3 {
+      margin: 0 0 18px;
+      color: var(--eb-heading);
+      font-size: 1.2rem
+    }
+
+    #easybooks-site .eb-contact-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--eb-border)
+    }
+
+    #easybooks-site .eb-contact-item:first-of-type {
+      border-top: 0
+    }
+
+    #easybooks-site .eb-contact-item span {
+      display: block;
+      text-transform: uppercase;
+      font-size: .67rem;
+      letter-spacing: .1em;
+      color: var(--eb-muted);
+      font-weight: 800;
+      margin-bottom: 3px
+    }
+
+    #easybooks-site .eb-contact-item a,
+    #easybooks-site .eb-contact-item p {
+      margin: 0;
+      color: var(--eb-heading);
+      font-size: .9rem;
+      font-weight: 650
+    }
+
+    #easybooks-site .eb-contact-item a:hover {
+      color: var(--eb-primary)
+    }
+
+    #easybooks-site .eb-footer {
+      background: #102535;
+      color: #c2d2dc;
+      padding: 58px 0 24px
+    }
+
+    #easybooks-site .eb-footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, 1fr);
+      gap: 34px
+    }
+
+    #easybooks-site .eb-footer-brand {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start
+    }
+
+    #easybooks-site .eb-footer-brand img {
+      width: 39px;
+      height: 49px;
+      object-fit: contain;
+      object-position: top;
+      filter: brightness(1.5)
+    }
+
+    #easybooks-site .eb-footer-brand strong {
+      color: #fff;
+      font-size: 1.1rem
+    }
+
+    #easybooks-site .eb-footer-brand p {
+      margin: 8px 0 0;
+      font-size: .83rem;
+      max-width: 250px
+    }
+
+    #easybooks-site .eb-footer h3 {
+      font-size: .7rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: #8ed5fd;
+      margin: 7px 0 14px
+    }
+
+    #easybooks-site .eb-footer a,
+    #easybooks-site .eb-footer p {
+      font-size: .82rem;
+      color: #c2d2dc;
+      margin: 0 0 8px
+    }
+
+    #easybooks-site .eb-footer a:hover {
+      color: #fff
+    }
+
+    #easybooks-site .eb-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      margin-top: 38px;
+      padding-top: 20px;
+      font-size: .75rem;
+      color: #a7bbc7
+    }
+
+    #easybooks-site .eb-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms ease, transform 600ms ease
+    }
+
+    #easybooks-site .eb-reveal.is-visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @keyframes eb-chart {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes eb-pulse {
+      50% {
+        box-shadow: 0 0 0 6px rgba(111, 193, 63, 0)
+      }
+    }
+
+    @keyframes eb-float {
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    @keyframes eb-marquee {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @keyframes eb-flow {
+      to {
+        stroke-dashoffset: -28
+      }
+    }
+
+    @keyframes eb-fade-up {
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes eb-fade-in {
+      to {
+        opacity: 1
+      }
+    }
+
+    @media(max-width:1100px) {
+      #easybooks-site .eb-nav-links {
+        gap: 16px
+      }
+
+      #easybooks-site .eb-hero-grid {
+        gap: 35px;
+        grid-template-columns: minmax(0, 1fr) minmax(410px, .85fr)
+      }
+
+      #easybooks-site .eb-platform {
+        grid-template-columns: 50px .8fr 1.4fr .8fr 28px
+      }
+
+      #easybooks-site .eb-service-layout {
+        gap: 30px
+      }
+    }
+
+    @media(max-width:900px) {
+      #easybooks-site .eb-nav-links {
+        display: none
+      }
+
+      #easybooks-site .eb-menu-button {
+        display: grid;
+        place-items: center
+      }
+
+      #easybooks-site .eb-nav-actions .eb-btn {
+        display: none
+      }
+
+      #easybooks-site .eb-hero-grid,
+      #easybooks-site .eb-problem-grid,
+      #easybooks-site .eb-final-grid {
+        grid-template-columns: 1fr
+      }
+
+      #easybooks-site .eb-problem-copy {
+        position: static
+      }
+
+      #easybooks-site .eb-hero {
+        padding-top: 55px
+      }
+
+      #easybooks-site .eb-dashboard {
+        max-width: 650px;
+        margin: auto
+      }
+
+      #easybooks-site .eb-service-layout {
+        grid-template-columns: 1fr
+      }
+
+      #easybooks-site .eb-service-list {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        overflow: auto;
+        padding-bottom: 4px
+      }
+
+      #easybooks-site .eb-service-button {
+        border: 1px solid var(--eb-border);
+        border-radius: 999px;
+        padding: 9px 12px;
+        white-space: nowrap
+      }
+
+      #easybooks-site .eb-service-button[aria-selected="true"] {
+        padding-left: 12px;
+        background: #eaf6fd
+      }
+
+      #easybooks-site .eb-footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr
+      }
+
+      #easybooks-site .eb-footer-grid> :last-child {
+        grid-column: 2/4
+      }
+    }
+
+    @media(max-width:700px) {
+      #easybooks-site .eb-section {
+        padding: 76px 0
+      }
+
+      #easybooks-site .eb-container {
+        width: min(calc(100% - 32px), var(--eb-container))
+      }
+
+      #easybooks-site .eb-nav-wrap,
+      #easybooks-site .eb-nav {
+        height: 68px
+      }
+
+      #easybooks-site .eb-mobile-menu {
+        inset: 68px 0 0
+      }
+
+      #easybooks-site .eb-logo img {
+        width: 31px;
+        height: 40px
+      }
+
+      #easybooks-site .eb-logo-text {
+        font-size: .92rem
+      }
+
+      #easybooks-site .eb-hero {
+        padding: 48px 0 64px
+      }
+
+      #easybooks-site .eb-hero h1 {
+        font-size: clamp(2.75rem, 13vw, 4rem)
+      }
+
+      #easybooks-site .eb-hero-copy {
+        font-size: 1rem
+      }
+
+      #easybooks-site .eb-hero-actions .eb-btn {
+        width: 100%
+      }
+
+      #easybooks-site .eb-dash-main,
+      #easybooks-site .eb-dept-grid {
+        grid-template-columns: 1fr
+      }
+
+      #easybooks-site .eb-summary-card {
+        display: none
+      }
+
+      #easybooks-site .eb-float {
+        display: none
+      }
+
+      #easybooks-site .eb-kpis {
+        gap: 8px
+      }
+
+      #easybooks-site .eb-kpi {
+        padding: 9px
+      }
+
+      #easybooks-site .eb-kpi strong {
+        font-size: 1rem
+      }
+
+      #easybooks-site .eb-client-logo {
+        width: 150px
+      }
+
+      #easybooks-site .eb-marquee-track {
+        gap: 22px
+      }
+
+      #easybooks-site .eb-islands {
+        min-height: 430px
+      }
+
+      #easybooks-site .eb-island {
+        font-size: .72rem;
+        padding: 9px 10px
+      }
+
+      #easybooks-site .eb-island:nth-child(1) {
+        top: 36px;
+        left: 5%
+      }
+
+      #easybooks-site .eb-island:nth-child(2) {
+        top: 39px;
+        right: 5%
+      }
+
+      #easybooks-site .eb-island:nth-child(3) {
+        top: 171px;
+        left: 4%
+      }
+
+      #easybooks-site .eb-island:nth-child(4) {
+        bottom: 52px;
+        left: 8%
+      }
+
+      #easybooks-site .eb-island:nth-child(5) {
+        bottom: 55px;
+        right: 4%
+      }
+
+      #easybooks-site .eb-problem-note {
+        right: 20px
+      }
+
+      #easybooks-site .eb-core {
+        height: 420px;
+        aspect-ratio: auto
+      }
+
+      #easybooks-site .eb-module {
+        width: 90px;
+        height: 65px;
+        font-size: .72rem
+      }
+
+      #easybooks-site .eb-module.finance {
+        left: 0;
+        top: 16%
+      }
+
+      #easybooks-site .eb-module.sales {
+        left: 31%;
+        top: 1%
+      }
+
+      #easybooks-site .eb-module.crm {
+        right: 31%;
+        top: 1%
+      }
+
+      #easybooks-site .eb-module.inventory {
+        right: 0;
+        top: 16%
+      }
+
+      #easybooks-site .eb-module.hr {
+        left: 5%;
+        bottom: 4%
+      }
+
+      #easybooks-site .eb-module.analytics {
+        right: 5%;
+        bottom: 4%
+      }
+
+      #easybooks-site .eb-core-center {
+        width: 118px;
+        height: 118px
+      }
+
+      #easybooks-site .eb-department {
+        grid-template-columns: 1fr;
+        margin-top: 33px
+      }
+
+      #easybooks-site .eb-dept-tabs {
+        flex-direction: row;
+        overflow: auto;
+        padding-bottom: 4px
+      }
+
+      #easybooks-site .eb-dept-tab {
+        white-space: nowrap;
+        flex: none
+      }
+
+      #easybooks-site .eb-dept-panel {
+        padding: 20px;
+        min-height: 0
+      }
+
+      #easybooks-site .eb-dept-panel-top {
+        display: block
+      }
+
+      #easybooks-site .eb-demo {
+        display: inline-block;
+        margin-top: 13px
+      }
+
+      #easybooks-site .eb-dept-details {
+        grid-template-columns: 1fr
+      }
+
+      #easybooks-site .eb-platform {
+        grid-template-columns: 42px 1fr 24px;
+        gap: 10px;
+        padding: 18px 4px
+      }
+
+      #easybooks-site .eb-platform-desc,
+      #easybooks-site .eb-platform .eb-tags {
+        grid-column: 2/3
+      }
+
+      #easybooks-site .eb-platform-type {
+        display: none
+      }
+
+      #easybooks-site .eb-platform-arrow {
+        grid-column: 3;
+        grid-row: 1
+      }
+
+      #easybooks-site .eb-platform:hover {
+        padding-left: 10px;
+        padding-right: 10px
+      }
+
+      #easybooks-site .eb-workflow {
+        gap: 5px
+      }
+
+      #easybooks-site .eb-workflow-node {
+        padding: 9px;
+        font-size: .66rem
+      }
+
+      #easybooks-site .eb-why-grid,
+      #easybooks-site .eb-stories,
+
+      #easybooks-site .eb-final {
+        padding: 74px 0
+      }
+
+      #easybooks-site .eb-footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      #easybooks-site .eb-footer-grid> :first-child {
+        grid-column: 1/3
+      }
+
+      #easybooks-site .eb-footer-grid> :last-child {
+        grid-column: auto
+      }
+
+      #easybooks-site .eb-footer-bottom {
+        margin-top: 28px
+      }
+
+      #easybooks-site .eb-reveal {
+        transform: none
+      }
+    }
+
+    @media(max-width:390px) {
+      #easybooks-site .eb-logo-text small {
+        display: none
+      }
+
+      #easybooks-site .eb-logo {
+        gap: 5px
+      }
+
+      #easybooks-site .eb-core {
+        transform: scale(.92);
+        transform-origin: center
+      }
+
+      #easybooks-site .eb-dashboard {
+        padding: 12px
+      }
+
+      #easybooks-site .eb-chart-card {
+        padding: 12px
+      }
+    }
+
+    @media(max-width:1080px) {
+
+      #easybooks-site .eb-nav-links,
+      #easybooks-site .eb-nav-cta {
+        display: none
+      }
+
+      #easybooks-site .eb-menu-button {
+        display: grid;
+        place-items: center
+      }
+
+      #easybooks-site .eb-nav-inner {
+        gap: 16px
+      }
+    }
+
+    @media(max-width:700px) {
+      #easybooks-site .eb-nav .eb-container {
+        width: min(calc(100% - 32px), 1320px)
+      }
+
+      #easybooks-site .eb-nav-wrap,
+      #easybooks-site .eb-nav {
+        height: 90px
+      }
+
+      #easybooks-site .eb-mobile-menu {
+        inset: 90px 0 0
+      }
+
+      #easybooks-site .eb-logo {
+        min-width: 0
+      }
+
+      #easybooks-site .eb-logo img {
+        width: 36px;
+        height: 47px
+      }
+
+      #easybooks-site .eb-logo-text {
+        font-size: .98rem
+      }
+
+      #easybooks-site .eb-nav-actions {
+        gap: 7px
+      }
+
+      #easybooks-site .eb-profile-button {
+        width: 35px;
+        height: 35px
+      }
+
+      #easybooks-site .eb-language {
+        padding: 7px 8px
+      }
+    }
+
+    @media(max-width:430px) {
+      #easybooks-site .eb-logo-text small {
+        display: none
+      }
+
+      #easybooks-site .eb-language {
+        font-size: 10px
+      }
+
+      #easybooks-site .eb-profile-button {
+        display: none
+      }
+    }
+
+    /* =========================================================================
+       DASHBOARD MOTION (PHASE 4)
+       ========================================================================= */
+
+    @keyframes ebDashBarRise {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    
+    @keyframes ebDashFadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes ebDashFillWidth {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    
+    @keyframes ebDashPulseLoop {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    
+    @keyframes ebDashPopIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      70% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes ebDashSpinReveal {
+      from { transform: rotate(-90deg) scale(0.9); opacity: 0; }
+      to { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+    
+    /* 1. Odoo */
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar {
+      transform-origin: bottom;
+      animation: ebDashBarRise 800ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(1) { animation-delay: 200ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(2) { animation-delay: 250ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(3) { animation-delay: 300ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(4) { animation-delay: 350ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(5) { animation-delay: 400ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(6) { animation-delay: 450ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-chart-area .eb-dash-bar:nth-child(7) { animation-delay: 500ms; }
+    
+    #easybooks-site #state-odoo.is-active .eb-odoo-timeline .eb-dash-skeleton {
+      animation: ebDashFadeInUp 600ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-odoo.is-active .eb-odoo-timeline .eb-dash-skeleton:nth-child(1) { animation-delay: 400ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-timeline .eb-dash-skeleton:nth-child(2) { animation-delay: 500ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-timeline .eb-dash-skeleton:nth-child(3) { animation-delay: 600ms; }
+    #easybooks-site #state-odoo.is-active .eb-odoo-timeline .eb-dash-skeleton:nth-child(4) { animation-delay: 700ms; }
+    
+    /* 2. Oracle NetSuite */
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-chart .eb-dash-bar {
+      transform-origin: bottom;
+      animation: ebDashBarRise 1000ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-chart .eb-dash-bar:nth-child(3n+1) { animation-delay: 300ms; }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-chart .eb-dash-bar:nth-child(3n+2) { animation-delay: 450ms; }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-chart .eb-dash-bar:nth-child(3n) { animation-delay: 600ms; }
+    
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-entity-row {
+      animation: ebDashFadeInUp 600ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-entity-row:nth-child(1) { animation-delay: 400ms; }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-entity-row:nth-child(2) { animation-delay: 550ms; }
+    #easybooks-site #state-netsuite.is-active .eb-netsuite-entity-row:nth-child(3) { animation-delay: 700ms; }
+    
+    #easybooks-site #state-netsuite.is-active .eb-dash-label[style*="color:var(--eb-green)"] {
+      animation: ebDashPulseLoop 3s infinite 1000ms;
+    }
+    
+    /* 3. Zoho Books */
+    #easybooks-site #state-zoho.is-active .eb-zoho-hero-chart {
+      animation: ebDashFillWidth 1200ms cubic-bezier(.22,1,.36,1) backwards;
+      animation-delay: 200ms;
+    }
+    
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(1) .eb-dash-skeleton {
+      animation: ebDashFadeInUp 600ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(1) .eb-dash-skeleton:nth-child(1) { animation-delay: 400ms; }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(1) .eb-dash-skeleton:nth-child(2) { animation-delay: 500ms; }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(1) .eb-dash-skeleton:nth-child(3) { animation-delay: 600ms; }
+    
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(2) .eb-dash-skeleton {
+      animation: ebDashFillWidth 800ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(2) .eb-dash-skeleton:nth-child(1) { animation-delay: 600ms; }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(2) .eb-dash-skeleton:nth-child(2) { animation-delay: 750ms; }
+    #easybooks-site #state-zoho.is-active .eb-zoho-split > div:nth-child(2) .eb-dash-skeleton:nth-child(3) { animation-delay: 900ms; }
+    
+    /* 4. QuickBooks */
+    #easybooks-site #state-qb.is-active .eb-qb-split > .eb-dash-col:first-child .eb-dash-card:first-child div {
+      animation: ebDashFillWidth 1000ms cubic-bezier(.22,1,.36,1) backwards;
+      animation-delay: 300ms;
+    }
+    
+    #easybooks-site #state-qb.is-active .eb-qb-split > .eb-dash-col:first-child .eb-dash-card:last-child > div {
+      animation: ebDashFadeInUp 600ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-qb.is-active .eb-qb-split > .eb-dash-col:first-child .eb-dash-card:last-child > div:nth-child(2) { animation-delay: 500ms; }
+    #easybooks-site #state-qb.is-active .eb-qb-split > .eb-dash-col:first-child .eb-dash-card:last-child > div:nth-child(3) { animation-delay: 700ms; }
+    
+    #easybooks-site #state-qb.is-active .eb-qb-donut {
+      animation: ebDashSpinReveal 1000ms cubic-bezier(.22,1,.36,1) backwards;
+      animation-delay: 400ms;
+    }
+    
+    /* 5. Travel Suite */
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day {
+      animation: ebDashPopIn 400ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(1) { animation-delay: 200ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(2) { animation-delay: 250ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(3) { animation-delay: 300ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(4) { animation-delay: 350ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(5) { animation-delay: 400ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(6) { animation-delay: 450ms; }
+    #easybooks-site #state-travel.is-active .eb-travel-cal-day:nth-child(7) { animation-delay: 500ms; }
+    
+    #easybooks-site #state-travel.is-active .eb-dash-row .eb-dash-bar {
+      transform-origin: bottom;
+      animation: ebDashBarRise 800ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-travel.is-active .eb-dash-row .eb-dash-bar:nth-child(1) { animation-delay: 400ms; }
+    #easybooks-site #state-travel.is-active .eb-dash-row .eb-dash-bar:nth-child(2) { animation-delay: 500ms; }
+    #easybooks-site #state-travel.is-active .eb-dash-row .eb-dash-bar:nth-child(3) { animation-delay: 600ms; }
+    #easybooks-site #state-travel.is-active .eb-dash-row .eb-dash-bar:nth-child(4) { animation-delay: 700ms; }
+    
+    /* 6. HR Suite */
+    #easybooks-site #state-hr.is-active .eb-hr-heat-cell {
+      animation: ebDashPopIn 300ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-hr.is-active .eb-hr-heat-cell:nth-child(odd) { animation-delay: 300ms; }
+    #easybooks-site #state-hr.is-active .eb-hr-heat-cell:nth-child(even) { animation-delay: 400ms; }
+    #easybooks-site #state-hr.is-active .eb-hr-heat-cell:nth-child(3n) { animation-delay: 500ms; }
+    #easybooks-site #state-hr.is-active .eb-hr-heat-cell:nth-child(5n) { animation-delay: 600ms; }
+    
+    #easybooks-site #state-hr.is-active .eb-dash-card:last-child .eb-dash-skeleton {
+      animation: ebDashFadeInUp 500ms cubic-bezier(.22,1,.36,1) backwards;
+    }
+    #easybooks-site #state-hr.is-active .eb-dash-card:last-child > div > div:nth-child(1) .eb-dash-skeleton { animation-delay: 400ms; }
+    #easybooks-site #state-hr.is-active .eb-dash-card:last-child > div > div:nth-child(2) .eb-dash-skeleton { animation-delay: 550ms; }
+    #easybooks-site #state-hr.is-active .eb-dash-card:last-child > div > div:nth-child(3) .eb-dash-skeleton { animation-delay: 700ms; }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      #easybooks-site *,
+      #easybooks-site *::before,
+      #easybooks-site *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important
+      }
+      #easybooks-site .eb-dash-state * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+      }
+    }
+    /* =========================================================================
+       DELIVERY ENGINE SECTION (PHASE 1)
+       ========================================================================= */
+    #easybooks-site #delivery {
+      padding: 120px 0;
+      background: #ffffff;
+      border-top: 1px solid rgba(21, 35, 54, 0.04);
+    }
+    
+    #easybooks-site .eb-delivery-header {
+      max-width: 720px;
+      margin-bottom: 80px;
+    }
+    
+    #easybooks-site .eb-delivery-header .eb-subheading {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      color: var(--eb-muted);
+      line-height: 1.6;
+    }
+    
+    #easybooks-site .eb-dj-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 20px;
+    }
+    
+    #easybooks-site .eb-dj-stage {
+      position: relative;
+      padding-top: 64px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* The track line connecting the nodes */
+    #easybooks-site .eb-dj-stage::before {
+      content: "";
+      position: absolute;
+      top: 24px; /* Center of the node */
+      left: 14px; /* Start after the node */
+      width: calc(100% + 20px - 14px); /* Span across gap to next node */
+      height: 2px;
+      background: rgba(21, 35, 54, 0.08);
+      z-index: 1;
+    }
+    
+    /* Remove line from the last item */
+    #easybooks-site .eb-dj-stage:last-child::before {
+      display: none;
+    }
+    
+    /* The circular node */
+    #easybooks-site .eb-dj-node {
+      position: absolute;
+      top: 17px; /* 24px center - 7px radius */
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #d0dbe5;
+      z-index: 2;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    
+    /* Hover state for interaction later */
+    #easybooks-site .eb-dj-stage:hover .eb-dj-node {
+      border-color: var(--eb-primary);
+    }
+    
+    #easybooks-site .eb-dj-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--eb-primary);
+      margin-bottom: 12px;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+    
+    #easybooks-site .eb-dj-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--eb-heading);
+      margin: 0 0 10px 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    
+    #easybooks-site .eb-dj-desc {
+      font-size: 0.85rem;
+      color: var(--eb-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Final Stage Accents */
+    #easybooks-site .eb-dj-stage.is-success .eb-dj-node {
+      border-color: var(--eb-green);
+    }
+    #easybooks-site .eb-dj-stage.is-success .eb-dj-num {
+      color: var(--eb-green);
+    }
+    #easybooks-site .eb-dj-stage.is-continuous .eb-dj-node {
+      border-color: var(--eb-primary);
+      background: var(--eb-primary);
+    }
+
+    /* 4+4 Layout (Tablet) */
+    @media (max-width: 1100px) {
+      #easybooks-site .eb-dj-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 64px 32px;
+      }
+      #easybooks-site .eb-dj-stage::before {
+        width: calc(100% + 32px - 14px);
+      }
+      /* Remove line at the end of the first row */
+      #easybooks-site .eb-dj-stage:nth-child(4n)::before {
+        display: none;
+      }
+    }
+
+    /* Vertical Layout (Mobile) */
+    @media (max-width: 700px) {
+      #easybooks-site #delivery {
+        padding: 80px 0;
+      }
+      #easybooks-site .eb-dj-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      #easybooks-site .eb-dj-stage {
+        padding-top: 0;
+        padding-left: 48px;
+      }
+      /* Vertical track */
+      #easybooks-site .eb-dj-stage::before {
+        top: 24px;
+        left: 6px;
+        bottom: -40px;
+        width: 2px;
+        height: auto;
+      }
+      #easybooks-site .eb-dj-node {
+        top: 17px; /* Align to the first line of text */
+        left: 0;
+      }
+    }
+  </style>
+
+  <div class="eb-nav-wrap">
+    <header class="eb-nav" data-nav>
+      <div class="eb-container eb-nav-inner">
+        <a class="eb-logo" href="#home" aria-label="EasyBooks home">
+          <img src="https://www.easybooks-iq.com/web/image/website/1/logo/EasyBooks%20Iraq%20Ltd?unique=cbec3b6"
+            alt="EasyBooks" />
+          <span class="eb-logo-text">EasyBooks<small>Think Easy</small></span>
+        </a>
+        <nav class="eb-nav-links" aria-label="Main navigation">
+          <div class="eb-solutions-holder">
+            <button class="eb-nav-link eb-solutions-toggle" type="button" data-solutions-toggle aria-expanded="false"
+              aria-controls="eb-solutions-menu">Solutions <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></button>
+            <div class="eb-solutions-menu" id="eb-solutions-menu" data-solutions-menu>
+              <p>EasyBooks solutions</p>
+              <div class="eb-solutions-grid"><a href="#products"><span>01</span>ERP &amp; Business Systems</a><a
+                  href="#products"><span>02</span>Accounting Platforms</a><a href="#products"><span>03</span>Travel
+                  Suite</a><a href="#products"><span>04</span>HR Suite</a></div>
+            </div>
+          </div>
+          <a class="eb-nav-link" href="#services">Services</a><a
+            class="eb-nav-link" href="#products">Products</a><a
+            class="eb-nav-link" href="#contact">Contact</a>
+        </nav>
+        <div class="eb-nav-actions"><span class="eb-language" aria-label="Language selection"><strong>EN</strong><i
+              aria-hidden="true"></i><span>AR</span></span><button class="eb-profile-button" type="button"
+            aria-label="Account"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.25" stroke="currentColor" stroke-width="1.7" />
+              <path d="M5.5 20c.7-3.3 3.1-5 6.5-5s5.8 1.7 6.5 5" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" />
+            </svg></button><a class="eb-btn eb-btn-primary eb-nav-cta" href="#contact">Let's Talk <span
+              class="eb-arrow">&rarr;</span></a><button class="eb-menu-button" type="button" data-menu-button
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="eb-mobile-menu"><span
+              class="eb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      </div>
+    </header>
+  </div>
+  <nav class="eb-mobile-menu" id="eb-mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="#solutions">Solutions</a><a href="#services">Services</a><a
+      href="#products">Products</a><a href="#contact">Contact</a>
+    <div class="eb-mobile-contact">EasyBooks Iraq <span>EN | AR</span><a href="tel:+9647702432727">+964 770 243
+        2727</a><a href="mailto:info@easybooks-iq.com">info@easybooks-iq.com</a></div>
+  </nav>
+
+  <main id="home">
+    <section class="eb-hero">
+      <div class="eb-container eb-hero-grid">
+        <div>
+          <p class="eb-hero-eyebrow"><i aria-hidden="true"></i>Business Technology &bull; ERP &bull; Consulting</p>
+          <h1>One connected<br>business.<br><em>Every<br>decision.</em></h1>
+          <p class="eb-hero-copy">EasyBooks connects ERP, finance, sales, inventory, HR, and reporting in one clear view
+            of your business.</p>
+          <div class="eb-hero-actions"><a class="eb-btn eb-btn-primary" href="#contact">Start Your Project <span
+                class="eb-arrow">&rarr;</span></a><a class="eb-btn eb-btn-quiet" href="#solutions">Explore Solutions
+              <span class="eb-arrow">&rarr;</span></a></div>
+        </div>
+        <div class="eb-dashboard" data-hero-dashboard aria-label="Illustrative EasyBooks operations dashboard">
+          <div class="eb-dashboard-top">
+            <div class="eb-dots" aria-hidden="true"><i></i><i></i><i></i></div><span
+              class="eb-dashboard-title">EasyBooks Business View</span><span class="eb-live"><i></i> Connected</span>
+          </div>
+          <div class="eb-dash-main">
+            <div class="eb-chart-card">
+              <header>
+                <div>
+                  <h3>Revenue performance</h3><small>Current reporting period</small><strong class="eb-chart-value"
+                    data-count="128" data-prefix="$" data-suffix="K">$128K</strong>
+                </div><span class="eb-chart-status">+12.4%</span>
+              </header><svg class="eb-chart" viewBox="0 0 390 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="eb-chart-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop stop-color="#0083D8" stop-opacity=".22" />
+                    <stop offset="1" stop-color="#0083D8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="grid" d="M0 25H390M0 75H390M0 125H390" />
+                <path class="area" d="M4 139 C65 133 96 117 146 111 S240 75 276 78 S332 48 386 25V160H4Z" />
+                <path class="line" d="M4 139 C65 133 96 117 146 111 S240 75 276 78 S332 48 386 25" />
+                <circle class="point" cx="386" cy="25" r="5" />
+              </svg>
+            </div>
+            <aside class="eb-summary-card">
+              <h3>Live overview</h3><small>Connected operating view</small>
+              <div class="eb-summary-list">
+                <div class="eb-summary-item"><span class="eb-summary-icon">$</span>Finance</div>
+                <div class="eb-summary-item"><span class="eb-summary-icon green">&nearr;</span>Sales</div>
+                <div class="eb-summary-item"><span class="eb-summary-icon">[]</span>Inventory</div>
+                <div class="eb-summary-item"><span class="eb-summary-icon green">&check;</span>HR</div>
+                <div class="eb-summary-item"><span class="eb-summary-icon">&#8727;</span>Analytics</div>
+              </div>
+            </aside>
+          </div>
+          <div class="eb-kpis">
+            <div class="eb-kpi"><span>Revenue</span><strong data-count="128" data-prefix="$"
+                data-suffix="K">$128K</strong><em>On track</em></div>
+            <div class="eb-kpi"><span>Sales</span><strong data-count="386">386</strong><em>Active orders</em></div>
+            <div class="eb-kpi"><span>Inventory</span><strong data-count="948" data-suffix="%"
+                data-divisor="10">94.8%</strong><em>In stock</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="eb-clients" aria-label="EasyBooks client logos">
+      <div class="eb-container">
+        <div class="eb-client-head">
+          <p class="eb-eyebrow">Trusted by businesses</p>
+          <h2>Built around<br>real businesses.</h2>
+        </div>
+        <div class="eb-logo-divider" aria-hidden="true"></div>
+        <div class="eb-marquee">
+          <div class="eb-marquee-track">
+            <div class="eb-marquee-group">
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6897-b2fa82e5/Channel8.webp" alt="Channel 8" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6896-1ada399f/Shouq%20Al-Fajr.jpg" alt="Shouq Al-Fajr" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6898-7cc9ddbc/Nation%20Trade.webp" alt="Nation Trade" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6932-39655870/Yatay%20Group.webp" alt="Yatay Group" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6933-4d1e72b7/Varsa%20Company.webp" alt="Varsa Company" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/7986-4d8ec1ea/Mansur-Logo.0d03a3c1.png" alt="Mansur" /></span>
+            </div>
+            <div class="eb-marquee-group" aria-hidden="true">
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6897-b2fa82e5/Channel8.webp" alt="" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6896-1ada399f/Shouq%20Al-Fajr.jpg" alt="" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6898-7cc9ddbc/Nation%20Trade.webp" alt="" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6932-39655870/Yatay%20Group.webp" alt="" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/6933-4d1e72b7/Varsa%20Company.webp" alt="" /></span>
+              <span class="eb-client-logo"><img loading="lazy" src="https://www.easybooks-iq.com/web/image/7986-4d8ec1ea/Mansur-Logo.0d03a3c1.png" alt="" /></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="eb-story-chapter eb-reveal" id="solutions">
+      <div class="eb-container">
+
+        <div class="eb-story-headers">
+          <div class="eb-story-header eb-header-problem">
+            <p class="eb-eyebrow">THE BUSINESS PROBLEM</p>
+            <h2>Your company is connected.<br>Your systems probably aren't.</h2>
+          </div>
+          <div class="eb-story-header eb-header-platform">
+            <p class="eb-eyebrow">CONNECTED PLATFORM</p>
+            <h2>Everything<br>works<br>together.</h2>
+            <p class="eb-platform-sub">Every business function connects through one intelligent EasyBooks platform.</p>
+          </div>
+        </div>
+
+        <div class="eb-ecosystem-diagram" aria-label="EasyBooks Ecosystem Transformation">
+
+          <svg class="eb-chaos-lines" viewBox="0 0 700 700" aria-hidden="true">
+            <g class="eb-chaos-broken">
+              <!-- Island 1 -->
+              <line x1="140" y1="175" x2="105" y2="315" />
+              <line x1="140" y1="175" x2="224" y2="245" />
+              <line x1="105" y1="315" x2="154" y2="455" />
+              <!-- Island 2 -->
+              <line x1="315" y1="140" x2="420" y2="175" />
+              <line x1="315" y1="140" x2="350" y2="280" />
+              <!-- Island 3 -->
+              <line x1="560" y1="210" x2="525" y2="350" />
+              <line x1="525" y1="350" x2="595" y2="490" />
+              <line x1="525" y1="350" x2="455" y2="525" />
+              <line x1="455" y1="525" x2="350" y2="455" />
+              <line x1="350" y1="455" x2="245" y2="560" />
+              <line x1="245" y1="560" x2="525" y2="595" />
+            </g>
+            <g class="eb-chaos-solid">
+              <line x1="140" y1="175" x2="105" y2="315" />
+              <line x1="140" y1="175" x2="224" y2="245" />
+              <line x1="105" y1="315" x2="154" y2="455" />
+              <line x1="315" y1="140" x2="420" y2="175" />
+              <line x1="315" y1="140" x2="350" y2="280" />
+              <line x1="560" y1="210" x2="525" y2="350" />
+              <line x1="525" y1="350" x2="595" y2="490" />
+              <line x1="525" y1="350" x2="455" y2="525" />
+              <line x1="455" y1="525" x2="350" y2="455" />
+              <line x1="350" y1="455" x2="245" y2="560" />
+              <line x1="245" y1="560" x2="525" y2="595" />
+            </g>
+          </svg>
+
+          <svg class="eb-ecosystem-orbits" viewBox="0 0 700 700" aria-hidden="true">
+            <circle cx="350" cy="350" r="180" class="eb-orbit" />
+            <circle cx="350" cy="350" r="300" class="eb-orbit" />
+          </svg>
+
+          <div class="eb-eco-center">
+            EasyBooks Core
+          </div>
+
+          <div class="eb-story-nodes">
+            <!-- Inner Ring -->
+            <div class="eb-story-node" style="--sx:20%; --sy:25%; --ex:72.25%; --ey:62.85%; --f:0s">
+              <div class="eb-eco-icon"><img src="assets/accounting.svg" alt="" aria-hidden="true"></div>
+              <span>Finance</span>
+            </div>
+            <div class="eb-story-node" style="--sx:45%; --sy:20%; --ex:50%; --ey:75.7%; --f:0.3s">
+              <div class="eb-eco-icon"><img src="assets/sales.svg" alt="" aria-hidden="true"></div>
+              <span>Sales</span>
+            </div>
+            <div class="eb-story-node" style="--sx:60%; --sy:25%; --ex:27.75%; --ey:62.85%; --f:0.6s">
+              <div class="eb-eco-icon"><img src="assets/crm.svg" alt="" aria-hidden="true"></div>
+              <span>CRM</span>
+            </div>
+            <div class="eb-story-node" style="--sx:80%; --sy:30%; --ex:27.75%; --ey:37.15%; --f:0.9s">
+              <div class="eb-eco-icon"><img src="assets/inventory.svg" alt="" aria-hidden="true"></div>
+              <span>Inventory</span>
+            </div>
+            <div class="eb-story-node" style="--sx:15%; --sy:45%; --ex:50%; --ey:24.3%; --f:1.2s">
+              <div class="eb-eco-icon"><img src="assets/hr-payroll.svg" alt="" aria-hidden="true"></div>
+              <span>HR</span>
+            </div>
+            <div class="eb-story-node" style="--sx:75%; --sy:85%; --ex:72.25%; --ey:37.15%; --f:1.5s">
+              <div class="eb-eco-icon"><!-- TODO: Add analytics.svg to assets/ --></div>
+              <span>Analytics</span>
+            </div>
+
+            <!-- Outer Ring -->
+            <div class="eb-story-node" style="--sx:32%; --sy:35%; --ex:92.8%; --ey:50%; --f:0.1s">
+              <div class="eb-eco-icon"><img src="assets/documents.svg" alt="" aria-hidden="true"></div>
+              <span>Documents</span>
+            </div>
+            <div class="eb-story-node" style="--sx:35%; --sy:80%; --ex:80.26%; --ey:80.26%; --f:0.4s">
+              <div class="eb-eco-icon"><img src="assets/projects.svg" alt="" aria-hidden="true"></div>
+              <span>Projects</span>
+            </div>
+            <div class="eb-story-node" style="--sx:50%; --sy:65%; --ex:50%; --ey:92.8%; --f:0.7s">
+              <div class="eb-eco-icon"><img src="assets/approvals.svg" alt="" aria-hidden="true"></div>
+              <span>Approvals</span>
+            </div>
+            <div class="eb-story-node" style="--sx:75%; --sy:50%; --ex:19.74%; --ey:80.26%; --f:1.0s">
+              <div class="eb-eco-icon"><img src="assets/purchase.svg" alt="" aria-hidden="true"></div>
+              <span>Purchase</span>
+            </div>
+            <div class="eb-story-node" style="--sx:65%; --sy:75%; --ex:7.2%; --ey:50%; --f:1.3s">
+              <div class="eb-eco-icon"><img src="assets/maintenance.svg" alt="" aria-hidden="true"></div>
+              <span>Maintenance</span>
+            </div>
+            <div class="eb-story-node" style="--sx:85%; --sy:70%; --ex:19.74%; --ey:19.74%; --f:1.6s">
+              <div class="eb-eco-icon"><img src="assets/quality.svg" alt="" aria-hidden="true"></div>
+              <span>Quality</span>
+            </div>
+            <div class="eb-story-node" style="--sx:50%; --sy:40%; --ex:50%; --ey:7.2%; --f:1.9s">
+              <div class="eb-eco-icon"><!-- TODO: Add travel.svg to assets/ --></div>
+              <span>Travel</span>
+            </div>
+            <div class="eb-story-node" style="--sx:22%; --sy:65%; --ex:80.26%; --ey:19.74%; --f:2.2s">
+              <div class="eb-eco-icon"><!-- TODO: Add reporting.svg to assets/ --></div>
+              <span>Reporting</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="eb-section eb-dashboard-section">
+      <div class="eb-container">
+        <div class="eb-reveal">
+          <p class="eb-eyebrow">Every department &middot; one system</p>
+          <h2 class="eb-heading">The information each team needs, connected.</h2>
+          <p class="eb-lead">Choose a department to explore an illustrative view of the workflows, visibility, and
+            controls a connected system can support.</p>
+        </div>
+        <div class="eb-department eb-reveal">
+          <div class="eb-dept-tabs" role="tablist" aria-label="Department dashboard"><button class="eb-dept-tab"
+              type="button" role="tab" aria-selected="true" data-department="finance">Finance</button><button
+              class="eb-dept-tab" type="button" role="tab" aria-selected="false" data-department="sales">Sales &amp;
+              CRM</button><button class="eb-dept-tab" type="button" role="tab" aria-selected="false"
+              data-department="operations">Operations</button><button class="eb-dept-tab" type="button" role="tab"
+              aria-selected="false" data-department="people">People</button><button class="eb-dept-tab" type="button"
+              role="tab" aria-selected="false" data-department="analytics">Analytics</button></div>
+          <div class="eb-dept-panel" data-dept-panel role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="eb-section eb-platforms-section" id="products">
+      <div class="eb-container">
+        
+        <div class="eb-platforms-intro eb-reveal">
+          <p class="eb-eyebrow">Technology Platforms</p>
+          <h2 class="eb-heading">Choose the platform that fits your business.</h2>
+          <p class="eb-lead">EasyBooks presents a range of business technology, accounting, ERP, travel, and people solutions.</p>
+        </div>
+        
+        <div class="eb-platform-tabs-wrapper eb-reveal">
+          <div class="eb-platform-tabs" role="tablist">
+            <button class="eb-platform-tab is-active" role="tab" aria-selected="true" data-platform="odoo">Odoo</button>
+            <button class="eb-platform-tab" role="tab" aria-selected="false" data-platform="netsuite">Oracle NetSuite</button>
+            <button class="eb-platform-tab" role="tab" aria-selected="false" data-platform="zohobooks">Zoho Books</button>
+            <button class="eb-platform-tab" role="tab" aria-selected="false" data-platform="quickbooks">QuickBooks</button>
+            <button class="eb-platform-tab" role="tab" aria-selected="false" data-platform="travel">Travel Suite</button>
+            <button class="eb-platform-tab" role="tab" aria-selected="false" data-platform="hr">HR Suite</button>
+          </div>
+        </div>
+
+        <div class="eb-platform-showcase eb-reveal">
+          <div class="eb-platform-showcase-inner">
+            <div class="eb-mock-dash">
+              
+              <!-- OS Shell Sidebar -->
+              <aside class="eb-dash-sidebar">
+                <div class="eb-dash-icon is-brand"></div>
+                <div class="eb-dash-icon"></div>
+                <div class="eb-dash-icon"></div>
+                <div class="eb-dash-icon"></div>
+                <div class="eb-dash-icon" style="margin-top: auto;"></div>
+              </aside>
+
+              <!-- Content Wrapper -->
+              <div class="eb-dash-content-wrapper">
+                
+                <!-- OS Shell Topbar -->
+                <header class="eb-dash-topbar">
+                  <div class="eb-dash-brand-name">Platform OS</div>
+                  <div class="eb-dash-search"></div>
+                  <div class="eb-dash-avatar"></div>
+                </header>
+
+                <div class="eb-dash-main">
+                  
+                  <!-- STATE 1: ODOO -->
+                  <div class="eb-dash-state is-active" id="state-odoo">
+                    <div class="eb-dash-row">
+                      <div class="eb-dash-card">
+                        <span class="eb-dash-label">Sales</span>
+                        <strong class="eb-dash-val">$482,000</strong>
+                      </div>
+                      <div class="eb-dash-card">
+                        <span class="eb-dash-label">Inventory</span>
+                        <strong class="eb-dash-val">84% Stocked</strong>
+                      </div>
+                      <div class="eb-dash-card">
+                        <span class="eb-dash-label">Finance</span>
+                        <strong class="eb-dash-val">$324,000</strong>
+                      </div>
+                    </div>
+                    
+                    <div class="eb-dash-row" style="flex:1;">
+                      <div class="eb-dash-card" style="flex: 7;">
+                        <span class="eb-dash-label">Operational Volume</span>
+                        <div class="eb-odoo-chart-area">
+                          <div class="eb-dash-bar" style="height:40%"></div>
+                          <div class="eb-dash-bar" style="height:60%"></div>
+                          <div class="eb-dash-bar" style="height:30%"></div>
+                          <div class="eb-dash-bar" style="height:75%"></div>
+                          <div class="eb-dash-bar is-primary" style="height:90%"></div>
+                          <div class="eb-dash-bar" style="height:55%"></div>
+                          <div class="eb-dash-bar" style="height:80%"></div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-card" style="flex: 3;">
+                        <span class="eb-dash-label">Connected Modules</span>
+                        <div class="eb-odoo-timeline">
+                          <div class="eb-dash-skeleton" style="height:12px; width:100%"></div>
+                          <div class="eb-dash-skeleton" style="height:12px; width:80%"></div>
+                          <div class="eb-dash-skeleton" style="height:12px; width:90%"></div>
+                          <div class="eb-dash-skeleton" style="height:12px; width:60%"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STATE 2: ORACLE NETSUITE -->
+                  <div class="eb-dash-state" id="state-netsuite">
+                    <div class="eb-netsuite-kpi-row">
+                      <div class="eb-dash-card"><span class="eb-dash-label">Consolidated Rev</span><strong class="eb-dash-val">$4.2M</strong></div>
+                      <div class="eb-dash-card"><span class="eb-dash-label">EBITDA margin</span><strong class="eb-dash-val">24.5%</strong></div>
+                      <div class="eb-dash-card"><span class="eb-dash-label">Total Assets</span><strong class="eb-dash-val">$12.8M</strong></div>
+                      <div class="eb-dash-card"><span class="eb-dash-label">OpEx</span><strong class="eb-dash-val">$840K</strong></div>
+                    </div>
+                    
+                    <div class="eb-dash-row" style="flex:1;">
+                      <div class="eb-dash-card" style="flex: 6;">
+                        <div style="display:flex; justify-content:space-between;">
+                          <span class="eb-dash-label">Enterprise Consolidation</span>
+                          <span class="eb-dash-label" style="color:var(--eb-green);">+12%</span>
+                        </div>
+                        <div class="eb-netsuite-chart">
+                          <div class="eb-dash-bar" style="height:25%"></div><div class="eb-dash-bar" style="height:28%"></div><div class="eb-dash-bar" style="height:32%"></div>
+                          <div class="eb-dash-bar is-primary" style="height:45%"></div><div class="eb-dash-bar" style="height:38%"></div><div class="eb-dash-bar" style="height:42%"></div>
+                          <div class="eb-dash-bar" style="height:60%"></div><div class="eb-dash-bar" style="height:55%"></div><div class="eb-dash-bar" style="height:58%"></div>
+                          <div class="eb-dash-bar is-primary" style="height:85%"></div><div class="eb-dash-bar" style="height:70%"></div><div class="eb-dash-bar is-green" style="height:90%"></div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-card" style="flex: 4;">
+                        <span class="eb-dash-label">Multi-Entity Status</span>
+                        <div style="margin-top:16px;">
+                          <div class="eb-netsuite-entity-row">
+                             <div class="eb-dash-skeleton" style="width:60px; height:12px;"></div>
+                             <div class="eb-dash-skeleton" style="width:80px; height:12px;"></div>
+                          </div>
+                          <div class="eb-netsuite-entity-row">
+                             <div class="eb-dash-skeleton" style="width:50px; height:12px;"></div>
+                             <div class="eb-dash-skeleton" style="width:70px; height:12px;"></div>
+                          </div>
+                          <div class="eb-netsuite-entity-row" style="border:none;">
+                             <div class="eb-dash-skeleton" style="width:70px; height:12px;"></div>
+                             <div class="eb-dash-skeleton" style="width:60px; height:12px;"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STATE 3: ZOHO BOOKS -->
+                  <div class="eb-dash-state" id="state-zoho">
+                    <div class="eb-dash-card">
+                      <span class="eb-dash-label">Cash Flow Projection</span>
+                      <div class="eb-zoho-hero-chart"></div>
+                    </div>
+                    
+                    <div class="eb-zoho-split">
+                      <div class="eb-dash-card">
+                        <span class="eb-dash-label">Recent Invoices</span>
+                        <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+                          <div class="eb-dash-skeleton" style="height:12px; width:100%"></div>
+                          <div class="eb-dash-skeleton" style="height:12px; width:100%"></div>
+                          <div class="eb-dash-skeleton" style="height:12px; width:100%"></div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-card">
+                        <span class="eb-dash-label">Receivables Aging</span>
+                        <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+                          <div class="eb-dash-skeleton" style="height:16px; width:100%; border-radius:8px;"></div>
+                          <div class="eb-dash-skeleton" style="height:16px; width:60%; border-radius:8px;"></div>
+                          <div class="eb-dash-skeleton" style="height:16px; width:25%; border-radius:8px; background:var(--eb-primary);"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STATE 4: QUICKBOOKS -->
+                  <div class="eb-dash-state" id="state-qb">
+                    <div class="eb-qb-split">
+                      <div class="eb-dash-col">
+                        <div class="eb-dash-card" style="flex:1;">
+                           <span class="eb-dash-label">Profit & Loss</span>
+                           <strong class="eb-dash-val">$84,500</strong>
+                           <div style="height:80px; border-bottom: 2px dashed rgba(0,0,0,0.1); margin-top:32px;"></div>
+                        </div>
+                        <div class="eb-dash-card" style="flex:1;">
+                           <span class="eb-dash-label">Bank Reconciliation</span>
+                           <div style="display:flex; align-items:center; gap:12px; margin-top:16px;">
+                              <div style="width:16px; height:16px; border-radius:4px; background:var(--eb-green);"></div>
+                              <div class="eb-dash-skeleton" style="height:12px; width:140px;"></div>
+                           </div>
+                           <div style="display:flex; align-items:center; gap:12px; margin-top:16px;">
+                              <div style="width:16px; height:16px; border-radius:4px; background:var(--eb-green);"></div>
+                              <div class="eb-dash-skeleton" style="height:12px; width:120px;"></div>
+                           </div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-col">
+                        <div class="eb-dash-card" style="flex:1;">
+                          <span class="eb-dash-label">Expense Breakdown</span>
+                          <div class="eb-qb-donut"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STATE 5: TRAVEL SUITE -->
+                  <div class="eb-dash-state" id="state-travel">
+                    <div class="eb-dash-card">
+                       <span class="eb-dash-label">Itinerary Status</span>
+                       <div class="eb-travel-calendar">
+                          <div class="eb-travel-cal-day"></div><div class="eb-travel-cal-day is-booked"></div><div class="eb-travel-cal-day is-booked"></div>
+                          <div class="eb-travel-cal-day"></div><div class="eb-travel-cal-day"></div><div class="eb-travel-cal-day"></div><div class="eb-travel-cal-day is-booked"></div>
+                       </div>
+                    </div>
+                    <div class="eb-dash-row" style="flex:1;">
+                      <div class="eb-dash-card" style="flex:1;">
+                        <span class="eb-dash-label">Bookings Volume</span>
+                        <div style="display:flex; align-items:flex-end; gap:8px; height:140px; margin-top:16px;">
+                           <div class="eb-dash-bar" style="height:40%"></div>
+                           <div class="eb-dash-bar is-primary" style="height:80%"></div>
+                           <div class="eb-dash-bar" style="height:60%"></div>
+                           <div class="eb-dash-bar" style="height:45%"></div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-col" style="flex:1;">
+                         <div class="eb-dash-card" style="flex:1;"><span class="eb-dash-label">Total Revenue</span><strong class="eb-dash-val">$1.2M</strong></div>
+                         <div class="eb-dash-card" style="flex:1;"><span class="eb-dash-label">Active Reservations</span><strong class="eb-dash-val">142</strong></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- STATE 6: HR SUITE -->
+                  <div class="eb-dash-state" id="state-hr">
+                    <div class="eb-hr-kpi-row">
+                      <div class="eb-dash-card"><span class="eb-dash-label">Total Employees</span><strong class="eb-dash-val">245</strong></div>
+                      <div class="eb-dash-card"><span class="eb-dash-label">On Leave</span><strong class="eb-dash-val">12</strong></div>
+                      <div class="eb-dash-card"><span class="eb-dash-label">Next Payroll</span><strong class="eb-dash-val">Oct 15</strong></div>
+                    </div>
+                    <div class="eb-dash-row" style="flex:1;">
+                      <div class="eb-dash-card" style="flex: 7;">
+                        <span class="eb-dash-label">Attendance Heatmap</span>
+                        <div class="eb-hr-heatmap">
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                           <div class="eb-hr-heat-cell"></div><div class="eb-hr-heat-cell"></div>
+                        </div>
+                      </div>
+                      <div class="eb-dash-card" style="flex: 3;">
+                        <span class="eb-dash-label">Leave Requests</span>
+                        <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+                           <div style="display:flex; align-items:center; gap:8px;">
+                              <div style="width:24px; height:24px; border-radius:50%; background:var(--eb-primary-light);"></div>
+                              <div class="eb-dash-skeleton" style="height:10px; width:60px;"></div>
+                           </div>
+                           <div style="display:flex; align-items:center; gap:8px;">
+                              <div style="width:24px; height:24px; border-radius:50%; background:var(--eb-primary-light);"></div>
+                              <div class="eb-dash-skeleton" style="height:10px; width:80px;"></div>
+                           </div>
+                           <div style="display:flex; align-items:center; gap:8px;">
+                              <div style="width:24px; height:24px; border-radius:50%; background:var(--eb-primary-light);"></div>
+                              <div class="eb-dash-skeleton" style="height:10px; width:50px;"></div>
+                           </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ==============================================
+         DELIVERY ENGINE SECTION (PHASE 1)
+         ============================================== -->
+
+    <section class="eb-section eb-soft" id="services">
+      <div class="eb-container">
+        <div class="eb-reveal">
+          <p class="eb-eyebrow">What we do</p>
+          <h2 class="eb-heading">Business services built around real operating needs.</h2>
+        </div>
+        <div class="eb-services-grid eb-reveal">
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <path class="sviz-line sviz-stroke-light" d="M15,30 Q35,10 50,30 T85,30" fill="none"
+                  stroke-width="1.5" />
+                <path class="sviz-line sviz-draw sviz-stroke-primary" d="M15,30 Q35,10 50,30 T85,30" fill="none"
+                  stroke-width="1.5" />
+                <circle class="sviz-dot sviz-travel sviz-fill-accent" cx="0" cy="0" r="2"
+                  style="offset-path: path('M15,30 Q35,10 50,30 T85,30');" />
+                <circle class="sviz-pulse sviz-fill-accent" cx="85" cy="30" r="2.5"
+                  style="transform-origin: 85px 30px; --sviz-delay: 1.2s" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">01</span>
+              <h3>ERP Implementation</h3>
+              <p>End-to-end Odoo and NetSuite configuration, tailored to your operational workflows and business logic.
+              </p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <path class="sviz-stroke-light" d="M17,15 H25 L33,27 M17,30 H33 M17,45 H25 L33,33 M45,30 H55 M60,25 V15 H80 V30 M65,30 H80 M60,35 V45 H80 V30" fill="none" stroke-width="1.5" />
+                <rect class="sviz-stroke-light" x="33" y="22" width="12" height="16" rx="1.5" fill="none" stroke-width="1.5" />
+                <path class="sviz-stroke-primary" d="M36,26 H42 M36,30 H42 M36,34 H42" fill="none" stroke-width="1.5" />
+                <polygon class="sviz-stroke-primary" points="60,25 65,30 60,35 55,30" fill="none" stroke-width="1.5" />
+                <circle class="sviz-node sviz-fill-light" cx="17" cy="15" r="2" />
+                <circle class="sviz-node sviz-fill-light" cx="17" cy="30" r="2" />
+                <circle class="sviz-node sviz-fill-light" cx="17" cy="45" r="2" />
+                <circle class="sviz-dot sviz-travel sviz-fill-accent" cx="0" cy="0" r="2" style="offset-path: path('M17,15 H25 L33,27 L39,30 H55 L60,25 V15 H80 V30'); animation-delay: 0s" />
+                <circle class="sviz-dot sviz-travel sviz-fill-accent" cx="0" cy="0" r="2" style="offset-path: path('M17,30 H80'); animation-delay: -1.1s" />
+                <circle class="sviz-dot sviz-travel sviz-fill-accent" cx="0" cy="0" r="2" style="offset-path: path('M17,45 H25 L33,33 L39,30 H55 L60,35 V45 H80 V30'); animation-delay: -2.2s" />
+                <circle class="sviz-pulse sviz-fill-accent" cx="80" cy="30" r="2.5" style="transform-origin: 80px 30px; --sviz-delay: 1s" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">02</span>
+              <h3>Business Process Analysis</h3>
+              <p>Deep-dive operational audits to identify bottlenecks and design streamlined, connected workflows.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <!-- Passive Infrastructure Line -->
+                <line class="sviz-stroke-light" x1="28" y1="30" x2="72" y2="30" stroke-dasharray="3 3" stroke-width="1.5" />
+                
+                <!-- Active Connection Line -->
+                <line x1="28" y1="30" x2="72" y2="30" fill="none" stroke="var(--eb-primary)" stroke-width="1.5" stroke-dasharray="44 100">
+                  <animate attributeName="stroke-dashoffset" values="44; -44" dur="1.2s" repeatCount="indefinite" />
+                </line>
+
+                <!-- Source Node -->
+                <rect class="sviz-node sviz-fill-light" x="20" y="26" width="8" height="8" rx="1.5" />
+                
+                <!-- Destination Node Base -->
+                <rect class="sviz-node sviz-fill-light" x="72" y="26" width="8" height="8" rx="1.5" />
+                
+                <!-- Destination Node Active Overlay -->
+                <rect x="72" y="26" width="8" height="8" rx="1.5" fill="var(--eb-green)" opacity="0">
+                  <animate attributeName="opacity" values="0; 0; 1; 1; 0" keyTimes="0; 0.499; 0.5; 0.95; 1" dur="1.2s" repeatCount="indefinite" />
+                </rect>
+
+                <!-- Travelling Data Packet -->
+                <circle class="sviz-dot sviz-fill-accent" cx="0" cy="0" r="0">
+                  <animateMotion dur="1.2s" path="M28,30 L72,30" repeatCount="indefinite" calcMode="linear" keyTimes="0; 0.5; 1" keyPoints="0; 1; 1" />
+                  <animate attributeName="r" values="0; 2.5; 2.5; 0" keyTimes="0; 0.1; 0.5; 1" dur="1.2s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">03</span>
+              <h3>Custom Development</h3>
+              <p>Bespoke module development and API integrations to bridge critical functionality gaps.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <g class="sviz-gear sviz-rotate" style="transform-origin: 40px 30px;">
+                  <circle class="sviz-stroke-light" cx="40" cy="30" r="6" fill="none" stroke-width="1.5" />
+                  <path class="sviz-fill-light"
+                    d="M39,21 h2 v3 h-2 z M39,36 h2 v3 h-2 z M31,29 h3 v2 h-3 z M46,29 h3 v2 h-3 z" />
+                </g>
+                <g class="sviz-gear sviz-rotate-rev" style="transform-origin: 56px 30px;">
+                  <circle class="sviz-stroke-primary" cx="56" cy="30" r="5" fill="none" stroke-width="1.5" />
+                  <path class="sviz-fill-primary"
+                    d="M55,23 h2 v2 h-2 z M55,35 h2 v2 h-2 z M49,29 h2 v2 h-2 z M61,29 h2 v2 h-2 z" />
+                </g>
+                <circle class="sviz-pulse sviz-fill-accent" cx="56" cy="30" r="2.5"
+                  style="transform-origin: 56px 30px;" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">04</span>
+              <h3>Business Automation</h3>
+              <p>Reduction of manual data entry through intelligent system triggers and automated reporting.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <rect class="sviz-stroke-light" x="20" y="16" width="60" height="32" rx="1.5" fill="none"
+                  stroke-width="1.5" />
+                <line class="sviz-stroke-light" x1="20" y1="24" x2="80" y2="24" stroke-width="1.5" />
+                <circle class="sviz-fill-light" cx="25" cy="20" r="1.5" />
+                <circle class="sviz-fill-light" cx="29" cy="20" r="1.5" />
+                <circle class="sviz-fill-light" cx="33" cy="20" r="1.5" />
+                <g class="sviz-float">
+                  <rect class="sviz-scale-up sviz-fill-accent" x="28" y="32" width="10" height="10" rx="1.5"
+                    style="transform-origin: 28px 42px; --sviz-delay: 0s" />
+                  <rect class="sviz-scale-up sviz-fill-primary" x="45" y="32" width="10" height="10" rx="1.5"
+                    style="transform-origin: 45px 42px; --sviz-delay: 0.2s" />
+                  <rect class="sviz-scale-up sviz-fill-light" x="62" y="32" width="10" height="10" rx="1.5"
+                    style="transform-origin: 62px 42px; --sviz-delay: 0.4s" />
+                </g>
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">05</span>
+              <h3>Enterprise Web Platforms</h3>
+              <p>Scalable B2B portals and unified e-commerce platforms connected directly to your core ERP.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <path class="sviz-line sviz-stroke-light" d="M20,30 H40 L45,18 L55,42 L60,30 H80" stroke-width="1.5"
+                  fill="none" />
+                <path class="sviz-line sviz-draw sviz-stroke-primary" d="M20,30 H40 L45,18 L55,42 L60,30 H80"
+                  stroke-width="1.5" fill="none" />
+                <circle class="sviz-pulse sviz-fill-accent" cx="80" cy="30" r="2.5"
+                  style="transform-origin: 80px 30px; --sviz-delay: 1.2s" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">06</span>
+              <h3>Managed Support</h3>
+              <p>Continuous post-launch SLA support, ensuring system stability and ongoing feature enhancement.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <rect class="sviz-scale-up sviz-fill-light" x="40" y="28" width="4" height="16" rx="1.5"
+                  style="transform-origin: 40px 44px; --sviz-delay: 0s" />
+                <rect class="sviz-scale-up sviz-fill-primary" x="48" y="20" width="4" height="24" rx="1.5"
+                  style="transform-origin: 48px 44px; --sviz-delay: 0.2s" />
+                <rect class="sviz-scale-up sviz-fill-primary" x="56" y="12" width="4" height="32" rx="1.5"
+                  style="transform-origin: 56px 44px; --sviz-delay: 0.4s" />
+                <circle class="sviz-pulse sviz-fill-accent" cx="58" cy="12" r="2.5"
+                  style="transform-origin: 58px 12px; --sviz-delay: 0.8s" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">07</span>
+              <h3>System Upgrade &amp; Rescue</h3>
+              <p>Recovery of stalled implementations and seamless migration from legacy accounting systems.</p>
+            </div>
+          </article>
+          <article class="eb-service-card">
+            <div class="eb-svc-top">
+              <svg viewBox="0 0 100 60" aria-hidden="true" class="eb-svc-svg">
+                <path class="sviz-stroke-light" d="M30,30 L45,18 L70,30 M30,30 L45,42 L70,30" fill="none"
+                  stroke-width="1.5" />
+                <circle class="sviz-fill-light" cx="30" cy="30" r="2" />
+                <circle class="sviz-fill-light" cx="45" cy="18" r="2" />
+                <circle class="sviz-fill-light" cx="45" cy="42" r="2" />
+                <circle class="sviz-fill-primary" cx="70" cy="30" r="2.5" />
+                <path class="sviz-link sviz-fade sviz-stroke-accent" d="M45,18 L70,30" fill="none" stroke-width="1.5"
+                  stroke-dasharray="3 3" style="--sviz-delay: 0.4s" />
+                <circle class="sviz-pulse sviz-fill-accent" cx="70" cy="30" r="2.5"
+                  style="transform-origin: 70px 30px; --sviz-delay: 1.2s" />
+              </svg>
+            </div>
+            <div class="eb-svc-bot">
+              <span class="eb-svc-num">08</span>
+              <h3>Training &amp; Adoption</h3>
+              <p>Comprehensive capability building to ensure your teams confidently utilize the new platform.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="eb-final" id="contact">
+      <div class="eb-container eb-final-grid">
+        <div class="eb-reveal">
+          <p class="eb-eyebrow">Let's talk</p>
+          <h2 class="eb-heading">Let's build a business that works as one.</h2>
+          <p class="eb-lead">Tell us about the systems, process, or growth challenge you are working through.</p>
+          <div class="eb-final-actions"><a class="eb-btn eb-btn-primary"
+              href="mailto:info@easybooks-iq.com?subject=EasyBooks%20consultation">Start a conversation <span
+                class="eb-arrow">&rarr;</span></a><a class="eb-btn eb-btn-quiet" href="tel:+9647702432727">Call
+              EasyBooks</a></div>
+        </div>
+        <aside class="eb-contact-panel eb-reveal">
+          <h3>Talk with EasyBooks</h3>
+          <div class="eb-contact-item"><span>Email</span><a
+              href="mailto:info@easybooks-iq.com">info@easybooks-iq.com</a></div>
+          <div class="eb-contact-item"><span>Main phone</span><a href="tel:+9647702432727">+964 770 243 2727</a></div>
+          <div class="eb-contact-item"><span>Erbil</span>
+            <p>60m Road, One Tower Building</p>
+          </div>
+          <div class="eb-contact-item"><span>Sulaymaniyah</span>
+            <p>Ashti District, Black House Building, 2nd Floor, Office 1</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="eb-footer">
+    <div class="eb-container">
+      <div class="eb-footer-grid">
+        <div class="eb-footer-brand"><img
+            src="https://www.easybooks-iq.com/web/image/website/1/logo/EasyBooks%20Iraq%20Ltd?unique=cbec3b6"
+            alt="EasyBooks" loading="lazy">
+          <div><strong>EasyBooks</strong>
+            <p>Business technology, ERP, accounting, advisory, and related solutions for Iraq.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Solutions</h3>
+          <p><a href="#products">Odoo</a></p>
+          <p><a href="#products">Oracle NetSuite</a></p>
+          <p><a href="#products">Travel Suite</a></p>
+          <p><a href="#products">HR Suite</a></p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <p><a href="#services">ERP Solutions</a></p>
+          <p><a href="#services">Financial Advisory</a></p>
+          <p><a href="#services">Technology Consulting</a></p>
+          <p><a href="#services">People Development</a></p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href="mailto:info@easybooks-iq.com">info@easybooks-iq.com</a></p>
+          <p><a href="tel:+9647702432727">+964 770 243 2727</a></p>
+          <p>Erbil &amp; Sulaymaniyah, Iraq</p>
+        </div>
+      </div>
+      <div class="eb-footer-bottom">© 2026 EasyBooks Iraq Ltd.
+        <!-- TODO: add verified Privacy and Terms URLs when published. -->
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      "use strict";
+      const root = document.getElementById("easybooks-site"); if (!root) return;
+      const nav = root.querySelector("[data-nav]"), menuButton = root.querySelector("[data-menu-button]"), menu = root.querySelector("[data-mobile-menu]"), solutionsToggle = root.querySelector("[data-solutions-toggle]"), solutionsMenu = root.querySelector("[data-solutions-menu]"); let lastFocus = null;
+      const closeMenu = (returnFocus = true) => { menu.classList.remove("is-open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open navigation menu"); if (returnFocus && lastFocus) lastFocus.focus(); };
+      const closeSolutions = () => { solutionsMenu.classList.remove("is-open"); solutionsToggle.setAttribute("aria-expanded", "false"); };
+      menuButton.addEventListener("click", () => { const open = !menu.classList.contains("is-open"); if (open) { closeSolutions(); lastFocus = menuButton; menu.classList.add("is-open"); menuButton.setAttribute("aria-expanded", "true"); menuButton.setAttribute("aria-label", "Close navigation menu"); setTimeout(() => menu.querySelector("a").focus(), 0); } else { closeMenu(); } });
+      solutionsToggle.addEventListener("click", () => { const open = !solutionsMenu.classList.contains("is-open"); if (open) { solutionsMenu.classList.add("is-open"); solutionsToggle.setAttribute("aria-expanded", "true"); } else { closeSolutions(); } });
+      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeMenu(false))); document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (menu.classList.contains("is-open")) { closeMenu(); } else if (solutionsMenu.classList.contains("is-open")) { closeSolutions(); solutionsToggle.focus(); } }); document.addEventListener("click", e => { if (!e.target.closest(".eb-solutions-holder")) closeSolutions(); });
+      const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8); window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      const departments = { finance: { title: "Financial Management", description: "A connected view for financial workflows, reporting, and day-to-day control.", metric: "Illustrative workflow view", kpi1: "Live view", kpi2: "Central data", automation: "Financial workflows", visibility: "Live reporting", control: "Centralized data", chart: "line" }, sales: { title: "Sales & CRM", description: "Connect customer conversations, commercial activity, and the information teams need to follow through.", metric: "Illustrative pipeline view", kpi1: "Shared context", kpi2: "Connected activity", automation: "Customer workflows", visibility: "Pipeline view", control: "Account history", chart: "bars" }, operations: { title: "Operations", description: "Support a shared view of inventory, purchasing, and the movement of work across teams.", metric: "Illustrative operations view", kpi1: "In sync", kpi2: "Shared status", automation: "Operational tasks", visibility: "Inventory context", control: "Workflow ownership", chart: "bars" }, people: { title: "People Operations", description: "Bring people processes into a clearer, more consistent operating workflow.", metric: "Illustrative people view", kpi1: "One process", kpi2: "Shared records", automation: "People workflows", visibility: "Attendance context", control: "Role-based steps", chart: "line" }, analytics: { title: "Analytics", description: "Bring connected information into a more useful foundation for decision support.", metric: "Illustrative analytics view", kpi1: "Clearer view", kpi2: "Connected data", automation: "Reporting routines", visibility: "Business context", control: "Shared metrics", chart: "line" } };
+      const deptPanel = root.querySelector("[data-dept-panel]"); function renderDepartment(key) { const d = departments[key]; const graphic = d.chart === "bars" ? '<div class="eb-dept-bars" aria-hidden="true"><i style="height:36%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:73%"></i><i style="height:92%"></i></div>' : '<svg viewBox="0 0 410 130" aria-hidden="true"><path d="M0 109 C55 102 80 86 125 90 S190 51 230 68 S297 36 345 45 S375 22 410 13"/><circle cx="410" cy="13" r="5" fill="#6FC13F"/></svg>'; deptPanel.innerHTML = '<div class="eb-dept-panel-top"><div><h3>' + d.title + '</h3><p>' + d.description + '</p></div><span class="eb-demo">' + d.metric + '</span></div><div class="eb-dept-grid"><div class="eb-dept-chart">' + graphic + '</div><div class="eb-dept-side"><div class="eb-dept-kpi"><span>Workflow state</span><strong>' + d.kpi1 + '</strong></div><div class="eb-dept-kpi"><span>Information state</span><strong>' + d.kpi2 + '</strong></div></div></div><div class="eb-dept-details"><div class="eb-dept-detail"><strong>Automation</strong>' + d.automation + '</div><div class="eb-dept-detail"><strong>Visibility</strong>' + d.visibility + '</div><div class="eb-dept-detail"><strong>Control</strong>' + d.control + '</div></div>'; }
+      root.querySelectorAll("[data-department]").forEach(button => button.addEventListener("click", () => { root.querySelectorAll("[data-department]").forEach(b => b.setAttribute("aria-selected", "false")); button.setAttribute("aria-selected", "true"); renderDepartment(button.dataset.department); })); renderDepartment("finance");
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (!reduce && "IntersectionObserver" in window) { const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); } }), { threshold: .12 }); root.querySelectorAll(".eb-reveal").forEach(el => revealObserver.observe(el));  } else { root.querySelectorAll(".eb-reveal").forEach(el => el.classList.add("is-visible")); }
+      const dashboard = root.querySelector("[data-hero-dashboard]"); if (!reduce && dashboard) { const counters = dashboard.querySelectorAll("[data-count]"); const countUp = el => { const target = Number(el.dataset.count), divisor = Number(el.dataset.divisor || 1), prefix = el.dataset.prefix || "", suffix = el.dataset.suffix || "", start = performance.now(), duration = 1100; const frame = now => { const progress = Math.min((now - start) / duration, 1), value = Math.round(target * (1 - Math.pow(1 - progress, 3))); el.textContent = prefix + (value / divisor).toLocaleString(undefined, { minimumFractionDigits: divisor > 1 ? 1 : 0, maximumFractionDigits: divisor > 1 ? 1 : 0 }) + suffix; if (progress < 1) requestAnimationFrame(frame); }; requestAnimationFrame(frame); }; counters.forEach(countUp); }
+      const transition = root.querySelector("[data-transition]"); if (transition) { if (reduce || !("IntersectionObserver" in window)) { transition.classList.add("is-active"); } else { const transitionObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { transition.classList.add("is-active"); transitionObserver.unobserve(transition); } }), { threshold: .35 }); transitionObserver.observe(transition); } }
+      const marquee = root.querySelector(".eb-marquee-track"); if (marquee && "IntersectionObserver" in window) { const animationObserver = new IntersectionObserver(entries => entries.forEach(entry => marquee.style.animationPlayState = entry.isIntersecting && !document.hidden ? "running" : "paused"), { threshold: .1 }); animationObserver.observe(marquee); document.addEventListener("visibilitychange", () => { marquee.style.animationPlayState = document.hidden ? "paused" : "running"; }); }
+    })();
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<section class="ebi-service-strip" id="our-services">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.ebi-service-strip{
+    --navy:#10233f;
+    --blue:#1769aa;
+    --green:#6fc13f;
+    --border:#dce3e8;
+
+    padding:96px 0 104px;
+    background:#fff;
+
+    font-family:"Inter",sans-serif;
+    color:var(--navy);
+
+    border-top:1px solid var(--border);
+}
+
+.ebi-service-strip *,
+.ebi-service-strip *::before,
+.ebi-service-strip *::after{
+    box-sizing:border-box;
+}
+
+.ebi-service-strip-wrap{
+    width:min(1380px,calc(100% - 64px));
+    margin:0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ebi-service-strip-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin:0 0 18px;
+
+    font-size:10px;
+    line-height:1;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+
+    color:var(--blue);
+}
+
+.ebi-service-strip-label::before{
+    content:"";
+    width:27px;
+    height:2px;
+    background:var(--green);
+}
+
+.ebi-service-strip-title{
+    max-width:780px;
+    margin:0 0 48px;
+
+    font-size:clamp(44px,5vw,66px);
+    line-height:.98;
+    letter-spacing:-.055em;
+    font-weight:600;
+
+    color:var(--navy);
+}
+
+/* =========================================================
+   IMAGE STRIP
+========================================================= */
+
+.ebi-service-strip-track{
+    display:flex;
+    gap:10px;
+
+    height:540px;
+
+    overflow:hidden;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.ebi-service-strip-item{
+    position:relative;
+
+    flex:1 1 0;
+    min-width:0;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    background:#fff;
+
+    transition:
+        flex .55s cubic-bezier(.2,.72,.2,1);
+}
+
+.ebi-service-strip-item:hover{
+    flex:2.35 1 0;
+}
+
+.ebi-service-strip-track:hover .ebi-service-strip-item:not(:hover){
+    flex:.72 1 0;
+}
+
+.ebi-service-strip-item img{
+    width:100%;
+    height:100%;
+    display:block;
+
+    object-fit:cover;
+
+    transition:
+        transform .65s cubic-bezier(.2,.72,.2,1),
+        filter .4s ease;
+}
+
+.ebi-service-strip-item:hover img{
+    transform:scale(1.025);
+}
+
+/* subtle dark overlay for readable text */
+.ebi-service-strip-item::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(16,35,63,.58) 0%,
+            rgba(16,35,63,.12) 38%,
+            rgba(16,35,63,0) 70%
+        );
+
+    transition:background .35s ease;
+}
+
+.ebi-service-strip-item:hover::after{
+    background:
+        linear-gradient(
+            0deg,
+            rgba(16,35,63,.66) 0%,
+            rgba(16,35,63,.10) 40%,
+            rgba(16,35,63,0) 72%
+        );
+}
+
+/* =========================================================
+   CAPTION
+========================================================= */
+
+.ebi-service-strip-caption{
+    position:absolute;
+
+    left:22px;
+    right:22px;
+    bottom:22px;
+
+    z-index:2;
+
+    color:#fff;
+}
+
+.ebi-service-strip-caption small{
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+
+    color:rgba(255,255,255,.72);
+}
+
+.ebi-service-strip-caption h3{
+    margin:0;
+
+    font-size:clamp(18px,1.65vw,26px);
+    line-height:1.08;
+    letter-spacing:-.035em;
+    font-weight:600;
+
+    color:#fff;
+
+    transition:
+        transform .35s ease,
+        font-size .35s ease;
+}
+
+.ebi-service-strip-caption p{
+    max-width:520px;
+
+    margin:12px 0 0;
+
+    font-size:13px;
+    line-height:1.6;
+
+    color:rgba(255,255,255,.86);
+
+    opacity:0;
+    transform:translateY(10px);
+
+    transition:
+        opacity .3s ease .08s,
+        transform .3s ease .08s;
+}
+
+.ebi-service-strip-item:hover .ebi-service-strip-caption p{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.ebi-service-strip-accent{
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:3px;
+
+    background:var(--green);
+
+    transform:scaleX(0);
+    transform-origin:left;
+
+    transition:transform .35s ease;
+}
+
+.ebi-service-strip-item:hover .ebi-service-strip-accent{
+    transform:scaleX(1);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1050px){
+
+    .ebi-service-strip-track{
+        height:480px;
+    }
+
+    .ebi-service-strip-item:hover{
+        flex:1.85 1 0;
+    }
+
+}
+
+@media(max-width:760px){
+
+    .ebi-service-strip{
+        padding:76px 0 82px;
+    }
+
+    .ebi-service-strip-wrap{
+        width:calc(100% - 32px);
+    }
+
+    .ebi-service-strip-title{
+        font-size:40px;
+        margin-bottom:34px;
+    }
+
+    .ebi-service-strip-track{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:10px;
+
+        height:auto;
+
+        overflow:visible;
+
+        border-top:0;
+        border-bottom:0;
+    }
+
+    .ebi-service-strip-item,
+    .ebi-service-strip-item:hover,
+    .ebi-service-strip-track:hover .ebi-service-strip-item:not(:hover){
+        min-height:330px;
+        flex:none;
+    }
+
+    .ebi-service-strip-caption p{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+</style>
+
+
+<div class="ebi-service-strip-wrap">
+
+    <div class="ebi-service-strip-label">
+        Our Services
+    </div>
+
+    <h2 class="ebi-service-strip-title">
+        Five areas of expertise.
+    </h2>
+
+
+    <div class="ebi-service-strip-track">
+
+
+        
+        <article class="ebi-service-strip-item">
+
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Financial Advisory" loading="lazy">
+
+            <div class="ebi-service-strip-caption">
+                <small>01</small>
+
+                <h3>
+                    Financial Advisory
+                </h3>
+
+                <p>
+                    Financial planning, controls, reporting and decision support.
+                </p>
+            </div>
+
+            <span class="ebi-service-strip-accent"></span>
+
+        </article>
+
+
+        
+        <article class="ebi-service-strip-item">
+
+            <img src="https://www.easybooks-iq.com/web/image/7081-40ea4e7d/%DA%A9%DB%86%D8%AA%D8%A7%DB%8C%DB%8C%20%D9%87%D8%A7%D8%AA%D9%86%DB%8C%20%D8%AE%D9%88%D9%84%DB%8C%20%DA%95%D8%A7%D9%87%DB%8E%D9%86%D8%A7%D9%86%DB%8C%20%D8%B3%DB%8C%D8%B3%D8%AA%D9%87_%D9%85%DB%8C%20Odoo%20ERP%20%D8%A8%DB%95%D8%B3%DB%95%D8%B1%DA%A9%DB%95%D9%88%D8%A7%DB%8C%DB%8C%20%D9%84%DB%95%20%D9%84%D8%A7%DB%8C%DB%95%D9%86%20%DA%A9%DB%86%D9%85%D9%BE%D8%A7%D9%86%DB%8C%D8%A7%DB%8C%20Easybook%20.%D9%84%DB%95%D9%85%20%D8%AE%D9%88%D9%84%DB%95%20%282%29.webp" alt="ERP Consulting" loading="lazy">
+
+            <div class="ebi-service-strip-caption">
+                <small>02</small>
+
+                <h3>
+                    ERP Consulting
+                </h3>
+
+                <p>
+                    ERP selection, implementation, optimization and process alignment.
+                </p>
+            </div>
+
+            <span class="ebi-service-strip-accent"></span>
+
+        </article>
+
+
+        
+        <article class="ebi-service-strip-item">
+
+            <img src="https://www.easybooks-iq.com/web/image/7092-c52d27cc/%DA%A9%D9%88%D8%B1%D8%AF%DB%8C%20-%20%D8%B9%D8%B1%D8%A8%D9%8A%D8%A8%DB%95%D8%B4%D8%AF%D8%A7%D8%B1%DB%8C%20%DA%A9%DB%86%D9%85%D9%BE%D8%A7%D9%86%DB%8C%D8%A7%DB%8C%20EasyBooks%20%D8%A8%DB%86%20%D8%AF%D9%88%D9%88%DB%95%D9%85%DB%8C%D9%86%20%D8%AC%D8%A7%D8%B1%20%D9%84%DB%95%20%DA%AF%DB%95%D9%88%D8%B1%DB%95%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A6%DB%8C%DA%A4%DB%8E%D9%86%D8%AA%DB%8C%20%D9%BE%DA%95%DB%86%DA%AF%D8%B1%D8%A7%D9%85%DB%8C%20odoo%20.webp" alt="Technology Consulting" loading="lazy">
+
+            <div class="ebi-service-strip-caption">
+                <small>03</small>
+
+                <h3>
+                    Technology Consulting
+                </h3>
+
+                <p>
+                    Systems architecture, integrations and digital transformation support.
+                </p>
+            </div>
+
+            <span class="ebi-service-strip-accent"></span>
+
+        </article>
+
+
+        
+        <article class="ebi-service-strip-item">
+
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="Organization Development" loading="lazy">
+
+            <div class="ebi-service-strip-caption">
+                <small>04</small>
+
+                <h3>
+                    Organization Development
+                </h3>
+
+                <p>
+                    Structure, governance and performance improvement across teams.
+                </p>
+            </div>
+
+            <span class="ebi-service-strip-accent"></span>
+
+        </article>
+
+
+        
+        <article class="ebi-service-strip-item">
+
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" alt="People Development" loading="lazy">
+
+            <div class="ebi-service-strip-caption">
+                <small>05</small>
+
+                <h3>
+                    People Development
+                </h3>
+
+                <p>
+                    Training, capability building and workforce development.
+                </p>
+            </div>
+
+            <span class="ebi-service-strip-accent"></span>
+
+        </article>
+
+
+    </div>
+
+</div>
+
+</section>

@@ -1,0 +1,431 @@
+<section class="ebi-ways" id="what-we-do">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    .ebi-ways{
+      --ebi-navy:#10233f;
+      --ebi-blue:#1b4a9c;
+      --ebi-green:#6fc13f;
+      --ebi-green-soft:#8bd964;
+      --ebi-text:#4f6172;
+      --ebi-border:#d9e2ea;
+      --ebi-bg:#ffffff;
+
+      background:var(--ebi-bg);
+      padding:92px 0 100px;
+      font-family:"Inter", sans-serif;
+      color:var(--ebi-navy);
+    }
+
+    .ebi-ways *,
+    .ebi-ways *::before,
+    .ebi-ways *::after{
+      box-sizing:border-box;
+    }
+
+    .ebi-ways-wrap{
+      width:min(1320px, calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    .ebi-ways-kicker{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:0 0 22px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--ebi-blue);
+    }
+
+    .ebi-ways-kicker::before{
+      content:"";
+      width:22px;
+      height:2px;
+      background:var(--ebi-green);
+      display:block;
+      flex:0 0 22px;
+    }
+
+    .ebi-ways-head{
+      margin-bottom:42px;
+    }
+
+    .ebi-ways-title{
+      max-width:760px;
+      margin:0;
+      font-size:clamp(40px, 5vw, 64px);
+      line-height:.98;
+      letter-spacing:-.05em;
+      font-weight:800;
+      color:var(--ebi-navy);
+    }
+
+    .ebi-ways-grid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:20px;
+    }
+
+    .ebi-way-card{
+      display:flex;
+      flex-direction:column;
+      min-height:300px;
+      border:1px solid var(--ebi-border);
+      border-radius:16px;
+      background:#fff;
+      overflow:hidden;
+      transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        border-color .22s ease;
+    }
+
+    .ebi-way-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 18px 42px rgba(16,35,63,.08);
+      border-color:#ccd7e1;
+    }
+
+    .ebi-way-visual{
+      height:88px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 20px;
+      border-bottom:1px solid var(--ebi-border);
+      background:#fff;
+    }
+
+    .ebi-way-visual svg{
+      width:150px;
+      height:56px;
+      max-width:100%;
+      overflow:visible;
+    }
+
+    .ebi-way-body{
+      padding:20px 22px 22px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .ebi-way-index{
+      display:block;
+      font-size:11px;
+      line-height:1;
+      font-weight:700;
+      letter-spacing:.08em;
+      color:var(--ebi-green);
+    }
+
+    .ebi-way-title{
+      margin:0;
+      font-size:18px;
+      line-height:1.25;
+      font-weight:800;
+      letter-spacing:-.02em;
+      color:var(--ebi-navy);
+    }
+
+    .ebi-way-text{
+      margin:0;
+      font-size:15px;
+      line-height:1.6;
+      color:var(--ebi-text);
+    }
+
+    /* SVG language */
+    .ebi-ways .sviz-line,
+    .ebi-ways .sviz-link{
+      fill:none;
+      stroke:var(--ebi-blue);
+      stroke-width:2.4;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .ebi-ways .sviz-node{
+      fill:none;
+      stroke:var(--ebi-blue);
+      stroke-width:2.2;
+    }
+
+    .ebi-ways .sviz-node.r{
+      stroke:var(--ebi-green);
+    }
+
+    .ebi-ways .sviz-dotp{
+      fill:var(--ebi-green);
+    }
+
+    .ebi-ways .sviz-bar{
+      fill:#aebfdd;
+      animation:ebPulseBar 2.2s ease-in-out infinite;
+      transform-origin:center bottom;
+    }
+
+    .ebi-ways .sviz-bar.r{
+      fill:var(--ebi-green);
+    }
+
+    .ebi-ways .sviz-hb{
+      fill:none;
+      stroke:var(--ebi-green);
+      stroke-width:2.3;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .ebi-ways .sviz-blue-stroke{
+      stroke:var(--ebi-blue);
+    }
+
+    .ebi-ways .sviz-blue-fill{
+      fill:var(--ebi-blue);
+    }
+
+    .ebi-ways .sviz-green-stroke{
+      stroke:var(--ebi-green);
+    }
+
+    .ebi-ways .sviz-green-fill{
+      fill:var(--ebi-green);
+    }
+
+    .ebi-ways .sviz-pulse{
+      animation:ebPulse 1.9s ease-in-out infinite;
+      transform-origin:center;
+      transform-box:fill-box;
+    }
+
+    .ebi-ways .sviz-gear{
+      animation:ebSpin 7s linear infinite;
+      transform-origin:center;
+      transform-box:fill-box;
+    }
+
+    @keyframes ebPulse{
+      0%,100%{ opacity:1; transform:scale(1); }
+      50%{ opacity:.55; transform:scale(1.18); }
+    }
+
+    @keyframes ebSpin{
+      from{ transform:rotate(0deg); }
+      to{ transform:rotate(360deg); }
+    }
+
+    @keyframes ebPulseBar{
+      0%,100%{ transform:scaleY(1); opacity:1; }
+      50%{ transform:scaleY(1.12); opacity:.85; }
+    }
+
+    @media (max-width: 1100px){
+      .ebi-ways-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px){
+      .ebi-ways{
+        padding:72px 0 80px;
+      }
+
+      .ebi-ways-wrap{
+        width:calc(100% - 28px);
+      }
+
+      .ebi-ways-title{
+        font-size:38px;
+      }
+
+      .ebi-ways-grid{
+        grid-template-columns:1fr;
+      }
+
+      .ebi-way-card{
+        min-height:auto;
+      }
+    }
+  </style>
+
+  <div class="ebi-ways-wrap">
+    <div class="ebi-ways-head">
+      <p class="ebi-ways-kicker">What we do</p>
+      <h2 class="ebi-ways-title">Eight ways we build governed operations.</h2>
+    </div>
+
+    <div class="ebi-ways-grid">
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <path class="sviz-line" d="M8 46 C 40 44, 65 36, 90 24 C 110 15, 128 10, 142 8"></path>
+            <circle class="sviz-dotp sviz-pulse" cx="142" cy="8" r="4"></circle>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">01</span>
+          <h3 class="ebi-way-title">Odoo ERP Implementation</h3>
+          <p class="ebi-way-text">
+            From disconnected tools to one governed core, structured around
+            your real business process and implementation priorities.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <line class="sviz-link" x1="28" y1="28" x2="75" y2="14"></line>
+            <line class="sviz-link" x1="28" y1="28" x2="75" y2="42"></line>
+            <line class="sviz-link" x1="75" y1="14" x2="122" y2="28"></line>
+            <line class="sviz-link" x1="75" y1="42" x2="122" y2="28"></line>
+            <circle class="sviz-node" cx="28" cy="28" r="7"></circle>
+            <circle class="sviz-node" cx="75" cy="14" r="7"></circle>
+            <circle class="sviz-node" cx="75" cy="42" r="7"></circle>
+            <circle class="sviz-node r sviz-pulse" cx="122" cy="28" r="7"></circle>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">02</span>
+          <h3 class="ebi-way-title">Business Analysis &amp; Process Mapping</h3>
+          <p class="ebi-way-text">
+            We study how the organization actually works before configuration,
+            development or change begins.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <rect class="sviz-node" x="14" y="18" width="26" height="20" rx="4"></rect>
+            <rect class="sviz-node r" x="110" y="18" width="26" height="20" rx="4"></rect>
+            <path class="sviz-line" d="M44 28 H106"></path>
+            <circle class="sviz-dotp" cx="75" cy="28" r="3.4">
+              <animate attributeName="cx" values="48;102;48" dur="3s" repeatCount="indefinite"></animate>
+            </circle>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">03</span>
+          <h3 class="ebi-way-title">Custom Development &amp; Integration</h3>
+          <p class="ebi-way-text">
+            We extend systems for practical requirements and connect them
+            to the tools your business already depends on.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <g class="sviz-gear">
+              <path d="M75 12v6M75 38v6M91 28h6M53 28h6M86 17l-4 4M68 35l-4 4M86 39l-4-4M68 21l-4-4" class="sviz-blue-stroke" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+              <circle cx="75" cy="28" r="9" fill="none" class="sviz-blue-stroke" stroke-width="2.4"></circle>
+            </g>
+            <path d="M104 20l6 8h-5l4 8" class="sviz-green-stroke sviz-pulse" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">04</span>
+          <h3 class="ebi-way-title">Business Automation &amp; AI</h3>
+          <p class="ebi-way-text">
+            Approvals, alerts and automated decisions reduce manual work while
+            keeping a clearer operational trail.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <rect class="sviz-node" x="30" y="8" width="90" height="40" rx="5"></rect>
+            <line class="sviz-link" x1="30" y1="19" x2="120" y2="19"></line>
+            <rect class="sviz-bar" x="40" y="30" width="18" height="12" rx="2"></rect>
+            <rect class="sviz-bar r" x="64" y="26" width="18" height="16" rx="2" style="animation-delay:.5s"></rect>
+            <rect class="sviz-bar" x="88" y="22" width="18" height="20" rx="2" style="animation-delay:1s"></rect>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">05</span>
+          <h3 class="ebi-way-title">Enterprise Web Platforms</h3>
+          <p class="ebi-way-text">
+            Portals, eCommerce and web experiences designed to work with
+            operational data instead of outside it.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <path class="sviz-hb" d="M14 30 H50 l6-14 8 24 6-10 h56"></path>
+            <circle class="sviz-node r" cx="132" cy="30" r="5"></circle>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">06</span>
+          <h3 class="ebi-way-title">Managed Support &amp; SLA</h3>
+          <p class="ebi-way-text">
+            Ongoing support with defined responsibility, response structure and
+            practical help after go-live.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <rect x="30" y="34" width="16" height="10" rx="2" fill="#b7c5dd"></rect>
+            <rect x="56" y="26" width="16" height="18" rx="2" fill="#8ca7d0"></rect>
+            <rect x="82" y="18" width="16" height="26" rx="2" class="sviz-blue-fill"></rect>
+            <path d="M106 12 l6 -6 l6 6" fill="none" class="sviz-green-stroke" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <line x1="112" y1="8" x2="112" y2="26" class="sviz-green-stroke" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">07</span>
+          <h3 class="ebi-way-title">Upgrades &amp; System Rescue</h3>
+          <p class="ebi-way-text">
+            We review inherited systems, stabilize what is working and plan
+            practical upgrades without disrupting operations.
+          </p>
+        </div>
+      </article>
+
+      
+      <article class="ebi-way-card">
+        <div class="ebi-way-visual">
+          <svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true">
+            <circle cx="52" cy="18" r="8" fill="none" class="sviz-blue-stroke" stroke-width="2.2"></circle>
+            <path d="M38 42c0-8 5-14 14-14s14 6 14 14" fill="none" class="sviz-blue-stroke" stroke-width="2.2" stroke-linecap="round"></path>
+            <rect x="86" y="14" width="30" height="24" rx="3" fill="none" class="sviz-green-stroke" stroke-width="2.2"></rect>
+            <line x1="101" y1="14" x2="101" y2="38" class="sviz-green-stroke" stroke-width="2"></line>
+            <line x1="86" y1="26" x2="116" y2="26" class="sviz-green-stroke" stroke-width="2"></line>
+          </svg>
+        </div>
+        <div class="ebi-way-body">
+          <span class="ebi-way-index">08</span>
+          <h3 class="ebi-way-title">Training &amp; Adoption</h3>
+          <p class="ebi-way-text">
+            We help teams use the system with confidence through practical
+            training, handover and day-to-day adoption support.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
